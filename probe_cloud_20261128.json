@@ -1,60 +1,60 @@
 {
- "at": "2026-11-28T15:17:55",
+ "at": "2026-11-28T23:33:45",
  "window": "2026-11-25 ~ 2026-11-28",
  "samples": 150,
  "gate_threshold": 0.08,
  "strong_threshold": 0.2,
  "stats": {
-  "hyp_e2b46e32": {
-   "samples": 150,
-   "mention_count": 26,
-   "mention_ratio": 0.1733,
-   "signal_count": 1,
-   "signal_ratio": 0.0067,
+  "mega_global_economic_crisis": {
+   "samples": 146,
+   "mention_count": 86,
+   "mention_ratio": 0.589,
+   "signal_count": 6,
+   "signal_ratio": 0.0411,
    "max_gate": 0.21,
-   "mean_gate": 0.0599,
+   "mean_gate": 0.0955,
    "strong_signals": [
-    0.21
-   ]
-  },
-  "hyp_d26158d3": {
-   "samples": 150,
-   "mention_count": 4,
-   "mention_ratio": 0.0267,
-   "signal_count": 0,
-   "signal_ratio": 0.0,
-   "max_gate": 0.15,
-   "mean_gate": 0.0427,
-   "strong_signals": []
-  },
-  "mega_war3": {
-   "samples": 150,
-   "mention_count": 32,
-   "mention_ratio": 0.2133,
-   "signal_count": 4,
-   "signal_ratio": 0.0267,
-   "max_gate": 0.28,
-   "mean_gate": 0.0647,
-   "strong_signals": [
-    0.28,
-    0.24,
     0.21,
+    0.21,
+    0.2,
+    0.2,
+    0.2,
     0.2
    ]
   },
-  "mega_global_economic_crisis": {
-   "samples": 150,
-   "mention_count": 76,
-   "mention_ratio": 0.5067,
+  "hyp_d26158d3": {
+   "samples": 146,
+   "mention_count": 4,
+   "mention_ratio": 0.0274,
+   "signal_count": 0,
+   "signal_ratio": 0.0,
+   "max_gate": 0.15,
+   "mean_gate": 0.0431,
+   "strong_signals": []
+  },
+  "hyp_e2b46e32": {
+   "samples": 146,
+   "mention_count": 21,
+   "mention_ratio": 0.1438,
+   "signal_count": 0,
+   "signal_ratio": 0.0,
+   "max_gate": 0.12,
+   "mean_gate": 0.0575,
+   "strong_signals": []
+  },
+  "mega_war3": {
+   "samples": 146,
+   "mention_count": 44,
+   "mention_ratio": 0.3014,
    "signal_count": 5,
-   "signal_ratio": 0.0333,
-   "max_gate": 0.22,
-   "mean_gate": 0.0894,
+   "signal_ratio": 0.0342,
+   "max_gate": 0.28,
+   "mean_gate": 0.0707,
    "strong_signals": [
-    0.22,
+    0.28,
     0.21,
-    0.2,
-    0.2,
+    0.21,
+    0.21,
     0.2
    ]
   }
