@@ -1,6 +1,6 @@
 {
  "date": "20261204",
- "generated_at": "2026-12-04T09:41:14.961829+00:00",
+ "generated_at": "2026-12-04T20:34:15.843135+00:00",
  "channel": "JEV: free(jev-1.13-free)",
  "majors": [
   {
@@ -34,23 +34,6 @@
  ],
  "scanned": 100,
  "failed": 0,
- "signal_count": 1,
- "signals": [
-  {
-   "id": "a3feb0f7d41bf26f",
-   "title": "豪威集团：拟84.29亿元收购激光器芯片公司镭芯光电99%股权 补齐光互联产业链上游核心光源器件的制造环节",
-   "source": "财联社-电报",
-   "published_at": "2026-12-04T09:29:31+00:00",
-   "score": 0.843,
-   "hits": [
-    {
-     "hyp_id": "HM102",
-     "code": "I",
-     "conf": 0.59,
-     "gate": 0.26,
-     "selectivity": 6.5
-    }
-   ]
-  }
- ]
+ "signal_count": 0,
+ "signals": []
 }
