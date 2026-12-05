@@ -1,6 +1,6 @@
 {
  "date": "20261205",
- "generated_at": "2026-12-05T02:57:13.731888+00:00",
+ "generated_at": "2026-12-05T11:41:29.603003+00:00",
  "channel": "JEV: free(jev-1.13-free)",
  "majors": [
   {
@@ -37,18 +37,18 @@
  "signal_count": 1,
  "signals": [
   {
-   "id": "13f2620785805f0e",
-   "title": "特朗普出席台积电在美新制造厂动土仪式",
-   "source": "联合早报-中国",
-   "published_at": "2026-12-05T00:30:00+00:00",
-   "score": 0.733,
+   "id": "0315bbd1f74b0e84",
+   "title": "伯恩斯坦：DeepSeek+华为联手，击穿了英伟达CUDA的在中国的护城河",
+   "source": "华尔街见闻-全球",
+   "published_at": "2026-12-05T11:23:39+00:00",
+   "score": 0.787,
    "hits": [
     {
      "hyp_id": "HM102",
      "code": "I",
-     "conf": 0.65,
+     "conf": 0.57,
      "gate": 0.28,
-     "selectivity": 2.55
+     "selectivity": 5.6
     }
    ]
   }
