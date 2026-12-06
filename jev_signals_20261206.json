@@ -1,6 +1,6 @@
 {
  "date": "20261206",
- "generated_at": "2026-12-06T02:15:06.347550+00:00",
+ "generated_at": "2026-12-06T11:36:04.479983+00:00",
  "channel": "JEV: free(jev-1.13-free)",
  "majors": [
   {
@@ -41,62 +41,62 @@
    "title": "伯恩斯坦：DeepSeek+华为联手，击穿了英伟达CUDA的在中国的护城河！",
    "source": "华尔街见闻-全球",
    "published_at": "2026-12-05T11:23:39+00:00",
-   "score": 0.638,
+   "score": 0.557,
+   "hits": [
+    {
+     "hyp_id": "HM102",
+     "code": "I",
+     "conf": 0.52,
+     "gate": 0.27,
+     "selectivity": 6.75
+    }
+   ]
+  },
+  {
+   "id": "502e78300bcf9f53",
+   "title": "顶尖英伟达GPU价格首次“环比下跌”，需求崩了吗",
+   "source": "华尔街见闻-全球",
+   "published_at": "2026-12-06T03:08:36+00:00",
+   "score": 0.688,
+   "hits": [
+    {
+     "hyp_id": "HM003",
+     "code": "I",
+     "conf": 0.76,
+     "gate": 0.15,
+     "selectivity": 3.75
+    }
+   ]
+  },
+  {
+   "id": "13f2620785805f0e",
+   "title": "特朗普出席台积电在美新制造厂动土仪式",
+   "source": "联合早报-中国",
+   "published_at": "2026-12-05T00:30:00+00:00",
+   "score": 0.572,
    "hits": [
     {
      "hyp_id": "HM102",
      "code": "I",
      "conf": 0.55,
      "gate": 0.25,
-     "selectivity": 5.0
-    }
-   ]
-  },
-  {
-   "id": "5400815adcd073b3",
-   "title": "美太平洋司令部司令：中国武器测试揭开太空战面纱",
-   "source": "联合早报-中国",
-   "published_at": "2026-12-05T23:33:54+00:00",
-   "score": 0.735,
-   "hits": [
-    {
-     "hyp_id": "HM001",
-     "code": "C",
-     "conf": 0.54,
-     "gate": 0.47,
-     "selectivity": 9.4
+     "selectivity": 2.5
     }
    ]
   },
   {
    "id": "a75c6b0c5c28cd07",
-   "title": "屋漏偏逢暴雨！英伟达CUDA在GitHub被开源了",
+   "title": "屋漏偏逢暴雨",
    "source": "华尔街见闻-全球",
    "published_at": "2026-12-05T02:14:52+00:00",
-   "score": 0.502,
+   "score": 0.549,
    "hits": [
     {
      "hyp_id": "HM003",
      "code": "I",
-     "conf": 0.53,
+     "conf": 0.58,
      "gate": 0.17,
      "selectivity": 4.25
-    }
-   ]
-  },
-  {
-   "id": "8d9d37ce1d12b537",
-   "title": "人工智能相关金属价格飙升350%",
-   "source": "金十数据-快讯",
-   "published_at": "2026-12-06T01:02:33+00:00",
-   "score": 0.661,
-   "hits": [
-    {
-     "hyp_id": "HM102",
-     "code": "C",
-     "conf": 0.76,
-     "gate": 0.42,
-     "selectivity": 8.4
     }
    ]
   }
