@@ -1,6 +1,6 @@
 {
  "date": "20261207",
- "generated_at": "2026-12-07T02:26:05.393414+00:00",
+ "generated_at": "2026-12-07T12:59:27.012858+00:00",
  "channel": "JEV: free(jev-1.13-free)",
  "majors": [
   {
@@ -34,21 +34,53 @@
  ],
  "scanned": 100,
  "failed": 0,
- "signal_count": 3,
+ "signal_count": 5,
  "signals": [
+  {
+   "id": "b0cc6021363acd31",
+   "title": "中国电信香港AI智算中心12月投产 为港大模型训练提供算力",
+   "source": "联合早报-中国",
+   "published_at": "2026-12-07T07:16:50+00:00",
+   "score": 0.788,
+   "hits": [
+    {
+     "hyp_id": "HM102",
+     "code": "I",
+     "conf": 0.5,
+     "gate": 0.24,
+     "selectivity": 6.0
+    }
+   ]
+  },
+  {
+   "id": "e782cff7267c1367",
+   "title": "新晶片限制措施或进一步拉大中美AI差距",
+   "source": "联合早报-中国",
+   "published_at": "2026-12-07T03:05:26+00:00",
+   "score": 0.725,
+   "hits": [
+    {
+     "hyp_id": "HM102",
+     "code": "C",
+     "conf": 0.61,
+     "gate": 0.43,
+     "selectivity": 7.17
+    }
+   ]
+  },
   {
    "id": "6f108597f5b2d54f",
    "title": "清洁能源押注适得其反，杰富瑞将矛头指向AI预期“重新校准”",
    "source": "华尔街见闻-快讯",
    "published_at": "2026-12-06T12:04:11+00:00",
-   "score": 0.658,
+   "score": 0.721,
    "hits": [
     {
      "hyp_id": "HM100",
      "code": "I",
-     "conf": 0.75,
-     "gate": 0.19,
-     "selectivity": 2.71
+     "conf": 0.77,
+     "gate": 0.2,
+     "selectivity": 2.86
     }
    ]
   },
@@ -62,16 +94,9 @@
     {
      "hyp_id": "HM102",
      "code": "I",
-     "conf": 0.52,
-     "gate": 0.27,
-     "selectivity": 5.4
-    },
-    {
-     "hyp_id": "HM003",
-     "code": "I",
-     "conf": 0.51,
-     "gate": 0.17,
-     "selectivity": 5.4
+     "conf": 0.55,
+     "gate": 0.26,
+     "selectivity": 6.5
     }
    ]
   },
@@ -85,7 +110,14 @@
     {
      "hyp_id": "HM003",
      "code": "I",
-     "conf": 0.76,
+     "conf": 0.79,
+     "gate": 0.16,
+     "selectivity": 4.0
+    },
+    {
+     "hyp_id": "HM102",
+     "code": "I",
+     "conf": 0.55,
      "gate": 0.15,
      "selectivity": 4.0
     }
