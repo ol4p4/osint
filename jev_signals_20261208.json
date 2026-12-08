@@ -1,6 +1,6 @@
 {
  "date": "20261208",
- "generated_at": "2026-12-08T04:10:37.085048+00:00",
+ "generated_at": "2026-12-08T18:00:27.242922+00:00",
  "channel": "JEV: free(jev-1.13-free)",
  "majors": [
   {
@@ -37,25 +37,34 @@
  "signal_count": 3,
  "signals": [
   {
-   "id": "c244374eec5dab64",
-   "title": "AWS Trainium专家纪要：AWS自研芯片已涨价约30%，2027年或停止对外销售裸芯片",
-   "source": "金十数据-快讯",
-   "published_at": "2026-12-08T03:35:45+00:00",
-   "score": 0.855,
+   "id": "b0cc6021363acd31",
+   "title": "中国电信香港AI智算中心12月投产 为港大模型训练提供算力",
+   "source": "联合早报-中国",
+   "published_at": "2026-12-07T07:16:50+00:00",
+   "score": 0.788,
    "hits": [
     {
-     "hyp_id": "HM003",
-     "code": "C",
-     "conf": 0.71,
-     "gate": 0.32,
-     "selectivity": 5.33
-    },
-    {
      "hyp_id": "HM102",
-     "code": "C",
-     "conf": 0.8,
-     "gate": 0.26,
-     "selectivity": 5.33
+     "code": "I",
+     "conf": 0.54,
+     "gate": 0.24,
+     "selectivity": 6.0
+    }
+   ]
+  },
+  {
+   "id": "88ec6907629267e0",
+   "title": "中国多款先进装备首秀珠海 美空军军官到场观摩",
+   "source": "联合早报-中国",
+   "published_at": "2026-12-07T05:04:48+00:00",
+   "score": 0.755,
+   "hits": [
+    {
+     "hyp_id": "HM001",
+     "code": "I",
+     "conf": 0.5,
+     "gate": 0.16,
+     "selectivity": 4.0
     }
    ]
   },
@@ -69,25 +78,9 @@
     {
      "hyp_id": "HM102",
      "code": "C",
-     "conf": 0.58,
-     "gate": 0.44,
-     "selectivity": 7.33
-    }
-   ]
-  },
-  {
-   "id": "1ea8cadfa1252c3b",
-   "title": "国产之光",
-   "source": "华尔街见闻-全球",
-   "published_at": "2026-12-08T00:06:01+00:00",
-   "score": 0.745,
-   "hits": [
-    {
-     "hyp_id": "HM102",
-     "code": "I",
-     "conf": 0.85,
-     "gate": 0.37,
-     "selectivity": 9.25
+     "conf": 0.62,
+     "gate": 0.46,
+     "selectivity": 7.67
     }
    ]
   }
