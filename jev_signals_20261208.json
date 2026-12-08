@@ -1,0 +1,95 @@
+{
+ "date": "20261208",
+ "generated_at": "2026-12-08T04:10:37.085048+00:00",
+ "channel": "JEV: free(jev-1.13-free)",
+ "majors": [
+  {
+   "id": "HM100",
+   "title": "全球能源转型加速导致传统能源需求骤降"
+  },
+  {
+   "id": "HM101",
+   "title": "美加贸易摩擦升级引发全球供应链重构"
+  },
+  {
+   "id": "HM102",
+   "title": "AI算力与关键材料短缺限制技术商业化速度"
+  },
+  {
+   "id": "HM001",
+   "title": "台海冲突升级风险"
+  },
+  {
+   "id": "HM002",
+   "title": "全球能源供应格局重塑导致大国竞争"
+  },
+  {
+   "id": "HM003",
+   "title": "AI技术成本上升触发宏观经济波动与金融风险"
+  },
+  {
+   "id": "HM004",
+   "title": "生物安全事件升级引发跨境防控收紧"
+  }
+ ],
+ "scanned": 100,
+ "failed": 0,
+ "signal_count": 3,
+ "signals": [
+  {
+   "id": "c244374eec5dab64",
+   "title": "AWS Trainium专家纪要：AWS自研芯片已涨价约30%，2027年或停止对外销售裸芯片",
+   "source": "金十数据-快讯",
+   "published_at": "2026-12-08T03:35:45+00:00",
+   "score": 0.855,
+   "hits": [
+    {
+     "hyp_id": "HM003",
+     "code": "C",
+     "conf": 0.71,
+     "gate": 0.32,
+     "selectivity": 5.33
+    },
+    {
+     "hyp_id": "HM102",
+     "code": "C",
+     "conf": 0.8,
+     "gate": 0.26,
+     "selectivity": 5.33
+    }
+   ]
+  },
+  {
+   "id": "e782cff7267c1367",
+   "title": "新晶片限制措施或进一步拉大中美AI差距",
+   "source": "联合早报-中国",
+   "published_at": "2026-12-07T03:05:26+00:00",
+   "score": 0.725,
+   "hits": [
+    {
+     "hyp_id": "HM102",
+     "code": "C",
+     "conf": 0.58,
+     "gate": 0.44,
+     "selectivity": 7.33
+    }
+   ]
+  },
+  {
+   "id": "1ea8cadfa1252c3b",
+   "title": "国产之光",
+   "source": "华尔街见闻-全球",
+   "published_at": "2026-12-08T00:06:01+00:00",
+   "score": 0.745,
+   "hits": [
+    {
+     "hyp_id": "HM102",
+     "code": "I",
+     "conf": 0.85,
+     "gate": 0.37,
+     "selectivity": 9.25
+    }
+   ]
+  }
+ ]
+}
