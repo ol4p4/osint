@@ -1,6 +1,6 @@
 {
  "date": "20261216",
- "generated_at": "2026-12-16T05:51:52.455470+00:00",
+ "generated_at": "2026-12-16T16:58:33.088838+00:00",
  "channel": "JEV: free(jev-1.13-free)",
  "majors": [
   {
@@ -34,85 +34,37 @@
  ],
  "scanned": 100,
  "failed": 0,
- "signal_count": 5,
+ "signal_count": 2,
  "signals": [
   {
-   "id": "a42ab4d85087f5f5",
-   "title": "高盛预计霍尔木兹海峡中断将推动全球能源投资",
-   "source": "金十数据-快讯",
-   "published_at": "2026-12-16T05:14:06+00:00",
-   "score": 0.867,
-   "hits": [
-    {
-     "hyp_id": "HM100",
-     "code": "I",
-     "conf": 0.82,
-     "gate": 0.22,
-     "selectivity": 3.67
-    }
-   ]
-  },
-  {
-   "id": "5d163e3dfe14d5f3",
-   "title": "习近平出席美国总统特朗普举行的晚宴",
-   "source": "新浪财经-7x24直播",
-   "published_at": "2026-12-16T04:06:59+00:00",
-   "score": 0.835,
-   "hits": [
-    {
-     "hyp_id": "HM001",
-     "code": "I",
-     "conf": 0.64,
-     "gate": 0.22,
-     "selectivity": 4.4
-    }
-   ]
-  },
-  {
-   "id": "95e9bcefddc22d58",
-   "title": "北京称中美元首晚宴达成重要共识 习近平提台湾问题",
-   "source": "联合早报-中国",
-   "published_at": "2026-12-16T04:22:07+00:00",
-   "score": 0.808,
-   "hits": [
-    {
-     "hyp_id": "HM001",
-     "code": "I",
-     "conf": 0.54,
-     "gate": 0.2,
-     "selectivity": 4.0
-    }
-   ]
-  },
-  {
-   "id": "77fc877bdca16fc5",
-   "title": "OpenAI自研芯片能效达英伟达17倍，GPT开始帮自己造芯片",
+   "id": "c9b86e6e5af782e6",
+   "title": "谷歌和Meta都来排队租卡，甲骨文成了AI云的算力批发商",
    "source": "华尔街见闻-全球",
-   "published_at": "2026-12-16T03:50:13+00:00",
-   "score": 0.788,
+   "published_at": "2026-12-15T08:58:27+00:00",
+   "score": 0.795,
    "hits": [
     {
      "hyp_id": "HM003",
-     "code": "I",
-     "conf": 0.51,
-     "gate": 0.18,
-     "selectivity": 4.0
+     "code": "C",
+     "conf": 0.87,
+     "gate": 0.33,
+     "selectivity": 2.54
     }
    ]
   },
   {
-   "id": "87dc6b1cbb115ddb",
-   "title": "字节跳动大模型业务ARR超过500亿元，豆包日均Tokens调用量突破400万亿",
-   "source": "华尔街见闻-全球",
-   "published_at": "2026-12-16T04:27:01+00:00",
-   "score": 0.773,
+   "id": "0b23b282994bd3a5",
+   "title": "“习特四会”谈晶片合作释放务实信号 台湾与地区安全成焦点",
+   "source": "联合早报-中国",
+   "published_at": "2026-12-16T15:26:08+00:00",
+   "score": 0.761,
    "hits": [
     {
-     "hyp_id": "HM102",
+     "hyp_id": "HM001",
      "code": "I",
-     "conf": 0.59,
-     "gate": 0.15,
-     "selectivity": 3.75
+     "conf": 0.57,
+     "gate": 0.25,
+     "selectivity": 3.57
     }
    ]
   }
