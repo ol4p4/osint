@@ -1,6 +1,6 @@
 {
  "date": "20261216",
- "generated_at": "2026-12-16T16:58:33.088838+00:00",
+ "generated_at": "2026-12-16T23:55:35.077155+00:00",
  "channel": "JEV: free(jev-1.13-free)",
  "majors": [
   {
@@ -46,9 +46,9 @@
     {
      "hyp_id": "HM003",
      "code": "C",
-     "conf": 0.87,
-     "gate": 0.33,
-     "selectivity": 2.54
+     "conf": 0.89,
+     "gate": 0.36,
+     "selectivity": 2.77
     }
    ]
   },
@@ -57,14 +57,14 @@
    "title": "“习特四会”谈晶片合作释放务实信号 台湾与地区安全成焦点",
    "source": "联合早报-中国",
    "published_at": "2026-12-16T15:26:08+00:00",
-   "score": 0.761,
+   "score": 0.688,
    "hits": [
     {
      "hyp_id": "HM001",
      "code": "I",
-     "conf": 0.57,
-     "gate": 0.25,
-     "selectivity": 3.57
+     "conf": 0.55,
+     "gate": 0.24,
+     "selectivity": 3.0
     }
    ]
   }
