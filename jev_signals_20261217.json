@@ -1,6 +1,6 @@
 {
  "date": "20261217",
- "generated_at": "2026-12-17T05:02:31.206219+00:00",
+ "generated_at": "2026-12-17T12:37:54.877398+00:00",
  "channel": "JEV: free(jev-1.13-free)",
  "majors": [
   {
@@ -46,25 +46,25 @@
     {
      "hyp_id": "HM102",
      "code": "I",
-     "conf": 0.5,
-     "gate": 0.23,
-     "selectivity": 2.88
+     "conf": 0.51,
+     "gate": 0.24,
+     "selectivity": 2.67
     }
    ]
   },
   {
-   "id": "061bb4004b059b87",
-   "title": "王毅：中美元首达成新合作共识",
+   "id": "9eb4cbbbe34850cb",
+   "title": "字节跳动大模型业务年化收入突破500亿人民币",
    "source": "联合早报-中国",
-   "published_at": "2026-12-16T23:55:35+00:00",
-   "score": 0.765,
+   "published_at": "2026-12-17T05:29:00+00:00",
+   "score": 0.736,
    "hits": [
     {
-     "hyp_id": "HM001",
-     "code": "I",
-     "conf": 0.72,
-     "gate": 0.24,
-     "selectivity": 4.0
+     "hyp_id": "HM102",
+     "code": "C",
+     "conf": 0.51,
+     "gate": 0.18,
+     "selectivity": 4.5
     }
    ]
   },
@@ -73,14 +73,14 @@
    "title": "“习特四会”谈晶片合作释放务实信号 台湾与地区安全成焦点",
    "source": "联合早报-中国",
    "published_at": "2026-12-16T15:26:08+00:00",
-   "score": 0.639,
+   "score": 0.688,
    "hits": [
     {
      "hyp_id": "HM001",
      "code": "I",
-     "conf": 0.56,
-     "gate": 0.25,
-     "selectivity": 3.57
+     "conf": 0.53,
+     "gate": 0.26,
+     "selectivity": 3.71
     }
    ]
   }
