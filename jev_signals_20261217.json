@@ -1,6 +1,6 @@
 {
  "date": "20261217",
- "generated_at": "2026-12-17T12:37:54.877398+00:00",
+ "generated_at": "2026-12-17T19:41:16.813419+00:00",
  "channel": "JEV: free(jev-1.13-free)",
  "majors": [
   {
@@ -46,9 +46,9 @@
     {
      "hyp_id": "HM102",
      "code": "I",
-     "conf": 0.51,
-     "gate": 0.24,
-     "selectivity": 2.67
+     "conf": 0.5,
+     "gate": 0.23,
+     "selectivity": 2.56
     }
    ]
   },
@@ -57,14 +57,14 @@
    "title": "字节跳动大模型业务年化收入突破500亿人民币",
    "source": "联合早报-中国",
    "published_at": "2026-12-17T05:29:00+00:00",
-   "score": 0.736,
+   "score": 0.665,
    "hits": [
     {
      "hyp_id": "HM102",
      "code": "C",
-     "conf": 0.51,
-     "gate": 0.18,
-     "selectivity": 4.5
+     "conf": 0.6,
+     "gate": 0.17,
+     "selectivity": 4.25
     }
    ]
   },
@@ -79,8 +79,8 @@
      "hyp_id": "HM001",
      "code": "I",
      "conf": 0.53,
-     "gate": 0.26,
-     "selectivity": 3.71
+     "gate": 0.24,
+     "selectivity": 3.43
     }
    ]
   }
