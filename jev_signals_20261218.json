@@ -1,6 +1,6 @@
 {
  "date": "20261218",
- "generated_at": "2026-12-18T17:36:58.517384+00:00",
+ "generated_at": "2026-12-18T21:47:40.279915+00:00",
  "channel": "JEV: free(jev-1.13-free)",
  "majors": [
   {
@@ -46,9 +46,9 @@
     {
      "hyp_id": "HM102",
      "code": "C",
-     "conf": 0.6,
-     "gate": 0.16,
-     "selectivity": 4.0
+     "conf": 0.56,
+     "gate": 0.18,
+     "selectivity": 4.5
     }
    ]
   }
