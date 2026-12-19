@@ -1,6 +1,6 @@
 {
  "date": "20261219",
- "generated_at": "2026-12-19T21:05:22.205095+00:00",
+ "generated_at": "2026-12-19T23:53:05.934977+00:00",
  "channel": "JEV: free(jev-1.13-free)",
  "majors": [
   {
@@ -37,34 +37,34 @@
  "signal_count": 4,
  "signals": [
   {
-   "id": "1abfe530fe77420a",
-   "title": "伊拉克以石油资源吸引埃克森美孚雪佛龙，与欧佩克关系趋冷",
-   "source": "新浪财经-7x24直播",
-   "published_at": "2026-12-19T15:00:50+00:00",
-   "score": 0.786,
+   "id": "ac171fd3b22395e4",
+   "title": "美国众议院民主党领袖公布新一届国会议程：包括结束对伊朗战事以及废除美政府实施的关税措施等",
+   "source": "财联社-电报",
+   "published_at": "2026-12-18T21:06:51+00:00",
+   "score": 0.793,
    "hits": [
     {
-     "hyp_id": "HM002",
-     "code": "C",
-     "conf": 0.77,
-     "gate": 0.35,
-     "selectivity": 5.83
+     "hyp_id": "HM101",
+     "code": "I",
+     "conf": 0.51,
+     "gate": 0.2,
+     "selectivity": 2.86
     }
    ]
   },
   {
-   "id": "10b51a39dd873578",
-   "title": "特朗普威胁对加拿大征收50%汽车关税，在最后期限临近之际给加国汽车业施压",
-   "source": "金十数据-快讯",
-   "published_at": "2026-12-19T20:00:24+00:00",
-   "score": 0.798,
+   "id": "ff457f848a5255fb",
+   "title": "伊拉克以石油资源吸引埃克森美孚雪佛龙，与欧佩克关系趋冷",
+   "source": "新浪财经-滚动新闻",
+   "published_at": "2026-12-19T15:00:50+00:00",
+   "score": 0.647,
    "hits": [
     {
-     "hyp_id": "HM101",
+     "hyp_id": "HM002",
      "code": "C",
-     "conf": 0.6,
-     "gate": 0.46,
-     "selectivity": 9.2
+     "conf": 0.72,
+     "gate": 0.32,
+     "selectivity": 5.33
     }
    ]
   },
@@ -79,8 +79,8 @@
      "hyp_id": "HM100",
      "code": "C",
      "conf": 0.66,
-     "gate": 0.26,
-     "selectivity": 6.5
+     "gate": 0.25,
+     "selectivity": 6.25
     }
    ]
   },
@@ -89,14 +89,14 @@
    "title": "特朗普50%汽车关税威胁令加拿大汽车业承压，最后期限正日益临近",
    "source": "金十数据-快讯",
    "published_at": "2026-12-19T20:00:16+00:00",
-   "score": 0.676,
+   "score": 0.648,
    "hits": [
     {
      "hyp_id": "HM101",
      "code": "C",
-     "conf": 0.63,
-     "gate": 0.44,
-     "selectivity": 11.0
+     "conf": 0.64,
+     "gate": 0.41,
+     "selectivity": 10.25
     }
    ]
   }
