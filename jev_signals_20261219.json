@@ -1,6 +1,6 @@
 {
  "date": "20261219",
- "generated_at": "2026-12-19T16:45:59.729606+00:00",
+ "generated_at": "2026-12-19T21:05:22.205095+00:00",
  "channel": "JEV: free(jev-1.13-free)",
  "majors": [
   {
@@ -34,53 +34,69 @@
  ],
  "scanned": 100,
  "failed": 0,
- "signal_count": 3,
+ "signal_count": 4,
  "signals": [
-  {
-   "id": "00d8c7611ba96286",
-   "title": "在与欧佩克关系趋于紧张之际，伊拉克向美国石油巨头抛出橄榄枝",
-   "source": "金十数据-快讯",
-   "published_at": "2026-12-19T15:17:20+00:00",
-   "score": 0.882,
-   "hits": [
-    {
-     "hyp_id": "HM002",
-     "code": "C",
-     "conf": 0.65,
-     "gate": 0.27,
-     "selectivity": 5.4
-    }
-   ]
-  },
   {
    "id": "1abfe530fe77420a",
    "title": "伊拉克以石油资源吸引埃克森美孚雪佛龙，与欧佩克关系趋冷",
    "source": "新浪财经-7x24直播",
    "published_at": "2026-12-19T15:00:50+00:00",
-   "score": 0.837,
+   "score": 0.786,
    "hits": [
     {
      "hyp_id": "HM002",
      "code": "C",
-     "conf": 0.71,
-     "gate": 0.34,
-     "selectivity": 5.67
+     "conf": 0.77,
+     "gate": 0.35,
+     "selectivity": 5.83
     }
    ]
   },
   {
-   "id": "ac171fd3b22395e4",
-   "title": "美国众议院民主党领袖公布新一届国会议程：包括结束对伊朗战事以及废除美政府实施的关税措施等",
-   "source": "财联社-电报",
-   "published_at": "2026-12-18T21:06:51+00:00",
-   "score": 0.793,
+   "id": "10b51a39dd873578",
+   "title": "特朗普威胁对加拿大征收50%汽车关税，在最后期限临近之际给加国汽车业施压",
+   "source": "金十数据-快讯",
+   "published_at": "2026-12-19T20:00:24+00:00",
+   "score": 0.798,
    "hits": [
     {
      "hyp_id": "HM101",
-     "code": "I",
-     "conf": 0.56,
-     "gate": 0.19,
-     "selectivity": 2.71
+     "code": "C",
+     "conf": 0.6,
+     "gate": 0.46,
+     "selectivity": 9.2
+    }
+   ]
+  },
+  {
+   "id": "88f411bc8ad0e780",
+   "title": "我国风光装机预计年底超21亿千瓦，能源供给持续向新向绿",
+   "source": "36氪-快讯",
+   "published_at": "2026-12-18T11:49:53+00:00",
+   "score": 0.598,
+   "hits": [
+    {
+     "hyp_id": "HM100",
+     "code": "C",
+     "conf": 0.66,
+     "gate": 0.26,
+     "selectivity": 6.5
+    }
+   ]
+  },
+  {
+   "id": "9ee0bf7cadca09ee",
+   "title": "特朗普50%汽车关税威胁令加拿大汽车业承压，最后期限正日益临近",
+   "source": "金十数据-快讯",
+   "published_at": "2026-12-19T20:00:16+00:00",
+   "score": 0.676,
+   "hits": [
+    {
+     "hyp_id": "HM101",
+     "code": "C",
+     "conf": 0.63,
+     "gate": 0.44,
+     "selectivity": 11.0
     }
    ]
   }
