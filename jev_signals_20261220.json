@@ -1,6 +1,6 @@
 {
  "date": "20261220",
- "generated_at": "2026-12-20T11:50:23.153989+00:00",
+ "generated_at": "2026-12-20T17:04:13.191970+00:00",
  "channel": "JEV: free(jev-1.13-free)",
  "majors": [
   {
@@ -34,7 +34,7 @@
  ],
  "scanned": 100,
  "failed": 0,
- "signal_count": 3,
+ "signal_count": 2,
  "signals": [
   {
    "id": "10b51a39dd873578",
@@ -46,9 +46,9 @@
     {
      "hyp_id": "HM101",
      "code": "C",
-     "conf": 0.54,
-     "gate": 0.4,
-     "selectivity": 10.0
+     "conf": 0.51,
+     "gate": 0.43,
+     "selectivity": 10.75
     }
    ]
   },
@@ -62,25 +62,9 @@
     {
      "hyp_id": "HM002",
      "code": "C",
-     "conf": 0.72,
-     "gate": 0.33,
-     "selectivity": 6.6
-    }
-   ]
-  },
-  {
-   "id": "9ee0bf7cadca09ee",
-   "title": "特朗普50%汽车关税威胁令加拿大汽车业承压，最后期限正日益临近",
-   "source": "金十数据-快讯",
-   "published_at": "2026-12-19T20:00:16+00:00",
-   "score": 0.648,
-   "hits": [
-    {
-     "hyp_id": "HM101",
-     "code": "C",
-     "conf": 0.6,
-     "gate": 0.44,
-     "selectivity": 11.0
+     "conf": 0.68,
+     "gate": 0.31,
+     "selectivity": 4.43
     }
    ]
   }
