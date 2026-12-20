@@ -1,6 +1,6 @@
 {
  "date": "20261220",
- "generated_at": "2026-12-20T17:04:13.191970+00:00",
+ "generated_at": "2026-12-20T21:16:51.775917+00:00",
  "channel": "JEV: free(jev-1.13-free)",
  "majors": [
   {
@@ -46,9 +46,9 @@
     {
      "hyp_id": "HM101",
      "code": "C",
-     "conf": 0.51,
-     "gate": 0.43,
-     "selectivity": 10.75
+     "conf": 0.52,
+     "gate": 0.44,
+     "selectivity": 11.0
     }
    ]
   },
@@ -62,9 +62,9 @@
     {
      "hyp_id": "HM002",
      "code": "C",
-     "conf": 0.68,
-     "gate": 0.31,
-     "selectivity": 4.43
+     "conf": 0.71,
+     "gate": 0.32,
+     "selectivity": 6.4
     }
    ]
   }
