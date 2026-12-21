@@ -1,6 +1,6 @@
 {
  "date": "20261221",
- "generated_at": "2026-12-21T14:53:30.613696+00:00",
+ "generated_at": "2026-12-21T22:32:25.825401+00:00",
  "channel": "JEV: free(jev-1.13-free)",
  "majors": [
   {
@@ -34,39 +34,6 @@
  ],
  "scanned": 100,
  "failed": 0,
- "signal_count": 2,
- "signals": [
-  {
-   "id": "0eeaf0b0db762376",
-   "title": "广东：推动石油消费用电能、氢基能源替代",
-   "source": "华尔街见闻-快讯",
-   "published_at": "2026-12-21T10:55:30+00:00",
-   "score": 0.748,
-   "hits": [
-    {
-     "hyp_id": "HM100",
-     "code": "C",
-     "conf": 0.52,
-     "gate": 0.16,
-     "selectivity": 3.2
-    }
-   ]
-  },
-  {
-   "id": "9c127d6988348cd5",
-   "title": "周一美股盘前你需要了解的全球要闻",
-   "source": "华尔街见闻-快讯",
-   "published_at": "2026-12-21T13:32:36+00:00",
-   "score": 0.768,
-   "hits": [
-    {
-     "hyp_id": "HM102",
-     "code": "I",
-     "conf": 0.44,
-     "gate": 0.38,
-     "selectivity": 3.8
-    }
-   ]
-  }
- ]
+ "signal_count": 0,
+ "signals": []
 }
