@@ -1,6 +1,6 @@
 {
  "date": "20261222",
- "generated_at": "2026-12-22T13:46:54.221229+00:00",
+ "generated_at": "2026-12-22T20:51:19.835545+00:00",
  "channel": "JEV: free(jev-1.13-free)",
  "majors": [
   {
@@ -41,14 +41,14 @@
    "title": "中国抢先从卫星发射导弹 美防企高管称迎来“斯普特尼克时刻”",
    "source": "联合早报-中国",
    "published_at": "2026-12-22T08:47:11+00:00",
-   "score": 0.792,
+   "score": 0.715,
    "hits": [
     {
      "hyp_id": "HM001",
      "code": "C",
-     "conf": 0.53,
-     "gate": 0.4,
-     "selectivity": 8.0
+     "conf": 0.52,
+     "gate": 0.42,
+     "selectivity": 8.4
     }
    ]
   },
@@ -57,13 +57,20 @@
    "title": "GPT-Ada自己设计CPU，芯片行业怎么看",
    "source": "第一财经-新闻",
    "published_at": "2026-12-22T12:56:24+00:00",
-   "score": 0.771,
+   "score": 0.696,
    "hits": [
+    {
+     "hyp_id": "HM102",
+     "code": "I",
+     "conf": 0.53,
+     "gate": 0.24,
+     "selectivity": 4.8
+    },
     {
      "hyp_id": "HM003",
      "code": "I",
-     "conf": 0.77,
-     "gate": 0.15,
+     "conf": 0.75,
+     "gate": 0.16,
      "selectivity": 4.8
     }
    ]
@@ -73,14 +80,14 @@
    "title": "月之暗面推适配中国国产晶片的低成本AI模型",
    "source": "联合早报-中国",
    "published_at": "2026-12-22T06:32:32+00:00",
-   "score": 0.701,
+   "score": 0.633,
    "hits": [
     {
      "hyp_id": "HM102",
      "code": "I",
-     "conf": 0.69,
-     "gate": 0.24,
-     "selectivity": 4.0
+     "conf": 0.64,
+     "gate": 0.23,
+     "selectivity": 3.83
     }
    ]
   }
