@@ -1,65 +1,66 @@
 {
- "at": "2026-12-23T01:18:00",
+ "at": "2026-12-23T09:49:30",
  "window": "2026-12-20 ~ 2026-12-23",
  "samples": 150,
  "gate_threshold": 0.08,
  "strong_threshold": 0.2,
  "stats": {
-  "hyp_d26158d3": {
-   "samples": 150,
-   "mention_count": 1,
-   "mention_ratio": 0.0067,
-   "signal_count": 0,
-   "signal_ratio": 0.0,
-   "max_gate": 0.11,
-   "mean_gate": 0.0422,
-   "strong_signals": []
-  },
-  "mega_global_economic_crisis": {
-   "samples": 150,
-   "mention_count": 77,
-   "mention_ratio": 0.5133,
-   "signal_count": 5,
-   "signal_ratio": 0.0333,
-   "max_gate": 0.26,
-   "mean_gate": 0.0913,
-   "strong_signals": [
-    0.26,
-    0.24,
-    0.23,
-    0.21,
-    0.2
-   ]
-  },
-  "hyp_e2b46e32": {
-   "samples": 150,
-   "mention_count": 24,
-   "mention_ratio": 0.16,
-   "signal_count": 0,
-   "signal_ratio": 0.0,
-   "max_gate": 0.13,
-   "mean_gate": 0.0589,
-   "strong_signals": []
-  },
   "mega_war3": {
    "samples": 150,
-   "mention_count": 45,
-   "mention_ratio": 0.3,
-   "signal_count": 9,
-   "signal_ratio": 0.06,
+   "mention_count": 41,
+   "mention_ratio": 0.2733,
+   "signal_count": 10,
+   "signal_ratio": 0.0667,
    "max_gate": 0.25,
-   "mean_gate": 0.0732,
+   "mean_gate": 0.0692,
    "strong_signals": [
     0.25,
     0.24,
     0.23,
     0.23,
-    0.23,
     0.22,
     0.21,
     0.21,
-    0.21
+    0.21,
+    0.2,
+    0.2
    ]
+  },
+  "mega_global_economic_crisis": {
+   "samples": 150,
+   "mention_count": 68,
+   "mention_ratio": 0.4533,
+   "signal_count": 5,
+   "signal_ratio": 0.0333,
+   "max_gate": 0.39,
+   "mean_gate": 0.0855,
+   "strong_signals": [
+    0.39,
+    0.26,
+    0.24,
+    0.22,
+    0.2
+   ]
+  },
+  "hyp_d26158d3": {
+   "samples": 150,
+   "mention_count": 3,
+   "mention_ratio": 0.02,
+   "signal_count": 0,
+   "signal_ratio": 0.0,
+   "max_gate": 0.11,
+   "mean_gate": 0.0421,
+   "strong_signals": []
+  },
+  "hyp_e2b46e32": {
+   "samples": 150,
+   "mention_count": 15,
+   "mention_ratio": 0.1,
+   "signal_count": 0,
+   "signal_ratio": 0.0,
+   "max_gate": 0.11,
+   "mean_gate": 0.0553,
+   "strong_signals": []
   }
  }
 }

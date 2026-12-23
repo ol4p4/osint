@@ -1,6 +1,6 @@
 {
  "date": "20261223",
- "generated_at": "2026-12-23T01:16:52.777350+00:00",
+ "generated_at": "2026-12-23T09:48:24.609398+00:00",
  "channel": "JEV: free(jev-1.13-free)",
  "majors": [
   {
@@ -37,32 +37,16 @@
  "signal_count": 4,
  "signals": [
   {
-   "id": "0461c3b87c0fb815",
-   "title": "中信建投：国内AI商业化与国产算力训练双双突破",
-   "source": "新浪财经-7x24直播",
-   "published_at": "2026-12-22T23:47:11+00:00",
-   "score": 0.843,
-   "hits": [
-    {
-     "hyp_id": "HM102",
-     "code": "I",
-     "conf": 0.85,
-     "gate": 0.39,
-     "selectivity": 7.8
-    }
-   ]
-  },
-  {
    "id": "e81e3b3f1f754bd5",
    "title": "中国抢先从卫星发射导弹 美防企高管称迎来“斯普特尼克时刻”",
    "source": "联合早报-中国",
    "published_at": "2026-12-22T08:47:11+00:00",
-   "score": 0.671,
+   "score": 0.715,
    "hits": [
     {
      "hyp_id": "HM001",
      "code": "C",
-     "conf": 0.52,
+     "conf": 0.53,
      "gate": 0.42,
      "selectivity": 8.4
     }
@@ -70,17 +54,17 @@
   },
   {
    "id": "e5d2bdd082e3f55a",
-   "title": "GPT-Ada自己设计CPU，芯片行业怎么看？",
+   "title": "GPT-Ada自己设计CPU，芯片行业怎么看",
    "source": "第一财经-新闻",
    "published_at": "2026-12-22T12:56:24+00:00",
-   "score": 0.653,
+   "score": 0.696,
    "hits": [
     {
      "hyp_id": "HM003",
      "code": "I",
-     "conf": 0.8,
+     "conf": 0.76,
      "gate": 0.15,
-     "selectivity": 5.2
+     "selectivity": 4.6
     }
    ]
   },
@@ -94,9 +78,25 @@
     {
      "hyp_id": "HM102",
      "code": "I",
-     "conf": 0.59,
-     "gate": 0.21,
-     "selectivity": 3.5
+     "conf": 0.63,
+     "gate": 0.23,
+     "selectivity": 3.83
+    }
+   ]
+  },
+  {
+   "id": "be1d17274ce76f3a",
+   "title": "美国芯片出口管制相关法案待签署，国产自主可控中长期逻辑强化",
+   "source": "第一财经-新闻",
+   "published_at": "2026-12-23T02:53:36+00:00",
+   "score": 0.696,
+   "hits": [
+    {
+     "hyp_id": "HM102",
+     "code": "C",
+     "conf": 0.64,
+     "gate": 0.4,
+     "selectivity": 4.44
     }
    ]
   }
