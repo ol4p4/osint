@@ -4,4 +4,4 @@
 
 ## HM102 AI算力与关键材料短缺限制技术商业化速度（1 条）
 
-- `C` gate=0.49 → HM102(0.60) ｜ China Eyes Rare Earth Export Ban as U.S. Chip War Escalates
+- `C` gate=0.50 → HM102(0.63) ｜ China Eyes Rare Earth Export Ban as U.S. Chip War Escalates
