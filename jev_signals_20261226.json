@@ -1,6 +1,6 @@
 {
  "date": "20261226",
- "generated_at": "2026-12-26T17:35:31.908836+00:00",
+ "generated_at": "2026-12-26T21:34:37.191721+00:00",
  "channel": "JEV: free(jev-1.13-free)",
  "majors": [
   {
@@ -34,7 +34,7 @@
  ],
  "scanned": 100,
  "failed": 0,
- "signal_count": 2,
+ "signal_count": 1,
  "signals": [
   {
    "id": "bd9e96b9e0f190a6",
@@ -46,25 +46,9 @@
     {
      "hyp_id": "HM102",
      "code": "I",
-     "conf": 0.6,
-     "gate": 0.17,
-     "selectivity": 4.25
-    }
-   ]
-  },
-  {
-   "id": "f741f66824ac1aa0",
-   "title": "China Eyes Rare Earth Export Ban as U.S. Chip War Escalates",
-   "source": "OilPrice-News",
-   "published_at": "2026-12-23T20:00:00+00:00",
-   "score": 0.251,
-   "hits": [
-    {
-     "hyp_id": "HM102",
-     "code": "C",
-     "conf": 0.63,
-     "gate": 0.5,
-     "selectivity": 3.85
+     "conf": 0.58,
+     "gate": 0.18,
+     "selectivity": 4.5
     }
    ]
   }
