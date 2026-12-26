@@ -1,0 +1,104 @@
+{
+ "date": "20261226",
+ "generated_at": "2026-12-26T01:03:57.009551+00:00",
+ "channel": "JEV: free(jev-1.13-free)",
+ "majors": [
+  {
+   "id": "HM100",
+   "title": "全球能源转型加速导致传统能源需求骤降"
+  },
+  {
+   "id": "HM101",
+   "title": "美加贸易摩擦升级引发全球供应链重构"
+  },
+  {
+   "id": "HM102",
+   "title": "AI算力与关键材料短缺限制技术商业化速度"
+  },
+  {
+   "id": "HM001",
+   "title": "台海冲突升级风险"
+  },
+  {
+   "id": "HM002",
+   "title": "全球能源供应格局重塑导致大国竞争"
+  },
+  {
+   "id": "HM003",
+   "title": "AI技术成本上升触发宏观经济波动与金融风险"
+  },
+  {
+   "id": "HM004",
+   "title": "生物安全事件升级引发跨境防控收紧"
+  }
+ ],
+ "scanned": 100,
+ "failed": 0,
+ "signal_count": 4,
+ "signals": [
+  {
+   "id": "bd9e96b9e0f190a6",
+   "title": "苏州词元券最高补贴30% 苏州外贸增长连跨万亿元台阶",
+   "source": "新浪财经-7x24直播",
+   "published_at": "2026-12-25T15:44:38+00:00",
+   "score": 0.824,
+   "hits": [
+    {
+     "hyp_id": "HM102",
+     "code": "I",
+     "conf": 0.56,
+     "gate": 0.18,
+     "selectivity": 3.6
+    }
+   ]
+  },
+  {
+   "id": "12a277d67a0c8fcd",
+   "title": "伊朗战争迫使航司绕飞，行业年度燃油账单激增1200亿美元",
+   "source": "新浪财经-7x24直播",
+   "published_at": "2026-12-25T19:11:42+00:00",
+   "score": 0.706,
+   "hits": [
+    {
+     "hyp_id": "HM100",
+     "code": "I",
+     "conf": 0.72,
+     "gate": 0.17,
+     "selectivity": 3.4
+    }
+   ]
+  },
+  {
+   "id": "3c86572d5c425b67",
+   "title": "苏州今年头11个月累计进出口超4万亿元，AI成核心拉动力",
+   "source": "华尔街见闻-快讯",
+   "published_at": "2026-12-25T15:46:27+00:00",
+   "score": 0.625,
+   "hits": [
+    {
+     "hyp_id": "HM102",
+     "code": "I",
+     "conf": 0.6,
+     "gate": 0.19,
+     "selectivity": 3.8
+    }
+   ]
+  },
+  {
+   "id": "f741f66824ac1aa0",
+   "title": "China Eyes Rare Earth Export Ban as U.S. Chip War Escalates",
+   "source": "OilPrice-News",
+   "published_at": "2026-12-23T20:00:00+00:00",
+   "score": 0.318,
+   "hits": [
+    {
+     "hyp_id": "HM102",
+     "code": "C",
+     "conf": 0.64,
+     "gate": 0.51,
+     "selectivity": 3.92
+    }
+   ]
+  }
+ ]
+}
