@@ -4,5 +4,5 @@
 
 ## HM102 AI算力与关键材料短缺限制技术商业化速度（2 条）
 
-- `C` gate=0.49 → HM102(0.64) ｜ China Eyes Rare Earth Export Ban as U.S. Chip War Escalates
-- `I` gate=0.17 → HM102(0.58) ｜ 苏州词元券最高补贴30% 苏州外贸增长连跨万亿元台阶
+- `C` gate=0.50 → HM102(0.63) ｜ China Eyes Rare Earth Export Ban as U.S. Chip War Escalates
+- `I` gate=0.17 → HM102(0.60) ｜ 苏州词元券最高补贴30% 苏州外贸增长连跨万亿元台阶
