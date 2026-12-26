@@ -1,13 +1,8 @@
 # JEV 信号扫描 - 20261226
 
-扫描 100 条 / 失败 0 条 / 命中信号 4 条（通道 JEV: free(jev-1.13-free)）
+扫描 100 条 / 失败 0 条 / 命中信号 2 条（通道 JEV: free(jev-1.13-free)）
 
-## HM102 AI算力与关键材料短缺限制技术商业化速度（3 条）
+## HM102 AI算力与关键材料短缺限制技术商业化速度（2 条）
 
-- `C` gate=0.51 → HM102(0.64) ｜ China Eyes Rare Earth Export Ban as U.S. Chip War Escalates
-- `I` gate=0.19 → HM102(0.60) ｜ 苏州今年头11个月累计进出口超4万亿元，AI成核心拉动力
-- `I` gate=0.18 → HM102(0.56) ｜ 苏州词元券最高补贴30% 苏州外贸增长连跨万亿元台阶
-
-## HM100 全球能源转型加速导致传统能源需求骤降（1 条）
-
-- `I` gate=0.17 → HM100(0.72) ｜ 伊朗战争迫使航司绕飞，行业年度燃油账单激增1200亿美元
+- `C` gate=0.49 → HM102(0.64) ｜ China Eyes Rare Earth Export Ban as U.S. Chip War Escalates
+- `I` gate=0.17 → HM102(0.58) ｜ 苏州词元券最高补贴30% 苏州外贸增长连跨万亿元台阶
