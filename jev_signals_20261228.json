@@ -1,6 +1,6 @@
 {
  "date": "20261228",
- "generated_at": "2026-12-28T11:09:50.746967+00:00",
+ "generated_at": "2026-12-28T22:12:37.191543+00:00",
  "channel": "JEV: free(jev-1.13-free)",
  "majors": [
   {
@@ -34,6 +34,23 @@
  ],
  "scanned": 100,
  "failed": 0,
- "signal_count": 0,
- "signals": []
+ "signal_count": 1,
+ "signals": [
+  {
+   "id": "c98830c4a8447152",
+   "title": "从AI押注到石油冲击：六张图表回顾动荡的2026年",
+   "source": "新浪财经-滚动新闻",
+   "published_at": "2026-12-28T14:30:28+00:00",
+   "score": 0.781,
+   "hits": [
+    {
+     "hyp_id": "HM100",
+     "code": "I",
+     "conf": 0.55,
+     "gate": 0.21,
+     "selectivity": 2.62
+    }
+   ]
+  }
+ ]
 }
