@@ -1,6 +1,6 @@
 {
  "date": "20261228",
- "generated_at": "2026-12-28T00:50:03.843561+00:00",
+ "generated_at": "2026-12-28T11:09:50.746967+00:00",
  "channel": "JEV: free(jev-1.13-free)",
  "majors": [
   {
@@ -34,23 +34,6 @@
  ],
  "scanned": 100,
  "failed": 0,
- "signal_count": 1,
- "signals": [
-  {
-   "id": "e9bcb5603ccd739b",
-   "title": "SK海力士提前量产HBM4E AI内存竞争日趋升温",
-   "source": "新浪财经-7x24直播",
-   "published_at": "2026-12-27T23:41:57+00:00",
-   "score": 0.765,
-   "hits": [
-    {
-     "hyp_id": "HM102",
-     "code": "I",
-     "conf": 0.64,
-     "gate": 0.27,
-     "selectivity": 6.75
-    }
-   ]
-  }
- ]
+ "signal_count": 0,
+ "signals": []
 }
