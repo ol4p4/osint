@@ -1,5 +1,5 @@
 {
-  "assessed_at": "2026-12-28",
+  "assessed_at": "2026-12-29",
   "n": 8,
   "items": [
     {
@@ -8,9 +8,9 @@
       "indicator": "老年抚养比(65+/15-64)",
       "current_value": 14.9114314271952,
       "source": "WorldBank",
-      "assessed_at": "2026-12-28",
+      "assessed_at": "2026-12-29",
       "verdict": "uncertain",
-      "reason": "当前值为2025年数据，目标年份为2030年，尚未到期，无法判断是否满足阈值。"
+      "reason": "当前值为2025年数据，而阈值目标为2030年，尚未到期，无法直接比较。"
     },
     {
       "hyp_id": "hyp_e2b46e32_sub3_s2",
@@ -18,9 +18,9 @@
       "indicator": "最终消费占GDP比重",
       "current_value": 56.6789524134646,
       "source": "WorldBank",
-      "assessed_at": "2026-12-28",
+      "assessed_at": "2026-12-29",
       "verdict": "uncertain",
-      "reason": "当前值为单点数据，无法判断居民消费率是否持续走低，缺乏趋势信息。"
+      "reason": "当前值仅为2024年单点数据，无法判断居民消费率是否持续走低或满足证伪阈值中的趋势条件。"
     },
     {
       "hyp_id": "hyp_e2b46e32_sub4_s1",
@@ -28,9 +28,9 @@
       "indicator": "研发支出占GDP比",
       "current_value": 2.57729,
       "source": "WorldBank",
-      "assessed_at": "2026-12-28",
+      "assessed_at": "2026-12-29",
       "verdict": "uncertain",
-      "reason": "当前值为总研发支出占比，未涉及半导体/新能源/AI细分领域数据，无法判断是否满足阈值。"
+      "reason": "当前值为总研发支出占GDP比，未提供半导体/新能源/AI领域的细分数据，无法评估是否支持或证伪阈值。"
     },
     {
       "hyp_id": "HM001",
@@ -38,9 +38,9 @@
       "indicator": "中国军机在东海防空识别区活动频率",
       "current_value": 366.0,
       "source": "检索核实:日本防卫省统合幕僚监部（共同社报道）（次/年度）",
-      "assessed_at": "2026-12-28",
+      "assessed_at": "2026-12-29",
       "verdict": "uncertain",
-      "reason": "当前值为2025年数据，目标比较年份为2027年，尚未到期，无法判断增长是否满足。"
+      "reason": "当前值为2025年数据，阈值要求比较2027年与2026年的变化，但2026年数据缺失，无法判断。"
     },
     {
       "hyp_id": "HM001_A",
@@ -48,9 +48,9 @@
       "indicator": "三国军费开支同比增长率",
       "current_value": 6.6,
       "source": "检索核实:SIPRI 世界军费报告2025（%）",
-      "assessed_at": "2026-12-28",
+      "assessed_at": "2026-12-29",
       "verdict": "uncertain",
-      "reason": "当前值为2025年增长率，目标比较年份为2027年，尚未到期，无法判断三国增长是否满足。"
+      "reason": "当前值为2025年同比增长率，阈值要求比较2027年与2026年的增长，但2026年基数未知，无法判断。"
     },
     {
       "hyp_id": "HM001_A",
@@ -58,9 +58,9 @@
       "indicator": "中国军机进入日本防空识别区次数",
       "current_value": 366.0,
       "source": "检索核实:日本防卫省统合幕僚监部（共同社报道）（次/年度）",
-      "assessed_at": "2026-12-28",
+      "assessed_at": "2026-12-29",
       "verdict": "uncertain",
-      "reason": "当前值为2025年数据，目标比较年份为2027年，尚未到期，无法判断变化是否满足。"
+      "reason": "当前值为2025年数据，阈值要求比较2027年与2026年的变化，但2026年数据缺失，无法判断。"
     },
     {
       "hyp_id": "HM003_B",
@@ -68,9 +68,9 @@
       "indicator": "失业率",
       "current_value": 5.3,
       "source": "macro_snapshot:cn_unrate",
-      "assessed_at": "2026-12-28",
+      "assessed_at": "2026-12-29",
       "verdict": "uncertain",
-      "reason": "当前值仅为中国失业率，未提供日本和韩国数据，且目标年份为2027年，尚未到期，无法判断三国平均变化。"
+      "reason": "当前值仅为中国失业率，缺少日本和韩国数据，无法计算三国平均失业率及比较2027年与2026年的变化。"
     },
     {
       "hyp_id": "HM003_B",
@@ -78,9 +78,9 @@
       "indicator": "青年失业率",
       "current_value": 18.9,
       "source": "macro_snapshot:cn_youth_unrate",
-      "assessed_at": "2026-12-28",
+      "assessed_at": "2026-12-29",
       "verdict": "uncertain",
-      "reason": "当前值仅为中国青年失业率，未提供日本和韩国数据，且目标年份为2027年，尚未到期，无法判断三国平均变化。"
+      "reason": "当前值仅为中国青年失业率，缺少日本和韩国数据，无法计算三国平均青年失业率及比较2027年与2026年的变化。"
     }
   ]
 }
