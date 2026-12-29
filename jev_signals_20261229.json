@@ -1,6 +1,6 @@
 {
  "date": "20261229",
- "generated_at": "2026-12-29T06:21:28.509502+00:00",
+ "generated_at": "2026-12-29T11:22:03.180345+00:00",
  "channel": "JEV: free(jev-1.13-free)",
  "majors": [
   {
@@ -34,37 +34,53 @@
  ],
  "scanned": 100,
  "failed": 0,
- "signal_count": 2,
+ "signal_count": 3,
  "signals": [
   {
-   "id": "13173f23010a342a",
-   "title": "上海攻关十万亿参数级基础模型，还要建设Token工厂",
-   "source": "第一财经-新闻",
-   "published_at": "2026-12-29T04:51:17+00:00",
-   "score": 0.768,
+   "id": "aaa9f97c8e35148a",
+   "title": "国家发展改革委、财政部： 支持乘用车新能源替代",
+   "source": "新浪财经-7x24直播",
+   "published_at": "2026-12-29T10:47:28+00:00",
+   "score": 0.86,
    "hits": [
     {
-     "hyp_id": "HM102",
-     "code": "I",
-     "conf": 0.53,
-     "gate": 0.19,
-     "selectivity": 4.75
+     "hyp_id": "HM100",
+     "code": "C",
+     "conf": 0.5,
+     "gate": 0.15,
+     "selectivity": 3.0
     }
    ]
   },
   {
-   "id": "dd670b7a26c5fe01",
-   "title": "摩尔线程宣布全国产化“庐山”工程，坚定看好本土半导体产业链发展前景",
-   "source": "华尔街见闻-快讯",
-   "published_at": "2026-12-29T02:16:51+00:00",
-   "score": 0.664,
+   "id": "a1c13773b5cbe859",
+   "title": "大陆官媒称2026年是“台独”遭遇全方位挫败的一年",
+   "source": "联合早报-中国",
+   "published_at": "2026-12-29T08:52:57+00:00",
+   "score": 0.744,
    "hits": [
     {
-     "hyp_id": "HM102",
+     "hyp_id": "HM001",
      "code": "I",
-     "conf": 0.76,
-     "gate": 0.31,
-     "selectivity": 6.2
+     "conf": 0.67,
+     "gate": 0.16,
+     "selectivity": 4.0
+    }
+   ]
+  },
+  {
+   "id": "7979b4ac11c9cada",
+   "title": "特朗普称台湾是中国一部分 赖清德：台湾就是台湾",
+   "source": "联合早报-中国",
+   "published_at": "2026-12-29T06:51:29+00:00",
+   "score": 0.723,
+   "hits": [
+    {
+     "hyp_id": "HM001",
+     "code": "C",
+     "conf": 0.65,
+     "gate": 0.27,
+     "selectivity": 5.4
     }
    ]
   }
