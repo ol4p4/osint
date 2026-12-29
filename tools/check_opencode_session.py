@@ -158,7 +158,8 @@ def main():
         return 0
 
     # 失败分级：invalid/no_session 是"这条腿断了"，需要人去处理；
-    # error 多为网络抖动，提示但不建议立即行动。
+    # 401 api_key_expired 是**key 过期**（与 session 无关），必须显式点名，
+    # 否则被笼统说成"网络抖动"误导排查（2026-12-29 实测踩坑）。
     if state == STATE_INVALID:
         msg = ("opencode-desktop 通道的 session **已失效**（上游拒绝）。"
                "云端第 5 条腿当前不可用——不影响前 4 条正常通道，"
@@ -168,6 +169,10 @@ def main():
         msg = "未配置 session，opencode-desktop 通道不生效（前 4 条通道不受影响）。"
     elif state == STATE_NO_KEY:
         msg = "缺少 OPENCODE_API_KEY，opencode-desktop 通道不生效。"
+    elif "api_key_expired" in detail or "401" in detail:
+        msg = ("OPENCODE_API_KEY **已过期**（HTTP 401 api_key_expired）——"
+               "轮换 OpenCode Console 的 API key 并同步更新 config.local.yaml 与 "
+               "GitHub Secret OPENCODE_API_KEY；重新登录桌面客户端不会续期该 key。")
     else:
         msg = "检测未能完成（可能是网络抖动，非 session 问题）：" + detail
 
@@ -181,4 +186,11 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except Exception:
+        import traceback
+        # 2026-12-29：此前 refresh.py 只捕获到 "sys.exit(main())" 这一行，
+        # 真正的异常栈被吞掉，61 轮都看不到根因。显式打印完整 traceback。
+        traceback.print_exc()
+        sys.exit(1)

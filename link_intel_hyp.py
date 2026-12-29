@@ -32,6 +32,40 @@ DOMAIN_MIN_SCORE = 0.34      # DOMAIN 兜底相关性下限（域重叠/联合 <
 EVIDENCE_DAILY_CAP = 20
 ACH_ELIGIBLE_MIN = 0.4       # DOMAIN 兜底证据进入 ACH 诊断队列的分数线（TF-IDF 命中一律 eligible）
 
+# 2026-12-29：evidence_log 无上限增长把 active_hypotheses.json 顶到 102MB，
+# 超过 GitHub 100MB 单文件限制 → commit_hypotheses 永远推不上去（pre-receive
+# GH001 实测拒绝）。每节点只保留最近 EVIDENCE_LOG_KEEP 条，被裁剪条目的
+# intel_ids/story_ids 移入节点级 seen_* 数组保留去重记忆；已诊断历史的权威
+# 记录在 ach_matrix.json（11k 行），不因裁剪丢失。
+EVIDENCE_LOG_KEEP = 300
+
+
+def prune_node_evidence(hyp, keep=None):
+    """裁剪单节点 evidence_log 到最近 keep 条，去重记忆移入 seen_* 数组。
+
+    就地修改 hyp，返回裁剪条数。entry 顺序即时间序（append-only），
+    裁掉的是最旧的。"""
+    keep = EVIDENCE_LOG_KEEP if keep is None else keep
+    ev = hyp.get("evidence_log") or []
+    if len(ev) <= keep:
+        return 0
+    dropped, ev = ev[:-keep], ev[-keep:]
+    seen_i = hyp.setdefault("seen_intel_ids", [])
+    seen_s = hyp.setdefault("seen_story_ids", [])
+    have_i = set(seen_i)
+    have_s = set(seen_s)
+    for e in dropped:
+        for i in (e.get("intel_ids") or []):
+            if i and i not in have_i:
+                have_i.add(i)
+                seen_i.append(i)
+        for s in (e.get("story_ids") or []):
+            if s and s not in have_s:
+                have_s.add(s)
+                seen_s.append(s)
+    hyp["evidence_log"] = ev
+    return len(dropped)
+
 # Domain keyword mapping for fuzzy matching
 DOMAIN_MAP = {
     "能源": ["能源", "石油", "油价", "原油", "天然气", "煤", "电力", "核电", "新能源", "太阳能", "风电", "储能", "OPEC", "IEA", "oil", "energy", "crude", "gas", "nuclear"],
@@ -189,6 +223,12 @@ def update_hyp_evidence(hyp, intel, match_info):
     story_id = intel.get("story_id")  # P0-3 事件聚类：同事件多家报道只记一条证据
 
     # Check if already logged
+    # 2026-12-29：prune 裁掉的最旧条目把 id 移入 seen_* 数组，这里一并查重，
+    # 保证「裁剪不丢去重记忆」——老 intel 不会因不在 evidence_log 里被重复挂载。
+    if intel_id and intel_id in (hyp.get("seen_intel_ids") or []):
+        return 0
+    if story_id and story_id in (hyp.get("seen_story_ids") or []):
+        return 0
     for entry in hyp["evidence_log"]:
         if intel_id in entry.get("intel_ids", []):
             return 0
@@ -219,6 +259,8 @@ def update_hyp_evidence(hyp, intel, match_info):
     if match_info.get("from_child"):
         entry["from_child"] = match_info["from_child"]
     hyp["evidence_log"].append(entry)
+    # 2026-12-29：就地限界，防 evidence_log 再次无上限增长撑爆 100MB 文件限制
+    prune_node_evidence(hyp)
 
     # 2026-09-28 移除"涨跌词计数 ±0.01"置信度调整。
     # 原实现按情报正文里的涨跌词（增长/上升/下跌/暴跌…）增减 confidence，

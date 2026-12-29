@@ -25,9 +25,23 @@ function Log($m) { Add-Content -Path $log -Value $m }
 Log ("[{0}] watchdog run" -f (Get-Date -Format 'yyyy-MM-dd HH:mm:ss'))
 
 # --- 并发锁: 避免与 OsintRefresh / 手动刷新同时跑 refresh.py / daily_run.ps1 ---
+# 2026-12-29：与 refresh.py 的 PID 存活判据对齐——只看锁龄时，进程被强杀后
+# 残留锁会让 watchdog 连续多轮空跳过（实测 12-28/12-29 全部 lock held, skip）。
 if (Test-Path $lock) {
     $lockAge = (New-TimeSpan -Start (Get-Item $lock).LastWriteTime -End (Get-Date)).TotalHours
-    if ($lockAge -lt 2) { Log ("  lock held (age {0}h), skip" -f [math]::Round($lockAge,1)); exit 0 }
+    $holderPid = 0
+    $pidAlive = $false
+    try { $holderPid = [int]((Get-Content $lock -Raw -ErrorAction Stop).Trim()) } catch {}
+    if ($holderPid -gt 0) {
+        $pidAlive = [bool](Get-Process -Id $holderPid -ErrorAction SilentlyContinue)
+    }
+    if ($lockAge -lt 2 -and $pidAlive) {
+        Log ("  lock held by live pid {0} (age {1}h), skip" -f $holderPid, [math]::Round($lockAge,1))
+        exit 0
+    }
+    if ($lockAge -lt 2) {
+        Log ("  stale lock (pid {0} dead, age {1}h), taking over" -f $holderPid, [math]::Round($lockAge,1))
+    }
     Remove-Item $lock -Force -ErrorAction SilentlyContinue
 }
 

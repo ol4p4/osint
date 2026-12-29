@@ -23,6 +23,14 @@
         --value 6.6 --unit "%" --as-of 2025-12 \
         --source-url "https://www.sipri.org/..." --source-name SIPRI \
         --quote "China's spending rose by 7.4 per cent to $336 billion"
+    python tools/indicator_facts.py --import facts_batch.json  # 批量导入
+
+`--import` 接受三种形态：
+    [{"indicator": "...", "value": 1.2, "as_of": "...", ...}, ...]
+    {"facts": {"指标名": {...}, ...}}
+    {"指标名": {...}, ...}
+每条都过与 --add 相同的反幻觉闸门；已有条目的 as_of 更新时才会覆盖，
+更旧的批次会被拒绝（防止回填把新值冲掉）。
 
 配套：`fetch_indicator_value` 读 `data/indicator_facts.json`（见 verify_hypotheses）。
 """
@@ -68,6 +76,8 @@ def validate(entry):
         errs.append("quote 不能为空（必须给原文片段，防止凭记忆填数）")
     if entry.get("value") is None:
         errs.append("value 不能为空")
+    elif isinstance(entry["value"], bool) or not isinstance(entry["value"], (int, float)):
+        errs.append("value 必须是数值（不接受字符串/布尔）")
     if not (entry.get("as_of") or "").strip():
         errs.append("as_of 不能为空（数据时点，如 2025-12）")
     if not (entry.get("source_name") or "").strip():
@@ -86,9 +96,40 @@ def _months_old(as_of):
     return (now.year - y) * 12 + (now.month - mo)
 
 
+def _check_no_regression(facts, name, entry, errs):
+    """防回退：旧批次不得覆盖更新的 as_of 值（--import/--add 共用）。"""
+    old = facts.get(name)
+    if old and not errs:
+        old_m = _months_old(old.get("as_of"))
+        new_m = _months_old(entry.get("as_of"))
+        if old_m is not None and new_m is not None and new_m > old_m:
+            errs.append(f"as_of 更旧（现有 {old.get('as_of')} 新于 {entry.get('as_of')}），拒绝回退")
+    return old
+
+
+def _norm_entries(data):
+    """--import 的三种输入形态 → [(name, entry)]"""
+    if isinstance(data, list):
+        out = []
+        for item in data:
+            if not isinstance(item, dict):
+                continue
+            name = item.get("indicator") or item.get("name")
+            if name:
+                out.append((name, item))
+        return out
+    if isinstance(data, dict):
+        if isinstance(data.get("facts"), dict):
+            return list(data["facts"].items())
+        return [(k, v) for k, v in data.items() if isinstance(v, dict)]
+    return []
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--add", metavar="INDICATOR", help="指标名（须与假设树完全一致）")
+    ap.add_argument("--import", dest="import_file", metavar="FILE",
+                    help="批量导入 JSON（逐条过反幻觉闸门）")
     ap.add_argument("--value", type=float)
     ap.add_argument("--unit", default="")
     ap.add_argument("--as-of", dest="as_of", default="")
@@ -104,6 +145,44 @@ def main():
 
     facts = load_facts()
 
+    if args.import_file:
+        try:
+            data = json.loads(Path(args.import_file).read_text(encoding="utf-8"))
+        except Exception as e:
+            print(f"读取失败: {e}")
+            raise SystemExit(1)
+        entries = _norm_entries(data)
+        if not entries:
+            print("没有可导入的条目（支持 list / {facts:{}} / {name:{}}）")
+            raise SystemExit(1)
+        accepted = rejected = 0
+        for name, item in entries:
+            entry = {
+                "value": item.get("value"), "unit": item.get("unit", ""),
+                "as_of": item.get("as_of", ""),
+                "source_url": item.get("source_url", ""),
+                "source_name": item.get("source_name", ""),
+                "quote": item.get("quote", ""),
+                "note": item.get("note", ""),
+                "filled_by": item.get("filled_by") or args.filled_by,
+                "filled_at": item.get("filled_at")
+                             or datetime.datetime.now().strftime("%Y-%m-%d"),
+            }
+            errs = validate(entry)
+            old = _check_no_regression(facts, name, entry, errs)
+            if errs:
+                rejected += 1
+                print(f"  拒收 {name}: " + "；".join(errs))
+                continue
+            facts[name] = entry
+            accepted += 1
+            print(f"  {'更新' if old else '新增'} {name} = "
+                  f"{entry['value']}{entry['unit']} ({entry['as_of']})")
+        if accepted:
+            save_facts(facts)
+        print(f"批量导入完成：接受 {accepted}，拒绝 {rejected}")
+        return
+
     if args.add:
         entry = {
             "value": args.value, "unit": args.unit, "as_of": args.as_of,
@@ -113,12 +192,12 @@ def main():
             "filled_at": datetime.datetime.now().strftime("%Y-%m-%d"),
         }
         errs = validate(entry)
+        old = _check_no_regression(facts, args.add, entry, errs)
         if errs:
             print("拒绝写入（反幻觉闸门）：")
             for e in errs:
                 print("  - " + e)
             raise SystemExit(1)
-        old = facts.get(args.add)
         facts[args.add] = entry
         save_facts(facts)
         print(f"{'更新' if old else '新增'}事实: {args.add} = {args.value}{args.unit} "

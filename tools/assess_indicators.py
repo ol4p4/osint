@@ -84,12 +84,14 @@ def collect_targets(hyps):
 def _build_prompt(items):
     lines = []
     for i, (h, ind) in enumerate(items):
+        note = ind.get("value_note") or ""
         lines.append(
             f"{i}. 指标「{ind.get('name')}」（所属假设：{h.get('title', '')}）\n"
             f"   当前值：{ind.get('current_value')}（来源：{ind.get('data_source')}，"
             f"{ind.get('last_updated') or '日期未标'}）\n"
             f"   支持阈值：{ind.get('threshold_support') or '未给'}\n"
             f"   证伪阈值：{ind.get('threshold_refute') or '未给'}"
+            + (f"\n   口径说明：{note}" if note else "")
         )
     return "请逐条判定下列指标（返回 JSON 数组）：\n\n" + "\n".join(lines)
 
@@ -194,6 +196,13 @@ def main():
                           "indicator": ind.get("name"), "current_value": ind.get("current_value"),
                           "source": ind.get("data_source"), "assessed_at": today, **r})
         print(f"  {ind.get('name')}: {r['verdict']} — {r['reason'][:60]}")
+
+    # 2026-12-29：AI 通道全断时 results 为空，不能把已有的 8 条判定覆写成 n=0
+    # （CI 与本地并发跑时尤其危险——空的本地结果会随 commit 顶掉云端有效判定）。
+    # 只有拿到至少一条判定才写盘；全失败保留旧文件、不写当日节流戳。
+    if not out_items:
+        print("判定结果为空（AI 通道不可用），保留现有 indicator_assessments.json")
+        return
 
     # **不回写假设树**（2026-10-10 设计决策）：active_hypotheses.json 已有
     # link/verify/ach/probe 四个写入方，再加一个只会扩大竞态面。判定结果是

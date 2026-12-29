@@ -316,7 +316,11 @@ def call_ai(config, prompt):
             raise ValueError("empty response")
         except Exception as e:
             last_err = e
-            print("[IMPACT] model " + str(m.get("model")) + " failed: " + str(e))
+            es = str(e)
+            print("[IMPACT] model " + str(m.get("model")) + " failed: " + es[:300])
+            # 过期 key 重试无意义：当前 key 所有模型全 401，直接短路剩余同 key 通道
+            if "api_key_expired" in es or "401" in es:
+                raise RuntimeError("OPENCODE_API_KEY expired; rotate key in config.local.yaml / GitHub Secrets") from e
     raise last_err if last_err else RuntimeError("no models available")
 
 
@@ -483,6 +487,11 @@ def main():
             results = parse_json_array(call_ai(config, build_prompt([it for _, it in batch])))
         except Exception as e:
             print(f"[IMPACT] batch {i} failed: {e}")
+            # 2026-12-29：key 过期不会在本轮内自愈，后续批次只会重复同一条
+            # 失败链（dots 超时 150s + 全模型 401）——直接终止本轮。
+            if "OPENCODE_API_KEY expired" in str(e):
+                print("[IMPACT] aborting remaining batches (key expired)")
+                break
             continue
         by_id = {r.get("id"): r for r in results if isinstance(r, dict) and r.get("id")}
         for f, it in batch:

@@ -1,8 +1,12 @@
-feedparser==6.0.10
-requests==2.32.3
-lxml==5.3.0
+# 2026-10-22 安全升级：requests 2.32.3 -> 2.34.2（CVE-2024-47081）；
+# feedparser/pyyaml/lxml 升到当前最新。lxml Windows wheel 仍捆绑
+# libxml2 2.11.9（CVE-2025-24928 需 DTD 验证才可利用）；本项目只用
+# lxml.html 解析 RSS/HTML，未开启 DTD 验证。
+feedparser==6.0.14
+requests==2.34.2
+lxml==6.1.3
 cssselect==1.2.0
-pyyaml==6.0.1
+pyyaml==6.0.3
 # 中文分词（2026-09-30）：cluster_stories 从字符 2-gram 升级为语料学习词表
 # （Si et al., TACL 2023 的做法）。词表 data/.sp_unigram.model 由
 # tools/train_sp_tokenizer.py 训练；缺失时自动降级 2-gram，不阻塞。

@@ -286,6 +286,11 @@ def translate_batch(items, api_key, deadline=None):
                     batch_done = True
                     break
                 except Exception as e:
+                    es = str(e)
+                    # 过期 key 重试无意义（每个模型×2 次全 401），直接换下一个通道
+                    if "api_key_expired" in es or "401" in es:
+                        print(f"[translate_local] batch {i//BATCH_SIZE} [{model}] key expired, skipping channel")
+                        break
                     if attempt == 0:
                         print(f"[translate_local] batch {i//BATCH_SIZE} [{model}] attempt 1 failed: {e}, retrying")
                     else:

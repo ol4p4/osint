@@ -321,7 +321,14 @@ CRITICAL requirements for thresholds:
                 result = json.loads(response)
         except Exception as e:
             print("[ENGINE] Verify failed: " + str(e))
-            result = {"verdict": "inconclusive", "new_confidence": hyp.get("confidence", 0.5), "reasoning": str(e)}
+            # 2026-12-29：此前把 JSON 解析异常信息写进 reasoning 并落
+            # verification_result="inconclusive"，record_resolution 据此把
+            # "Expecting property name..." 当成裁判结论永久存档（幂等跳过），
+            # 6 条有效假设因此被假结论锁死。解析失败必须显式标记，不落判定。
+            hyp["verification_result"] = "parse_error"
+            hyp["reconciliation_notes"] = ""
+            hyp["verify_score"] = None
+            return False
         # P1-2（学 LLM-as-a-Verifier）：1-20 连续分确定性映射 verdict，消除离散档平局问题；
         # score 缺失/非法时尊重模型自报 verdict（向后兼容）
         score = result.get("score")
@@ -352,11 +359,16 @@ CRITICAL requirements for thresholds:
                     refutes.append(str(sp["threshold_refute"]))
             if refutes:
                 hyp["falsification_criteria"] = "；".join(refutes[:3])
-        return hyp
+        return True
 
     def record_resolution(self, hyp, pre_conf):
         """P0-1 校准前置：到期假设的验证结果落 resolutions.jsonl（按 hyp_id 幂等追加）。
         confidence_at_deadline 记录验证前的置信度（系统持有的'预测'），供 calibration.py 算 Brier。"""
+        # 解析失败/未验证的不得落 resolutions（2026-12-29）：否则把异常字符串
+        # 当裁判结论永久存档，且按 hyp_id 幂等跳过，下周无法重试。
+        if hyp.get("verification_result") == "parse_error":
+            print("[ENGINE] Resolution skipped (parse_error): " + str(hyp.get("id")))
+            return
         res_file = self.output_dir / "hypotheses" / "resolutions.jsonl"
         res_file.parent.mkdir(parents=True, exist_ok=True)
         seen = set()
@@ -549,8 +561,9 @@ CRITICAL requirements for thresholds:
             print(f"[ENGINE] Due for verification: {len(due)}")
             for h in due:
                 pre_conf = h.get("confidence", 0.5)  # 验证前置信度 = 校准用的'预测'
-                self.verify_hypothesis(h, self.analyzer)
-                self.record_resolution(h, pre_conf)
+                ok = self.verify_hypothesis(h, self.analyzer)
+                if ok:
+                    self.record_resolution(h, pre_conf)
                 print("  " + h.get("title", "?") + ": " + str(h.get("verification_result", "")))
         # 3) 保存同一个列表（修复原版保存错误对象导致验证结果不落盘的 bug）
         self.save_active_hypotheses(hyps)

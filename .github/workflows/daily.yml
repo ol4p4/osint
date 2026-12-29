@@ -1,4 +1,4 @@
-name: Intelligence Pipeline (6x/day)
+name: Intelligence Pipeline (8x/day)
 
 on:
   schedule:
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: [master]
-    # 仅配置/文档变更触发 (CI 自身只提交 intel jsonl, 不会命中这些路径 → 不会循环触发)
+    # 仅配置/文档/代码变更触发 (CI 自身只提交 intel jsonl, 不会命中这些路径 → 不会循环触发)
     paths:
       - "sources.yaml"
       - "config.yaml"
@@ -15,11 +15,15 @@ on:
       - "AGENTS.md"
       - "HANDOFF.md"
       - "docs/**"
+      - "cloud/**"
+      - "local/**"
+      - "tools/**"
+      - "verify_hypotheses.py"
+      - "gen_dashboard.py"
       - ".github/workflows/**"
 
 permissions:
   contents: write
-  actions: write
 
 jobs:
   collect:
@@ -29,9 +33,9 @@ jobs:
     timeout-minutes: 40
     
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.11"
           cache: "pip"
@@ -40,10 +44,34 @@ jobs:
         run: |
           pip install -q --upgrade pip
           pip install -q -r requirements.txt
+
+      - name: Audit dependencies & regression tests
+        run: |
+          python -c "import lxml.etree as e; print('lxml', e.LXML_VERSION, 'libxml2', e.LIBXML_VERSION)"
+          python tools/test_dashboard_escape.py
+          # SRI 校验：Chart.js 哈希若与 CDN 实际字节不符，浏览器会拒绝加载脚本、
+          # 看板所有图表静默空白。CI 侧外网可达，每次核实一次。
+          python - <<'PY'
+          import base64, hashlib, re, urllib.request
+          from pathlib import Path
+          html = Path('gen_dashboard.py').read_text(encoding='utf-8')
+          m = re.search(r'https://cdn\.jsdelivr\.net/npm/chart\.js@[\d.]+/dist/chart\.umd\.min\.js" integrity="(sha384-[^"]+)"', html)
+          assert m, 'Chart.js SRI attribute not found'
+          url = m.group(0).split('"')[0]
+          blob = urllib.request.urlopen(url, timeout=30).read()
+          actual = 'sha384-' + base64.b64encode(hashlib.sha384(blob).digest()).decode()
+          assert actual == m.group(1), f'Chart.js SRI mismatch: expected {m.group(1)}, actual {actual}'
+          print('Chart.js SRI verified:', actual)
+          PY
+          # pip-audit 是外部 advisory 探测（网络/数据库不可达属环境依赖），
+          # 保留降级但输出显式标记，不静默成绿。
+          pip install -q pip-audit && pip-audit -r requirements.txt || echo "::warning title=pip-audit::dependency audit unavailable or findings present"
       
       - name: Start RSSHub (local container, for Chinese sources)
         run: |
           docker rm -f rsshub 2>/dev/null || true
+          # TODO(2026-10-22): pin to a digest when Docker Hub is reachable:
+          #   docker manifest inspect diygod/rsshub:latest | jq -r .digest
           docker run -d --name rsshub -p 1200:1200 diygod/rsshub:latest
           timeout 90 bash -c 'until curl -s -o /dev/null http://localhost:1200/healthz; do sleep 3; done' || echo "RSSHub slow start, continue anyway"
           curl -s -o /dev/null -w "RSSHub ready: %{http_code}\n" http://localhost:1200/ || true
@@ -142,7 +170,10 @@ jobs:
           OC_DESKTOP_SESSION: ${{ secrets.OC_DESKTOP_SESSION }}
         run: |
           cd ${{ github.workspace }}
-          python tools/assess_indicators.py --force || echo "Assess skipped"
+          python tools/assess_indicators.py --force
+          # 2026-12-29：AI 通道不可用时脚本会保留旧文件并打印提示，但绝不静默
+          # 覆盖成 n=0；此处断言产物非空且真有判定，防止 CI 绿灯假象。
+          python -c "import json; d=json.load(open('data/indicator_assessments.json',encoding='utf-8')); assert d.get('n',0)>0, 'indicator_assessments empty'; print('assess ok:', d['n'])"
 
       # 参谋周报（2026-10-12 新增）：周报原只有本地一条路径，实测周循环会在
       # AI 通道断供时静默挂死（零 CPU/网络超 5 分钟、无声退出、周报未产出），
@@ -261,7 +292,7 @@ jobs:
           PYEOF
           echo "publish rc=$?"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: intel-daily
           path: |
@@ -284,20 +315,17 @@ jobs:
           ls -la intel_raw_${TODAY}.jsonl 2>/dev/null || echo "intel_raw_${TODAY}.jsonl not found"
           # 只提交 final 情报与摘要；raw/rss/list 中间产物不进 git（防仓库膨胀，本地合并不依赖它们）
           # 2026-09-10: 移除 hypotheses/（仓库根旧树 8-27 已删除；活跃树在 data/hypotheses，本地管理不入 CI）
-          git add intel_${TODAY}.jsonl intel_summary_${TODAY}.json briefing_*.md 2>/dev/null || true
-          git add -A intel_2*.jsonl 2>/dev/null || true
-          # JEV 信号扫描 + ACH 诊断产物 (2026-10-08): 让线上判定结果随仓库带回本地
-          git add jev_signals_*.json jev_signals_*.md ach_diagnosis_*.json 2>/dev/null || true
-          # 云端周报 (2026-10-12): 周一生成，随仓库带回本地由 tools/merge_ci_weekly.py 收编
-          git add weekly_cloud_*.md 2>/dev/null || true
-          # 探针读数 + 指标判定 (2026-10-14): 云端产物随仓库带回本地
-          # (merge_ci_probe 收编探针读数；indicator_assessments 供看板合并)
-          # ⚠️ 两条独立 git add（2026-10-14 踩坑）：`git add a b` 里若 b 的
-          # pathspec 无匹配，整条命令 fatal、**连 a 也不暂存**（实测复现）。
-          # 首版合成一条 + `2>/dev/null || true` 把 fatal 吞了 → probe_cloud
-          # 明明生成了却没进 commit。多产物暂存必须逐条、各自兜底。
-          git add probe_cloud_*.json 2>/dev/null || true
-          git add data/indicator_assessments.json 2>/dev/null || true
+          # 2026-12-29：逐条独立暂存 + 失败显式告警。
+          # `git add a b` 里若 b 的 pathspec 无匹配，整条 fatal 连 a 也不暂存；
+          # 此前 `2>/dev/null || true` 把 fatal 吞成绿灯，产物静默缺失。
+          git add intel_${TODAY}.jsonl intel_summary_${TODAY}.json briefing_*.md 2>/dev/null || echo "::warning title=git-add::today intel/briefing pathspec missing"
+          git add -A intel_2*.jsonl 2>/dev/null || echo "::warning title=git-add::intel_2*.jsonl missing"
+          git add jev_signals_*.json jev_signals_*.md ach_diagnosis_*.json 2>/dev/null || echo "::warning title=git-add::jev/ach diagnosis missing"
+          git add weekly_cloud_*.md 2>/dev/null || echo "::warning title=git-add::weekly_cloud missing"
+          git add probe_cloud_*.json 2>/dev/null || echo "::warning title=git-add::probe_cloud missing"
+          git add data/indicator_assessments.json 2>/dev/null || echo "::warning title=git-add::indicator_assessments missing"
+          # 核心产出必须有当日 intel，否则让 CI 真失败而不是发空绿
+          test -f intel_${TODAY}.jsonl || { echo "::error title=CI::no intel for today"; exit 1; }
           git status
           if git diff --staged --quiet; then
             echo "No changes to commit"
@@ -321,7 +349,7 @@ jobs:
         run: |
           echo "## Intelligence Pipeline Summary" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
-          if [ -f intel_summary_*.json ]; then
+          if compgen -G "intel_summary_*.json" > /dev/null; then
             cat intel_summary_*.json | jq -r "
               \"**Date**: \\(.date)\n\",
               \"**Total Raw**: \\(.total_raw)\n\",

@@ -35,6 +35,10 @@ import sys
 import tempfile
 from pathlib import Path
 
+# 调用方可能是 pythonw（GUI 子系统，无控制台）：不加此标志的控制台子进程
+# （gh/git）会各自新开可见窗口，每轮刷新弹出多个黑框。
+_NO_WINDOW = subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
+
 PROJECT = Path(__file__).resolve().parent.parent
 BASE = PROJECT / "data"
 DIST = BASE / "dist"
@@ -68,6 +72,7 @@ def build():
         r = subprocess.run(
             [sys.executable, str(PROJECT / script)],
             cwd=str(PROJECT), capture_output=True, text=True, env=_gen_env(),
+            creationflags=_NO_WINDOW,
         )
         if r.returncode != 0:
             print(f"publish_pages: {script} 失败: {(r.stderr or r.stdout)[:200]}")
@@ -105,7 +110,7 @@ def _gh_ok():
         return True
     try:
         r = subprocess.run(["gh", "auth", "status"], capture_output=True,
-                           text=True, timeout=30)
+                           text=True, timeout=30, creationflags=_NO_WINDOW)
         return r.returncode == 0
     except Exception:
         return False
@@ -136,6 +141,7 @@ def push_via_gh(dist_index):
             ["gh", "api"] + args + (["--input", "-"] if body is not None else []),
             input=_json.dumps(body) if body is not None else None,
             capture_output=True, text=True, timeout=timeout,
+            creationflags=_NO_WINDOW,
         )
 
     # 1) 建 blob
@@ -205,7 +211,8 @@ def push(dist_index):
     try:
         def run(args, cwd=tmp, timeout=180):
             return subprocess.run(args, cwd=str(cwd), capture_output=True,
-                                  text=True, timeout=timeout, env=_git_env())
+                                  text=True, timeout=timeout, env=_git_env(),
+                                  creationflags=_NO_WINDOW)
 
         remote = run(["git", "remote", "get-url", _REMOTE],
                      cwd=PROJECT).stdout.strip() or \
@@ -261,7 +268,7 @@ def main():
     if "--check" in sys.argv:
         r = subprocess.run(["git", "ls-remote", "--heads", _REMOTE, BRANCH],
                            cwd=str(PROJECT), capture_output=True, text=True,
-                           env=_git_env(), timeout=120)
+                           env=_git_env(), timeout=120, creationflags=_NO_WINDOW)
         print(f"远端 {BRANCH}: {(r.stdout or r.stderr).strip()[:120] or '(不存在)'}")
         return
     idx = build()

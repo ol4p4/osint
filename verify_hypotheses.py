@@ -11,15 +11,30 @@
   再退 FRED/WorldBank/Frankfurter（域名白名单不变）
 - deadline 回填见 tools/fill_deadline.py（空/远期 deadline 导致验证从不触发的另一半修复）
 """
-import json, re, sys, socket, ipaddress, urllib.request, urllib.error
+import json, os, re, socket, ipaddress, urllib.request, urllib.error
 from pathlib import Path
 from urllib.parse import urlparse
-from datetime import datetime, timezone, timedelta
+from datetime import datetime
 
 # SSRF 防护：仅 https + 域名白名单 + 解析结果不得指向私有/环回/保留地址
 ALLOWED_HOSTS = {
-    "api.stlouisfed.org", "api.frankfurter.app", "api.gold-api.com", "api.worldbank.org",
+    "fred.stlouisfed.org", "api.frankfurter.app", "api.gold-api.com", "api.worldbank.org",
 }
+
+def _resolve_root():
+    """解析项目根（与 gen_dashboard/calibration 同规格）：OSINT_ROOT 覆盖，默认 D:\\osint。"""
+    default = Path(r"D:\osint")
+    raw = (os.environ.get("OSINT_ROOT") or "").strip()
+    if not raw or ".." in raw.replace("\\", "/").split("/"):
+        return default
+    p = Path(raw)
+    return p if p.is_absolute() else default
+
+
+ROOT = _resolve_root()
+DATA = ROOT / "data"
+
+
 
 def _safe_fetch_bytes(url, timeout=10):
     parsed = urlparse(url)
@@ -33,17 +48,37 @@ def _safe_fetch_bytes(url, timeout=10):
         if ip.is_private or ip.is_loopback or ip.is_reserved or ip.is_link_local or ip.is_multicast:
             raise ValueError("host resolves to forbidden address: " + str(ip))
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read()
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return resp.read()
+    except urllib.error.HTTPError:
+        raise                      # 真 HTTP 状态，重试无意义
+    except Exception:
+        # 本机 IPv6 出口不稳定（实测 FRED 走 IPv6 必超时、强制 IPv4 0.2s 返回），
+        # 超时/连接类错误强制 IPv4 重试一次。
+        # 2026-12-29：只重绑本进程的 getaddrinfo 并立即还原，避免全局 monkeypatch
+        # 并发竞态（旧实现若重试成功/抛错路径未 finally 会永久污染进程）。
+        _orig = socket.getaddrinfo
+
+        def _ipv4_only(host, port, family=0, *a, **k):
+            return _orig(host, port, socket.AF_INET, *a, **k)
+
+        socket.getaddrinfo = _ipv4_only
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return resp.read()
+        finally:
+            socket.getaddrinfo = _orig
 
 def _fetch_json(url, timeout=10):
     return json.loads(_safe_fetch_bytes(url, timeout))
 
-HYP_FILE = Path(r"D:\osint\data\hypotheses\active_hypotheses.json")
-INTEL_DIR = Path(r"D:\osint\data")
-HISTORY_FILE = Path(r"D:\osint\data\indicator_history.json")
-MACRO_FILE = Path(r"D:\osint\data\macro_indicators.json")
-FACTS_FILE = Path(r"D:\osint\data\indicator_facts.json")
+HYP_FILE = DATA / "hypotheses" / "active_hypotheses.json"
+INTEL_DIR = DATA
+HISTORY_FILE = DATA / "indicator_history.json"
+MACRO_FILE = DATA / "macro_indicators.json"
+FACTS_FILE = DATA / "indicator_facts.json"
+EVENT_LEDGER_FILE = DATA / "event_ledgers" / "taiwan_military_exercises.json"
 
 # FRED series mapping for known indicators
 FRED_SERIES = {
@@ -55,11 +90,18 @@ FRED_SERIES = {
     "M1": "MABMM101CN189S",
     "M2": "MABMM201CN189S",
     "LPR": None,
-    "国内原油产量": "CHNRCOILPROD",
+    "国内原油产量": None,   # CHNRCOILPROD 实测 404（FRED 无此序列），走事实库
     "全球新增可再生能源装机": None,
     "中国对美出口占比": None,
     "稀土出口配额": None,
     "碳酸锂现货价": None,
+    "金融压力指数": "NFCI",   # 芝加哥联储全国金融状况指数（水平值，负=宽松）
+}
+
+# FRED 需要转换的指标：指标名 → (series_id, units)
+# units=pc1 即同比百分比变化；核心 PCE 原始序列是指数水平，不能直接当"通胀率"用。
+FRED_TRANSFORMS = {
+    "核心PCE通胀率": ("PCEPILFE", "pc1"),
 }
 
 # NBS indicators
@@ -128,18 +170,34 @@ def threshold_satisfied(value, thr):
         return value <= num
     return abs(value - num) < 1e-9
 
-def fetch_fred(series_id):
-    """Fetch latest value from FRED (no API key needed for observation)"""
+def fetch_fred(series_id, units=None):
+    """Fetch latest value from FRED via public CSV endpoint.
+
+    2026-10-20：api.stlouisfed.org 的 DEMO_KEY 已失效（HTTP 400），改用
+    fredgraph.csv（无 key，fetch_macro_indicators 同款端点）。units='pc1'
+    即同比百分比变化（核心 PCE 等指数型序列必须转换后才能当通胀率用）。
+    """
     if not series_id:
         return None
     try:
-        url = f"https://api.stlouisfed.org/fred/series/observations?series_id={series_id}&sort_order=desc&limit=1&api_key=DEMO_KEY&file_type=json"
-        data = _fetch_json(url)
-        obs = data.get("observations", [])
-        if obs:
-            val = obs[0].get("value")
-            if val and val != ".":
-                return {"value": float(val), "date": obs[0].get("date", ""), "source": "FRED"}
+        url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}"
+        if units:
+            url += f"&transformation={units}"
+        text = _safe_fetch_bytes(url, timeout=20).decode("utf-8", "replace")
+        last_date, last_val = "", None
+        for line in text.splitlines():
+            line = line.strip()
+            if not line or line.startswith("DATE"):
+                continue
+            parts = line.split(",")
+            if len(parts) >= 2 and parts[1] not in (".", ""):
+                try:
+                    last_val = float(parts[1])
+                    last_date = parts[0]
+                except ValueError:
+                    continue
+        if last_val is not None:
+            return {"value": last_val, "date": last_date, "source": "FRED"}
     except Exception as e:
         print(f"  FRED fetch failed for {series_id}: {e}")
     return None
@@ -268,6 +326,55 @@ def lookup_facts(indicator_name):
             "quote": e.get("quote", ""),
             "note": e.get("note", "")}
 
+def lookup_event_count(indicator_name):
+    """公开军演事件台账计数（2026-10-20）：事件型指标没有官方连续统计序列，
+    由 tools/military_exercise_ledger.py 维护的事件台账按固定规则汇总——
+    只收公开宣布的演习/实弹射击（官方公告或权威媒体转引官方通报），
+    同一演习多次公告合并、多日计一次；计数按 date_start 落在窗口内。
+
+    返回的 value 是**今年同期**的大陆口径计数（该指标声明来源为国防部）；
+    台湾当局次数与去年同期对比写进 note，供 AI 裁判做"同期增100%"类判定。
+    台账没有大陆侧记录时返回 None（宁缺不可把空台账当 0）。
+    """
+    if indicator_name != "台海军演次数" or not EVENT_LEDGER_FILE.exists():
+        return None
+    try:
+        data = json.loads(EVENT_LEDGER_FILE.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    events = [e for e in data.get("events", [])
+              if e.get("include", True) and e.get("public", True)]
+
+    def count(side, year, until):
+        start = f"{year}-01-01"
+        return sum(1 for e in events
+                   if e.get("side") == side and start <= e.get("date_start", "") <= until)
+
+    today = datetime.now().date()
+    year, until = today.year, today.isoformat()
+    prev_until = f"{year - 1}{until[4:]}"
+    cn_any = any(e.get("side") == "大陆" for e in events)
+    if not cn_any:
+        return None
+    cur = count("大陆", year, until)
+    cur_tw = count("台湾当局", year, until)
+    prev = count("大陆", year - 1, prev_until)
+    prev_tw = count("台湾当局", year - 1, prev_until)
+    latest = max(events, key=lambda e: e.get("date_start", ""), default=None)
+    note = ("口径=公开宣布的军演/实弹射击（官方公告或权威媒体转引官方通报），"
+            "同一演习多次公告合并、多日计一次。"
+            f"{year}年同期(至{until})：大陆{cur}次/台湾当局{cur_tw}次；"
+            f"{year - 1}年同期(至{prev_until})：大陆{prev}次/台湾当局{prev_tw}次。"
+            "本指标取大陆口径（声明来源：国防部）；"
+            "台账 data/event_ledgers/taiwan_military_exercises.json")
+    return {"value": float(cur),
+            "date": until,
+            "source": "事件台账:公开军演",
+            "source_url": (latest or {}).get("source_url", ""),
+            "quote": ((latest or {}).get("quote", ""))[:300],
+            "note": note}
+
+
 def fetch_indicator_value(indicator_name):
     """Try multiple sources to fetch indicator value
     优先级：检索核实层 → 本地宏观快照 → FRED → WorldBank → Frankfurter（汇率类）
@@ -284,6 +391,12 @@ def fetch_indicator_value(indicator_name):
     if fact:
         return fact
 
+    # ⓪.5 事件台账（2026-10-20）：事件型指标（军演次数等）没有连续统计序列，
+    # 由台账按固定规则汇总计数，同样带来源 URL + 原文。
+    event = lookup_event_count(indicator_name)
+    if event:
+        return event
+
     for mk in MACRO_DERIVED_MARKERS:
         if mk in indicator_name:
             return None
@@ -293,7 +406,12 @@ def fetch_indicator_value(indicator_name):
     if local:
         return local
 
-    # ② FRED
+    # ② FRED（先处理需要转换的序列，再走精确名映射）
+    if indicator_name in FRED_TRANSFORMS:
+        sid, units = FRED_TRANSFORMS[indicator_name]
+        result = fetch_fred(sid, units=units)
+        if result:
+            return result
     fred_key = FRED_SERIES.get(indicator_name)
     if fred_key:
         result = fetch_fred(fred_key)
@@ -395,6 +513,9 @@ def evaluate_hypothesis(hyp, evidence_from_intel=None, write_confidence=True):
                 ind.pop("last_updated", None)
                 ind.pop("data_source", None)
                 ind.pop("threshold_eval", None)
+                ind.pop("source_url", None)
+                ind.pop("source_quote", None)
+                ind.pop("value_note", None)
             # 降级读数（2026-10-10）：无免费 API 的指标所属假设补「情报提及计数」，
             # 纯展示，不进阈值判定、不改 confidence（理由见 count_intel_for_indicator 注释）。
             # 挂在**假设级**（下方统一算）——按指标挂会让同域 20 个指标重复打印同一计数。
@@ -402,6 +523,16 @@ def evaluate_hypothesis(hyp, evidence_from_intel=None, write_confidence=True):
         ind["current_value"] = real_value["value"]
         ind["last_updated"] = real_value["date"]
         ind["data_source"] = real_value["source"]
+        # 溯源透传（2026-10-20）：检索核实层的 URL/原文/口径说明必须随值落盘。
+        # 面板靠 source_url 给出原文入口，AI 裁判靠 value_note 识别基数年份差异
+        # （如 SIPRI 2025 增速 vs 阈值要求"较 2026 年"）。
+        for src_key, dst_key in (("source_url", "source_url"),
+                                 ("quote", "source_quote"),
+                                 ("note", "value_note")):
+            if real_value.get(src_key):
+                ind[dst_key] = real_value[src_key]
+            else:
+                ind.pop(dst_key, None)
         updates.append(f"  {name}: {real_value['value']} ({real_value['source']}, {real_value['date']})")
 
         # P0-2 修复：解析阈值并真正比较（原实现只判字符串非空就计数）

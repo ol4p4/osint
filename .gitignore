@@ -20,6 +20,17 @@ data/*
 # 指标 AI 判定产物（2026-10-14）：assess_indicators 在 CI 侧每日生成，
 # 需随 commit 带回本地供看板合并（此前未被追踪导致云端面板读不到）
 !data/indicator_assessments.json
+# 指标检索核实事实库（2026-10-20）：指标当前值的人工/agent 核实层，
+# 带 source_url + quote + as_of 的反幻觉闸门；丢失会让已补齐的指标回到"未知"。
+!data/indicator_facts.json
+# 事件台账（2026-10-20）：公开军演等事件编码，需可追溯、可复算
+!data/event_ledgers/
+!data/event_ledgers/**
+data/event_ledgers/import_*.json
+# 校准闭环输入/后续补数工作单（上次断链期间缺失导致 CI 看板无翻车徽章）
+!data/hypotheses/resolutions.jsonl
+!data/indicator_gaps.json
+!data/indicator_gaps.md
 # 分词器词表（2026-09-30）：不是产物而是**配置资产**——缺失会让 _tokens 静默降级
 # 为字符 2-gram，匹配行为无声改变。必须入库（370KB），由 tools/train_sp_tokenizer.py 重训。
 !data/.sp_unigram.model

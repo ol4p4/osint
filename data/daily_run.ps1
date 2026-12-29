@@ -24,9 +24,14 @@ $projectDir = "D:\osint"
 $localDir = Join-Path $projectDir "local"
 
 # Check Python（环境级故障，隔离无意义，直接退出）
-$pythonCmd = "python"
-if (-not (Get-Command $pythonCmd -ErrorAction SilentlyContinue)) {
-    $pythonCmd = "python3"
+# 固定绝对路径：PATH 上的 python 可能是 miniconda/msys 的解释器（无 PyYAML），
+# 曾导致周循环全线 ModuleNotFoundError: No module named 'yaml'。
+$pythonCmd = "E:\software\python3.13.8\python.exe"
+if (-not (Test-Path $pythonCmd)) {
+    $pythonCmd = "python"
+    if (-not (Get-Command $pythonCmd -ErrorAction SilentlyContinue)) {
+        $pythonCmd = "python3"
+    }
 }
 if (-not (Get-Command $pythonCmd -ErrorAction SilentlyContinue)) {
     Write-Host "Python not found" -ForegroundColor Red

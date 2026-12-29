@@ -789,6 +789,7 @@ def run_hypothesis_chain():
     ok = 0
     critical_ok = 0
     critical_total = sum(1 for s in steps if s[4])
+    ach_stamp = BASE / ".ach_last_run"
     for name, cmd, tmo, keys, critical in steps:
         try:
             r = subprocess.run(cmd, cwd=str(PROJECT), capture_output=True, text=True,
@@ -801,10 +802,21 @@ def run_hypothesis_chain():
                 ok += 1
                 if critical:
                     critical_ok += 1
+                if name == "ach-batch":
+                    ach_stamp.write_text(str(time.time()), encoding="utf-8")
             else:
                 print(f"hyp-chain[{name}] exit={r.returncode}: {(r.stderr or '')[:150]}")
         except subprocess.TimeoutExpired:
             print(f"hyp-chain[{name}]: timeout {tmo}s (跳过, 下轮继续)")
+            # 2026-12-29：ach-batch 每次 1600s 超时却无任何节流，导致每 30 分钟
+            # 整链重跑且永远写不了 .hyp_chain_last_run。给超时也写独立节流戳，
+            # 并视作本日 critical 已尝试（诊断预算本就按天计，非按半小时计），
+            # 让 link/verify 的成果能落节流戳、不再每轮空转。
+            if name == "ach-batch":
+                ach_stamp.write_text(str(time.time()), encoding="utf-8")
+                critical_ok += 1
+                ok += 1
+                print("hyp-chain: ach-batch 超时已写日节流戳，视为本日已尝试")
         except Exception as e:
             print(f"hyp-chain[{name}] failed: {str(e)[:150]}")
     # 节流戳判据：只看 critical 步骤（2026-10-09 改）。

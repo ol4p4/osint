@@ -5,6 +5,19 @@ from pathlib import Path
 from datetime import datetime, timezone, timedelta
 
 
+def safe_json(obj):
+    """把对象序列化成可安全嵌入 <script> 的 JSON。
+
+    json.dumps 不会转义 "</"，外部 RSS 文本一旦包含 "</script>"，
+    浏览器会提前闭合脚本块，后面的内容会被当成 HTML/JS 执行。
+    "<\\/" 是合法 JSON 转义，json.loads 仍能正确解析。
+    """
+    s = json.dumps(obj, ensure_ascii=False)
+    return (s.replace("</", "<\\/")
+             .replace("\u2028", "\\u2028")
+             .replace("\u2029", "\\u2029"))
+
+
 def _resolve_root():
     """解析项目根目录（2026-10-10）。
 
@@ -97,15 +110,15 @@ by_id = {h["id"]: h for h in hyps}
 major_ids = [h["id"] for h in hyps if h.get("level") == "major"]
 major_ids.sort(key=lambda x: by_id.get(x, {}).get("confidence", 0), reverse=True)
 
-h_json = json.dumps(hyps, ensure_ascii=False)
-m_json = json.dumps(major_ids, ensure_ascii=False)
+h_json = safe_json(hyps)
+m_json = safe_json(major_ids)
 mega_ids = [h["id"] for h in hyps if h.get("level") == "mega"]
-mega_json = json.dumps(mega_ids, ensure_ascii=False)
-i_json = json.dumps(intel, ensure_ascii=False)
+mega_json = safe_json(mega_ids)
+i_json = safe_json(intel)
 # 24h 高分榜（rebuild_data 产出，供右栏"24h 重要情报"；老数据无该字段时为空数组）
 intel_top = data.get("intel_top", []) or []
-itop_json = json.dumps(intel_top, ensure_ascii=False)
-ach_json = json.dumps(ach_data, ensure_ascii=False) if ach_data else "null"
+itop_json = safe_json(intel_top)
+ach_json = safe_json(ach_data) if ach_data else "null"
 
 # 宏观指标数据（fetch_macro_indicators.py 产出）
 MACRO_FILE = _DATA / "macro_indicators.json"
@@ -115,7 +128,7 @@ try:
         macro_data = json.load(f)
 except:
     pass
-macro_json = json.dumps(macro_data, ensure_ascii=False) if macro_data else "null"
+macro_json = safe_json(macro_data) if macro_data else "null"
 
 # 失业率历史时间序列
 UNRATE_FILE = _DATA / "cn_unemployment_history.json"
@@ -125,7 +138,7 @@ try:
         unrate_data = json.load(f)
 except:
     pass
-unrate_json = json.dumps(unrate_data, ensure_ascii=False) if unrate_data else "null"
+unrate_json = safe_json(unrate_data) if unrate_data else "null"
 
 # 估值数据 (A 股/港股/美股 PE 面板)
 VALUATION_FILE = _DATA / "index_valuation.json"
@@ -135,7 +148,7 @@ try:
         valuation_data = json.load(f)
 except:
     pass
-valuation_json = json.dumps(valuation_data, ensure_ascii=False) if valuation_data else "null"
+valuation_json = safe_json(valuation_data) if valuation_data else "null"
 
 # 校准数据（local/calibration.py 产出，P0-1：Brier + Murphy 三分解 + 十桶校准曲线）
 CALIB_FILE = _DATA / "calibration.json"
@@ -145,7 +158,7 @@ try:
         calib_data = json.load(f)
 except:
     pass
-calib_json = json.dumps(calib_data, ensure_ascii=False) if calib_data else "null"
+calib_json = safe_json(calib_data) if calib_data else "null"
 
 # 验证结果明细（P1-4 高确信翻车高亮：resolutions.jsonl → hyp_id 索引）
 RESOLUTIONS_FILE = _DATA / "hypotheses" / "resolutions.jsonl"
@@ -159,16 +172,18 @@ try:
                 resolutions_map[_e["hyp_id"]] = _e   # 同 id 取最后一条
 except Exception:
     pass
-resolutions_json = json.dumps(resolutions_map, ensure_ascii=False) if resolutions_map else "{}"
+resolutions_json = safe_json(resolutions_map) if resolutions_map else "{}"
 
 # 主题: 从 config.yaml 读, 用户可点右上角 toggle 切换
 THEME = "dark"
 try:
     import yaml as _y
-    _cfg = _y.safe_load((ROOT / "config.yaml").read_text(encoding="utf-8"))
-    THEME = (_cfg.get("output", {}).get("dashboard", {}).get("theme", "dark") or "dark").lower()
-except Exception:
-    pass
+    _cfg = _y.safe_load((_ROOT / "config.yaml").read_text(encoding="utf-8"))
+    THEME = ((_cfg or {}).get("output", {}).get("dashboard", {}).get("theme", "dark") or "dark").lower()
+except Exception as _e:
+    # 回归测试在临时目录跑 gen_dashboard，config.yaml 不在 _ROOT 下属预期，静默降级
+    if (_ROOT / "config.yaml").exists():
+        print("[WARN] config.yaml theme read failed, fallback dark:", _e)
 if THEME not in ("dark", "light"):
     THEME = "dark"
 
@@ -424,6 +439,8 @@ body{font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans
 .indicator .no{color:var(--danger)}
 .indicator .muted{color:var(--text-muted)}
 .indicator .pending{color:#d97706}
+.indicator .src-link{color:var(--accent);text-decoration:none}
+.indicator .src-link:hover{text-decoration:underline}
 .note{margin-top:8px;padding:8px;border-radius:6px;font-size:10px;line-height:1.45}
 .no-note{background:#fef2f2;color:#b91c1c;border-left:2px solid var(--danger)}
 .intel-note{background:var(--bg-subtle);color:var(--text-secondary);border-left:2px solid var(--border)}
@@ -548,7 +565,7 @@ body.dark{
 .expand-btn{border-radius:2px;font-size:9.5px;padding:2px 7px}
 </style>
 <link rel="icon" href="data:,">
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" integrity="sha384-e6nUZLBkQ86NJ6TVVKAeSaK8jWa3NhkYWZFomE39AvDbQWeie9PlQqM3pmYW5d1g" crossorigin="anonymous"></script>
 </head>
 <body class="''' + THEME + '''">
 <button id="themeToggle" onclick="toggleTheme()" style="position:fixed;top:14px;right:14px;z-index:1000;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:6px 10px;font-size:14px;cursor:pointer;box-shadow:var(--shadow-sm)">主题</button>
@@ -728,7 +745,7 @@ hyp_js_lines.append('''function indicatorBlock(ind){
 var v=(ind.current_value===null||ind.current_value===undefined)?"":ind.current_value;
 var st=ind.verify_status||"";
 var cls="muted",label="未判定";
-if(!v){cls="muted";label="\\u65e0\\u6570\\u636e\\u6e90";}
+if(!v){cls="muted";label="\\u672a\\u6536\\u5f55";}
 else if(st==="checked_met"){cls="yes";label=((ind.threshold_eval||{}).signal==="refute")?"\\u547d\\u4e2d\\u8bc1\\u4f2a\\u9608\\u503c":"\\u547d\\u4e2d\\u652f\\u6301\\u9608\\u503c";}
 else if(st==="checked_unmet"){cls="no";label="\\u672a\\u8fbe\\u9608\\u503c";}
 else if(st==="needs_ai"){cls="pending";label="\\u5f85AI\\u88c1\\u5224";}
@@ -737,19 +754,22 @@ if(aa&&v){var vm={met:["yes","AI\\u5224\\u5b9a\\uff1a\\u547d\\u4e2d\\u9608\\u503
 var thr=ind.threshold_support?('<span class="muted">\\u652f\\u6301\\u9608\\u503c: '+esc(ind.threshold_support)+'</span>'):"";
 var upd=ind.last_updated?('<span class="muted">\\u53d6\\u6570: '+esc(ind.last_updated)+'</span>'):"";
 var aar=(aa&&aa.reason)?('<span class="muted">AI\\u4f9d\\u636e: '+esc(aa.reason)+'</span>'):"";
-return '<div class="indicator"><b>'+esc(ind.name)+'</b><span>\\u5f53\\u524d: '+(v||"\\u672a\\u77e5")+'</span><span class="'+cls+'">'+label+'</span>'+thr+aar+'<span>\\u6765\\u6e90: '+esc(ind.source||"\\u672a\\u77e5")+'</span>'+upd+'</div>'}
+var url=ind.source_url?(' <a class="src-link" href="'+esc(ind.source_url)+'" target="_blank" rel="noopener">\\u539f\\u6587</a>'):"";
+var note=ind.value_note?('<span class="muted">\\u53e3\\u5f84: '+esc(ind.value_note)+'</span>'):"";
+return '<div class="indicator"><b>'+esc(ind.name)+'</b><span>\\u5f53\\u524d: '+(v||"\\u672a\\u77e5")+'</span><span class="'+cls+'">'+label+'</span>'+thr+aar+note+'<span>\\u6765\\u6e90: '+esc(ind.data_source||ind.source||"\\u672a\\u77e5")+'</span>'+url+upd+'</div>'}
 function intelCountNote(x){var c=x.intel_count;if(!c)return"";return '<div class="note intel-note">\\u65e0\\u6570\\u636e\\u6e90\\u6307\\u6807 '+c.window_days+'\\u5929\\u5185\\u60c5\\u62a5\\u63d0\\u53ca\\u300c'+esc(c.topic)+'\\u300d<'+'b>'+c.count+'</b> \\u6761\\uff08\\u4ec5\\u8ba1\\u6570\\uff0c\\u4e0d\\u4f5c\\u9608\\u503c\\u5224\\u5b9a\\uff09</div>'}''')
 
-render_majors = """function renderMajors(){var q=document.getElementById('hypSearch').value.trim().toLowerCase();var rows=orderedMajors.map(function(id){return byId[id]}).filter(function(x){return !q||(x.title+' '+x.rationale+' '+x.direction).toLowerCase().includes(q)});document.getElementById('majorGrid').innerHTML=rows.map(function(x){var n=descendants(x.id).length;return '<button class="major-card'+(isFlip(x.id)?' flip':'')+'" onclick="openMajor(\\''+x.id+'\\')"><div class="card-top"><span class="level-pill">大假设</span><span>'+statusLabel(x.status)+'</span>'+flipBadge(x.id)+'</div><h3>'+esc(x.title)+'</h3><p>'+esc(x.rationale)+'</p>'+progress(x,true)+'<div class="card-foot"><span>'+esc(x.direction||"方向未标")+'</span><span>'+n+' 条下级</span><span>'+esc(x.deadline||"无期限")+'</span></div></button>'}).join("")||'<div class="empty-tip">没有匹配的大假设。</div>'}"""
+
+render_majors = """function renderMajors(){var q=document.getElementById('hypSearch').value.trim().toLowerCase();var rows=orderedMajors.map(function(id){return byId[id]}).filter(function(x){return !q||(x.title+' '+x.rationale+' '+x.direction).toLowerCase().includes(q)});document.getElementById('majorGrid').innerHTML=(rows.map(function(x){var n=descendants(x.id).length;return '<button class="major-card'+(isFlip(x.id)?' flip':'')+'" onclick="openMajor(\\''+x.id+'\\')"><div class="card-top"><span class="level-pill">大假设</span><span>'+statusLabel(x.status)+'</span>'+flipBadge(x.id)+'</div><h3>'+esc(x.title)+'</h3><p>'+esc(x.rationale)+'</p>'+progress(x,true)+'<div class="card-foot"><span>'+esc(x.direction||"方向未标")+'</span><span>'+n+' 条下级</span><span>'+esc(x.deadline||"无期限")+'</span></div></button>'}).join(""))||'<div class="empty-tip">没有匹配的大假设。</div>'}"""
 hyp_js_lines.append(render_majors)
 
-open_major = """function openMajor(id){currentMajor=id;currentMedium=null;var x=byId[id];if(!x)return;document.getElementById('hypModal').classList.add('open');document.getElementById('hypBreadcrumb').innerHTML='<button onclick="closeHyp()">首页</button><b>'+esc(x.title)+'</b>';var rows=(x.children||[]).map(function(cid){return byId[cid]}).filter(Boolean);document.getElementById('majorPane').innerHTML='<div class="detail-hero"><span class="level-pill">大假设</span><h2>'+esc(x.title)+'</h2><p>'+esc(x.rationale)+'</p>'+progress(x,true)+'<div class="meta-grid"><span>方向<br><b>'+esc(x.direction||"未标")+'</b></span><span>到期<br><b>'+esc(x.deadline||"无")+'</b></span><span>状态<br><b>'+statusLabel(x.status)+'</b></span><span>中假设<br><b>'+rows.length+'</b></span></div>'+(x.falsification_criteria?'<div class="note no-note">整体证伪标准：'+esc(x.falsification_criteria)+'</div>':"")+'</div><div class="pane-title">中假设（点击进入）</div>'+rows.map(renderMediumCard).join("")||'<div class="empty-tip">暂无中假设。</div>';document.getElementById('branchPane').innerHTML='<div class="empty-tip">选择一个中假设，查看小假设和验证阈值。</div>'}"""
+open_major = """function openMajor(id){currentMajor=id;currentMedium=null;var x=byId[id];if(!x)return;document.getElementById('hypModal').classList.add('open');document.getElementById('hypBreadcrumb').innerHTML='<button onclick="closeHyp()">首页</button><b>'+esc(x.title)+'</b>';var rows=(x.children||[]).map(function(cid){return byId[cid]}).filter(Boolean);document.getElementById('majorPane').innerHTML='<div class="detail-hero"><span class="level-pill">大假设</span><h2>'+esc(x.title)+'</h2><p>'+esc(x.rationale)+'</p>'+progress(x,true)+'<div class="meta-grid"><span>方向<br><b>'+esc(x.direction||"未标")+'</b></span><span>到期<br><b>'+esc(x.deadline||"无")+'</b></span><span>状态<br><b>'+statusLabel(x.status)+'</b></span><span>中假设<br><b>'+rows.length+'</b></span></div>'+(x.falsification_criteria?'<div class="note no-note">整体证伪标准：'+esc(x.falsification_criteria)+'</div>':"")+(x.indicators||[]).map(indicatorBlock).join("")+'</div><div class="pane-title">中假设（点击进入）</div>'+(rows.map(renderMediumCard).join(""))||'<div class="empty-tip">暂无中假设。</div>';document.getElementById('branchPane').innerHTML='<div class="empty-tip">选择一个中假设，查看小假设和验证阈值。</div>'}"""
 hyp_js_lines.append(open_major)
 
 render_medium = """function renderMediumCard(x){var kids=(x.children||[]).map(function(cid){return byId[cid]}).filter(Boolean);return '<button class="medium-card '+(currentMedium===x.id?"selected":"")+'" onclick="openMedium(\\''+x.id+'\\')"><div class="card-top"><span class="level-pill medium">中假设</span><span>'+kids.length+' 小假设</span></div><h4>'+esc(x.title)+'</h4>'+progress(x)+'<div class="card-foot"><span>'+esc(x.deadline||"无期限")+'</span><span>权重 '+esc(x.weight??"—")+'</span></div></button>'}"""
 hyp_js_lines.append(render_medium)
 
-open_medium = """function openMedium(id){currentMedium=id;var m=byId[id],major=byId[currentMajor];if(!m||!major)return;var mediums=(major.children||[]).map(function(cid){return byId[cid]}).filter(Boolean);document.getElementById('hypBreadcrumb').innerHTML='<button onclick="openMajor(\\''+currentMajor+'\\')">'+esc(major.title)+'</button><b>'+esc(m.title)+'</b>';document.getElementById('majorPane').innerHTML='<button class="back-btn" onclick="openMajor(\\''+currentMajor+'\\')">返回大假设</button><div class="detail-hero"><span class="level-pill medium">中假设</span><h2>'+esc(m.title)+'</h2><p>'+esc(m.rationale)+'</p>'+progress(m,true)+'<div class="meta-grid"><span>方向<br><b>'+esc(m.direction||"未标")+'</b></span><span>到期<br><b>'+esc(m.deadline||"无")+'</b></span><span>权重<br><b>'+esc(m.weight??"—")+'</b></span><span>状态<br><b>'+statusLabel(m.status)+'</b></span></div>'+(m.indicators||[]).map(indicatorBlock).join("")+intelCountNote(m)+(m.falsification_criteria?'<div class="note no-note">证伪标准：'+esc(m.falsification_criteria)+'</div>':"")+'</div><div class="pane-title">同组中假设</div>'+mediums.map(renderMediumCard).join("");var smalls=(m.children||[]).map(function(cid){return byId[cid]}).filter(Boolean);if(!smalls.length&&(m.indicators||[]).length)smalls=m.indicators.map(function(ind){return{title:ind.name,rationale:"验证来源："+(ind.source||"未填"),confidence:m.confidence,status:m.status,deadline:m.deadline,direction:m.direction,weight:m.weight,indicators:[ind]}});document.getElementById('branchPane').innerHTML='<div class="pane-title">小假设与验证指标</div>'+smalls.map(renderSmallCard).join("")||'<div class="empty-tip">暂无小假设。</div>'}"""
+open_medium = """function openMedium(id){currentMedium=id;var m=byId[id],major=byId[currentMajor];if(!m||!major)return;var mediums=(major.children||[]).map(function(cid){return byId[cid]}).filter(Boolean);document.getElementById('hypBreadcrumb').innerHTML='<button onclick="openMajor(\\''+currentMajor+'\\')">'+esc(major.title)+'</button><b>'+esc(m.title)+'</b>';document.getElementById('majorPane').innerHTML='<button class="back-btn" onclick="openMajor(\\''+currentMajor+'\\')">返回大假设</button><div class="detail-hero"><span class="level-pill medium">中假设</span><h2>'+esc(m.title)+'</h2><p>'+esc(m.rationale)+'</p>'+progress(m,true)+'<div class="meta-grid"><span>方向<br><b>'+esc(m.direction||"未标")+'</b></span><span>到期<br><b>'+esc(m.deadline||"无")+'</b></span><span>权重<br><b>'+esc(m.weight??"—")+'</b></span><span>状态<br><b>'+statusLabel(m.status)+'</b></span></div>'+(m.indicators||[]).map(indicatorBlock).join("")+intelCountNote(m)+(m.falsification_criteria?'<div class="note no-note">证伪标准：'+esc(m.falsification_criteria)+'</div>':"")+'</div><div class="pane-title">同组中假设</div>'+mediums.map(renderMediumCard).join("");var smalls=(m.children||[]).map(function(cid){return byId[cid]}).filter(Boolean);if(!smalls.length&&(m.indicators||[]).length)smalls=m.indicators.map(function(ind){return{title:ind.name,rationale:"验证来源："+(ind.source||"未填"),confidence:m.confidence,status:m.status,deadline:m.deadline,direction:m.direction,weight:m.weight,indicators:[ind]}});document.getElementById('branchPane').innerHTML='<div class="pane-title">小假设与验证指标</div>'+(smalls.map(renderSmallCard).join(""))||'<div class="empty-tip">暂无小假设。</div>'}"""
 hyp_js_lines.append(open_medium)
 
 render_small = """function renderSmallCard(x){return '<article class="small-card'+(isFlip(x.id)?' flip':'')+'"><div class="card-top"><span class="level-pill small">小假设</span><span>'+statusLabel(x.status)+'</span>'+flipBadge(x.id)+'</div><h4>'+esc(x.title)+'</h4><p>'+esc(x.rationale||"")+'</p>'+(x.indicators||[]).map(indicatorBlock).join("")+intelCountNote(x)+(x.falsification_criteria?'<div class="note no-note">证伪标准：'+esc(x.falsification_criteria)+'</div>':"")+'</article>'}"""
@@ -983,7 +1003,8 @@ var CALIB_DATA=""" + calib_json + """;
   var meta=document.getElementById('calibMeta');
   if(meta){
     meta.textContent='n='+CALIB_DATA.n_resolved+' · 基准命中率 '+Math.round((CALIB_DATA.base_rate||0)*100)+'%'
-      +(CALIB_DATA.sufficient?'':' · 样本不足，仅供参考');
+      +(CALIB_DATA.usable===false?' · 校准不可用（样本不足或闭合异常，仅供参考）':
+        (CALIB_DATA.sufficient?'':' · 样本不足，仅供参考'));
   }
 })();
 """

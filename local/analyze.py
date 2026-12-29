@@ -89,7 +89,11 @@ def _mark_dead(key_id, err):
     s = str(err)
     if "content_safety" in s or "safety system" in s or "content safety" in s.lower():
         return   # 内容触发，端点健康，不熔断
-    if "403" in s or "404" in s:
+    if "api_key_expired" in s or "401" in s:
+        # 2026-12-29：OpenCode key 过期后每个模型都会连撞 401 并重试两遍，
+        # 单轮 100 条白烧数百次请求。过期 key 只能由用户轮换，长熔断。
+        _DEAD[key_id] = _time.time() + 21600
+    elif "403" in s or "404" in s:
         _DEAD[key_id] = _time.time() + 1800
     elif "429" in s:
         _DEAD[key_id] = _time.time() + 180

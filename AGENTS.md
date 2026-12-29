@@ -147,7 +147,7 @@ python -c "..." # 见 daily_run.ps1 Step3，或等 OsintWeekly 周一 09:30 自�
 ```
 
 ## 约束与禁忌 / MUST NOT
-- **节点数/源数/词数的「现状」看这里，历史段落里的数字是当时快照**（2026-10-10 更新）：假设树 **79 节点** = 4 mega（探针）+ 7 major（ACH 诊断对象）+ 23 medium + 40 small + 5 view 物化；**139 个验证指标**（有真实抓取值的 11 个 / 无免费 API 的标 no_source 交 AI 裁判）；`sources.yaml` **55 源**（本地双采 23 / 仅 CI 32）；`keyword_weights` **343 词** + **6 组** `keyword_rules`。下文带日期的段落（如"75 节点 = 6 major"是 09-28、"71 节点"是 09-16 前的记录）保留历史语境，**不要当成现状引用**。
+- **节点数/源数/词数的「现状」看这里，历史段落里的数字是当时快照**（2026-12-29 核对）：假设树 **79 节点** = 4 mega（探针）+ 7 major（ACH 诊断对象）+ 23 medium + 40 small + 5 view 物化；**139 个验证指标**（事实库+宏观+API+台账合计覆盖 **64/139 = 46.0%**，见 `data/indicator_gaps.md`）；`sources.yaml` **65 源**（本地双采 32 / 仅 CI 33）；`macro_indicators.json` **19 个指标**；`keyword_weights` **343 词** + **6 组** `keyword_rules`。下文带日期的段落（如"75 节点 = 6 major"是 09-28、"71 节点"是 09-16 前的记录）保留历史语境，**不要当成现状引用**。
 - **禁止引用旧路径** `C:\Users\admin\Documents\osint`（旧仓库）和 `D:\Codex输出\osint_卫星图`（旧产物目录，均已废弃）；仓库= `D:\osint`，产物= `D:\osint\data`，路径常量只在文件头部定义一次。
 - **禁止绕过白名单**：外发请求只允许 https + 白名单域名（verify_hypotheses 的 `ALLOWED_HOSTS`、analyze.py 的 opencode.ai 校验）。加新 API 必须先加白名单。
 - **禁止让周循环重复生成假设**：views.yaml 加新 view 时若已在树里，必须填 `materialized_hyp_id`。
@@ -2278,9 +2278,58 @@ Gemini 免费层 RPD=500×2 lite → 70 批/天 ≈ 8% 用量，宽裕。
   （cloud 与 tools 各一，已在文件表标注同步义务）——既有教训"修一处要 grep 全部消费方"。
 - **离线单测 + 端到端冒烟缺一不可**：25 例全过后真跑仍抓到 `import os` 缺失。
 
+## 指标检索核实层（2026-10-20，看板"当前值未知"治理）
+
+**问题**：看板 139 个指标里 125 个显示"当前值未知/无数据源"。根因不是数据不存在，
+而是 `verify_hypotheses.fetch_indicator_value` 只有 4 条硬编码路径（事实库精确名 →
+宏观快照别名 → FRED 13 个精确名 → World Bank 4 个子串 → 汇率），映射外一律落
+`no_source`。已有 `data/indicator_facts.json` 检索核实层（带 source_url/quote/as_of
+反幻觉闸门），但只填了 4 条，且没有批量导入与缺口清单。
+
+**本轮落地**：
+
+| 部件 | 说明 |
+|---|---|
+| `tools/indicator_gaps.py` | **缺口清单**：读假设树+事实库+宏观快照，输出 `data/indicator_gaps.{json,md}`；按 major>mega>medium>small 排序，标注 api/search/commercial/event。`--stats` 看覆盖率 |
+| `tools/indicator_facts.py --import` | 批量导入（list / {facts:{}} / {name:{}} 三种形态），逐条过反幻觉闸门；已有条目 as_of 更旧时拒绝覆盖 |
+| `verify_hypotheses.py` | 事实命中时把 `source_url/source_quote/value_note` 一并写进指标；`no_source` 时同步清理；FRED 改走 `fredgraph.csv`（DEMO_KEY 已 400）+ 超时强制 IPv4 重试；新增核心PCE(`PCEPILFE` pc1)与NFCI映射；`CHNRCOILPROD` 实测 404 改走事实库 |
+| `gen_dashboard.py` | 大假设详情也渲染指标（此前只渲染中/小假设）；来源可点原文；`value_note` 显示"口径"；无值标签"无数据源"→"未收录" |
+| `tools/assess_indicators.py` | prompt 带上口径 note，防"2025 值 vs 2027 阈值"基数错配 |
+| `.gitignore` | `!data/indicator_facts.json`（事实库必须入库，丢了已补指标回到未知） |
+
+**实测**：覆盖率 14/139（10.1%）→ **63/139（45.3%）**（12-29 复测 64/139 = 46.0%），49 条新值全部带 source_url+quote；
+原有 14 条零回归。剩余 76 条：商业库 15、事件型 18、其余 43 多为派生/口径不唯一/无公开点值——
+`data/indicator_gaps.md` 是后续补数工作单。
+
+**判据（可复用）**：
+- **"未知"要拆成"没接管道"与"世上没有"**：前者补检索层，后者诚实标注（商业订阅/事件统计），不能编数。
+- **事实值必须带口径 note**：派生公式、预测 vs 实际、单月 vs 累计、代理口径都要写进 `note`，否则 AI 裁判会把不同基数直接比。
+- **批量导入要有防回退**：旧批次不得覆盖新值（按 as_of 比较），否则一次误导入就把新数据冲掉。
+
+## 公开军演事件台账（2026-10-20，用户规则：只收录公开军演）
+
+**背景**：`台海军演次数` 这类事件型指标没有官方连续统计序列，媒体/智库口径互不一致
+（算不算实弹、算不算过中线、单日多批次算几次），直接"搜一个数字"不可复算。用户明确：
+**只收录公开宣布的军演**——官方公告或权威媒体明确转引官方通报；匿名消息、智库估算、
+日常巡航一律不收。
+
+| 项 | 说明 |
+|---|---|
+| 台账 | `data/event_ledgers/taiwan_military_exercises.json`（.gitignore 白名单 `!data/event_ledgers/`） |
+| 工具 | `tools/military_exercise_ledger.py`：`--import/--add/--list/--count/--stats`；反幻觉闸门同事实库（https URL + quote + 公告机构），`include=false` 需给排除原因留档 |
+| 计数规则 | 按 `date_start` 落窗计数；同一演习多次公告合并、多日计一次；年度同比用同期窗口（如 1/1~10/20） |
+| 接入 | `verify_hypotheses.lookup_event_count`：`台海军演次数` → 今年同期大陆口径计数（该指标声明来源=国防部），台湾当局次数与去年同期对比写进 value_note；台账无大陆记录时返回 None（空台账不当 0） |
+| 初始数据 | 7 条：2025-04 海峡雷霆-2025A、2025-07 汉光41号、2025-12 正义使命-2025、2026-07 闽航警126/26 实弹射击、2026-08 汉光42号、2026-09 台军三军联合精准弹药射击；中印尼双边通航演练 **排除留档**（非台海方向针对性演习） |
+| 当前读数 | 2026 同期：大陆 1 / 台湾当局 2；2025 同期：大陆 1 / 台湾当局 1 |
+
+**判据（可复用）**：
+- **事件型指标的数据结构是"台账+计数"，不是"序列抓取"**：先定收录规则（范围/类型/去重/窗口）再逐条登记带原文；规则写进台账文件头，计数由工具执行，不靠人记。
+- **排除也要留档**：不符合规则但相关的事件记 `include=false` + 原因，审计时可查为什么没算。
+- **空台账≠0 次**：采集不完整时宁可 no_source，也不能把"还没登记"当成"没有发生"。
+
 ---
 
-*最后更新：2026-10-14 - 翻译重新上云（三通道+中文预填，CI 实跑 20/20 成功）+ net_proxy 降级梯 + 财联社去重修复 + 看板生成/发布上云（CI 全绿，双路径 200）+ 本地预填池饥饿修复（存量 39,955 条回填，中文缺失 703→0）+ **四面板数据上云**（宏观/失业率/估值/校准，云端四数据全非 null）+ **Firecrawl 直调 API 上云**（共享客户端 firecrawl_client.py，SSRF+429 退避）。*
+*最后更新：2026-12-29 - **断链恢复与防复发**：解除阻塞 78 轮 `git pull` 的 `UU data/indicator_assessments.json`（本地与远端分叉 71 天，补回 205 个 CI commit 与 78 天假设树/ACH 矩阵状态）；识别 `api_key_expired` 硬熔断、ach-batch 超时日节流、assess 空结果不覆盖、session-check 明确报 key 过期并打印完整栈；修 `verify_hypothesis` 解析异常被当成裁判结论落盘（清 6 条假 resolution）、Murphy 三分解闭合偏差 0.0729→0.0017 并加 `usable` 标志；daily.yml 补 XSS 回归测试与 Chart.js SRI 校验、收紧 `|| echo skip` 吞错、修 Summary 与 push.paths；`gen_dashboard`/`verify_hypotheses`/`indicator_facts`/`indicator_gaps`/`watchdog.ps1` 小修；12 个 `.pyc` 移出追踪、事实库/台账/校准结果入库、修复 12-23 空情报文件。2026-10-22 - 安全批次（`safe_json` XSS、Chart.js SRI、pip-audit、actions SHA pin、`CREATE_NO_WINDOW`、daily_run.ps1 固定 Python）。2026-10-20 - **公开军演事件台账**（只收公开宣布，台账+计数接入"台海军演次数"）+ **指标检索核实层**（看板覆盖率 14→63/139，事实库批量导入/缺口清单/看板原文链接与口径，FRED CSV+IPv4 修复）；2026-10-14 - 翻译重新上云（三通道+中文预填，CI 实跑 20/20 成功）+ net_proxy 降级梯 + 财联社去重修复 + 看板生成/发布上云（CI 全绿，双路径 200）+ 本地预填池饥饿修复（存量 39,955 条回填，中文缺失 703→0）+ **四面板数据上云**（宏观/失业率/估值/校准，云端四数据全非 null）+ **Firecrawl 直调 API 上云**（共享客户端 firecrawl_client.py，SSRF+429 退避）。*
 
 
 
