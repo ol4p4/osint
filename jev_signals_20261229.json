@@ -1,6 +1,6 @@
 {
  "date": "20261229",
- "generated_at": "2026-12-29T12:55:59.030433+00:00",
+ "generated_at": "2026-12-29T23:17:57.838505+00:00",
  "channel": "JEV: free(jev-1.13-free)",
  "majors": [
   {
@@ -34,19 +34,35 @@
  ],
  "scanned": 100,
  "failed": 0,
- "signal_count": 3,
+ "signal_count": 4,
  "signals": [
+  {
+   "id": "c98830c4a8447152",
+   "title": "从AI押注到石油冲击：六张图表回顾动荡的2026年",
+   "source": "新浪财经-滚动新闻",
+   "published_at": "2026-12-28T14:30:28+00:00",
+   "score": 0.781,
+   "hits": [
+    {
+     "hyp_id": "HM100",
+     "code": "I",
+     "conf": 0.53,
+     "gate": 0.2,
+     "selectivity": 2.5
+    }
+   ]
+  },
   {
    "id": "a1c13773b5cbe859",
    "title": "大陆官媒称2026年是“台独”遭遇全方位挫败的一年",
    "source": "联合早报-中国",
    "published_at": "2026-12-29T08:52:57+00:00",
-   "score": 0.728,
+   "score": 0.626,
    "hits": [
     {
      "hyp_id": "HM001",
      "code": "I",
-     "conf": 0.67,
+     "conf": 0.69,
      "gate": 0.17,
      "selectivity": 4.25
     }
@@ -57,30 +73,30 @@
    "title": "特朗普称台湾是中国一部分 赖清德：台湾就是台湾",
    "source": "联合早报-中国",
    "published_at": "2026-12-29T06:51:29+00:00",
-   "score": 0.707,
+   "score": 0.608,
    "hits": [
     {
      "hyp_id": "HM001",
      "code": "C",
-     "conf": 0.62,
-     "gate": 0.27,
-     "selectivity": 5.4
+     "conf": 0.6,
+     "gate": 0.28,
+     "selectivity": 5.6
     }
    ]
   },
   {
-   "id": "b94e9a7336f16230",
-   "title": "两部门：支持乘用车新能源替代，支持家庭安全节能适老更新改造、家庭清洁机器人购置",
-   "source": "华尔街见闻-快讯",
-   "published_at": "2026-12-29T10:46:06+00:00",
-   "score": 0.734,
+   "id": "8a95407adfb06516",
+   "title": "英伟达AI霸权松动：谷歌预计明年芯片产量追平，客户转向谷歌和AMD，黄仁勋麻烦继续",
+   "source": "华尔街见闻-全球",
+   "published_at": "2026-12-29T19:04:47+00:00",
+   "score": 0.708,
    "hits": [
     {
-     "hyp_id": "HM100",
-     "code": "C",
-     "conf": 0.49,
-     "gate": 0.16,
-     "selectivity": 3.2
+     "hyp_id": "HM003",
+     "code": "I",
+     "conf": 0.52,
+     "gate": 0.15,
+     "selectivity": 4.4
     }
    ]
   }
