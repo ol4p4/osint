@@ -54,13 +54,25 @@ def get_openrouter_key() -> str:
 
 
 def get_nvidia_key() -> str:
-    """NVIDIA integrate 备援 key（第三条通道）。
+    """NVIDIA integrate key（2026-12-30 起本地主力通道）。
 
-    2026-09-17 OpenCode（指纹校验 403）与 OpenRouter（免费层 429）同时不可用时，
-    本地环境变量里的 NVIDIA key 提供同模型池的可用通道（nemotron 系）。
-    优先读 CI 同名变量 NVIDIA_API_KEY，其次读本地 CODEX_API_KEY_____3。
+    端点 integrate.api.nvidia.com（OpenAI 兼容），gpt-oss-20b（+reasoning_effort=low）
+    / glm-5.3 同池。2026-12-29 复测本地直连 0.3s 可达（历史上的"本地超时"不再成立）。
+    key 来源：环境变量 NVIDIA_API_KEY，或本地配置文件 nvidia.api_key
+    （与 dots/jev 同一套 config.local.yaml 模式）。
     """
-    return os.environ.get("NVIDIA_API_KEY", "") or os.environ.get("CODEX_API_KEY_____3", "")
+    key = os.environ.get("NVIDIA_API_KEY", "") or os.environ.get("CODEX_API_KEY_____3", "")
+    if key:
+        return key
+    local = _ROOT / "config.local.yaml"
+    if local.exists():
+        try:
+            import yaml
+            cfg = yaml.safe_load(local.read_text(encoding="utf-8")) or {}
+            return (cfg.get("nvidia") or {}).get("api_key", "") or ""
+        except Exception:
+            pass
+    return ""
 
 
 def get_dots_key() -> str:

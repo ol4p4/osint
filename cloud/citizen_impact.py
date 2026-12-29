@@ -102,53 +102,12 @@ def _dots_key():
         return ""
 
 
-def _sse_to_completion(raw):
-    """把 SSE（text/event-stream）响应拼回 OpenAI 风格的非流式 JSON。
-
-    桌面通道强制 stream=true（上游放行条件），所以返回的是 SSE 而下游按普通
-    chat/completions 消费。拼接逻辑与 local/zen_proxy_client._extract_content
-    同源（同一个上游、同一种 SSE 形状），保持一致以免两处行为漂移。
-    """
-    parts = []
-    finish = None
-    for line in (raw or "").splitlines():
-        line = line.strip()
-        if not line.startswith("data:"):
-            continue
-        data = line[5:].strip()
-        if data == "[DONE]":
-            break
-        try:
-            d = json.loads(data)
-        except Exception:
-            continue
-        chs = d.get("choices") or []
-        if not chs:
-            continue
-        ch = chs[0] or {}
-        if ch.get("finish_reason"):
-            finish = ch["finish_reason"]
-        c = (ch.get("delta") or {}).get("content")
-        if isinstance(c, str) and c:
-            parts.append(c)
-    text = "".join(parts)
-    return json.dumps({"choices": [{"message": {"content": text},
-                                    "finish_reason": finish or "stop"}]},
-                      ensure_ascii=False)
-
-
 def call_ai(config, prompt):
-    """走 OpenCode Zen 免费代理（参谋长 Mimo，失败依次降级 fallback 模型）。
-    2026-09-19 加 dots 备援放链首：OpenCode 免费层 429 限流常态时，前面每个都是白等。"""
+    """本地 AI 研判通道链（2026-12-30 用户决策：本地不再用 OpenCode key）：
+    Gemini（可达时）→ dots → NVIDIA integrate。OpenCode 直连、4010 zen 代理、
+    opencode-desktop 三条腿整体拆除（依赖同一套过期凭据，连带失效）。"""
     api_cfg = config.get("api", {})
-    try:
-        sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-        from secrets_loader import get_opencode_key
-        key = get_opencode_key()
-    except Exception:
-        key = api_cfg.get("api_key", "")
     attempts = []
-    # 通道顺序（2026-10-05 用户指定）：Gemini 优先 → dots 备援 → OpenCode（已锁死，垫底）。
     # Gemini 带可达性预检（本地境内不可达时跳过，避免每批白等 48s）。
     try:
         sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -162,9 +121,8 @@ def call_ai(config, prompt):
     dkey = _dots_key()
     if dkey:
         attempts.append({"base_url": DOTS_BASE, "model": "dots3-note-prev", "api_key": dkey})
-    # NVIDIA integrate（2026-10-12 接入）：云端实测可用（11.6s），补作独立血统的
-    # 第二条腿。放在 dots 之后、OpenCode 直连之前——直连在本地与 CI 均 403
-    # （FreeTierError），任何可用通道都该排它前面。
+    # NVIDIA integrate（2026-10-12 接入；2026-12-30 升为本地主力备援）：
+    # 12-29 复测本地 0.3s 可达。模型名沿用 config 的 OpenCode 名（仅作 slug 映射键）。
     try:
         from secrets_loader import get_nvidia_key
         nvkey = get_nvidia_key()
@@ -179,58 +137,9 @@ def call_ai(config, prompt):
                 nv_seen.add(slug)
                 attempts.append({"base_url": NVIDIA_BASE, "model": slug, "api_key": nvkey,
                                  "reasoning_effort": NV_REASONING_EFFORT.get(slug)})
-    # 本机 OpenCode Zen 代理（2026-10-05）：本地唯一活着的 OpenCode 通道
-    # （官网直连已被指纹校验 403）。CI 上无 4010，预检 False 自动跳过。
-    try:
-        sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-        from local.zen_proxy_client import reachable as _zen_reachable
-        if _zen_reachable():
-            # 2026-10-08: mimo-v2.5-free → mimo-v2.6-flash-free（旧名已 410 弃用）
-            for m in ("mimo-v2.6-flash-free", "nemotron-3.5-lightning-free"):
-                attempts.append({"provider": "zen_proxy", "base_url": "", "model": m, "api_key": ""})
-    except Exception:
-        pass
-    attempts.append({"base_url": api_cfg.get("base_url"), "model": api_cfg.get("model"),
-                     "api_key": key})
-    for fb in (api_cfg.get("fallback_models") or []):
-        fb = dict(fb)
-        fb["api_key"] = fb.get("api_key") or key
-        attempts.append(fb)
-    # opencode-desktop（2026-10-12 接入）：冒充官方桌面客户端的**末位兜底**。
-    # 实测 CI（US runner）+ 本机 session 可 200（见 secrets_loader.get_opencode_session
-    # 的实测表），但性质特殊——它绕过的是"仅限官方客户端"的免费层限制，上游加强
-    # 校验即失效。故**恒排链尾**，只在前序正常 API 通道全不可用时才被用到。
-    try:
-        from secrets_loader import (get_opencode_session, OPENCODE_DESKTOP_TOOLS,
-                                    OPENCODE_DESKTOP_UA)
-        oc_sess = get_opencode_session()
-        if oc_sess and key:
-            attempts.append({"provider": "opencode_desktop",
-                             "base_url": api_cfg.get("base_url") or "https://opencode.ai/zen/v1",
-                             "model": api_cfg.get("model", "mimo-v2.6-flash-free"),
-                             "api_key": key, "session": oc_sess,
-                             "desktop_ua": OPENCODE_DESKTOP_UA,
-                             "desktop_tools": OPENCODE_DESKTOP_TOOLS})
-    except Exception:
-        pass
     last_err = None
     for m in attempts:
         try:
-            if m.get("provider") == "zen_proxy":
-                # 本机回环代理：客户端内部把 SSE 拼回完整文本（代理为过上游校验强制 stream）。
-                sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-                from local.zen_proxy_client import chat_completion as _zen_chat
-                content = _zen_chat(
-                    m["model"],
-                    [{"role": "system", "content": SYSTEM_PROMPT},
-                     {"role": "user", "content": prompt}],
-                    temperature=0.3, max_tokens=12288, timeout=150)
-                if content and content.strip():
-                    if "[" not in content:
-                        raise ValueError("model returned reasoning trace instead of JSON: "
-                                         + content.lstrip()[:120])
-                    return content.strip()
-                raise ValueError("empty response")
             if m.get("provider") == "gemini":
                 # 免费层 15 RPM：50 条 ÷ batch 5 = 10 批短时连发会撞 429（实测最后一批
                 # 429/503）。批次间节流到 ≥4.5s/批（=13 RPM，留余量）。进程级时间戳，
@@ -261,40 +170,21 @@ def call_ai(config, prompt):
             # content 永远为空（analyze.py 同款，实测 gpt-oss-20b 加 low 后恢复正常）
             if m.get("reasoning_effort"):
                 body["reasoning_effort"] = m["reasoning_effort"]
-            if m.get("provider") == "opencode_desktop":
-                # 桌面通道：上游放行要求 stream=true + 齐 6 个官方工具（实测校准，
-                # 见 secrets_loader.OPENCODE_DESKTOP_TOOLS）。响应是 SSE，需拼回。
-                body["stream"] = True
-                body["stream_options"] = {"include_usage": True}
-                body["tools"] = m["desktop_tools"]
-                body["tool_choice"] = "auto"
             payload = json.dumps(body).encode("utf-8")
-            headers = {
-                "Content-Type": "application/json",
-                "Authorization": "Bearer " + (m.get("api_key") or ""),
-                "User-Agent": "opencode/latest/1.3.15/cli",
-                "x-opencode-client": "cli",
-                "x-opencode-session": uuid.uuid4().hex,
-            }
-            if "askdiandian" in url:
-                headers["api-key"] = m.get("api_key") or ""
-                headers.pop("x-opencode-client", None)
-            elif "nvidia" in url:
-                # NVIDIA integrate 不是 OpenCode 网关，不认 x-opencode-* 定制头，
-                # 保留最小头集（与 analyze.py 走 NVIDIA 时的实际行为一致）
+            if "nvidia" in url:
+                # NVIDIA integrate 不是 OpenCode 网关，不认 x-opencode-* 定制头
                 headers = {"Content-Type": "application/json",
                            "Authorization": "Bearer " + (m.get("api_key") or ""),
                            "User-Agent": "osint/1.0"}
-            elif m.get("provider") == "opencode_desktop":
-                # 冒充官方桌面客户端（上游按桌面标识放行，cli 标识一律 403）
-                headers = {"Content-Type": "application/json",
-                           "Authorization": "Bearer " + (m.get("api_key") or ""),
-                           "User-Agent": m["desktop_ua"],
-                           "x-opencode-client": "desktop",
-                           "x-opencode-session": m["session"]}
+            else:
+                headers = {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + (m.get("api_key") or ""),
+                    "User-Agent": "opencode/latest/1.3.15/cli",
+                }
+                if "askdiandian" in url:
+                    headers["api-key"] = m.get("api_key") or ""
             raw = _safe_ai_post(url, payload, headers, 150)
-            if m.get("provider") == "opencode_desktop":
-                raw = _sse_to_completion(raw)
             result = json.loads(raw)
             msg = result["choices"][0]["message"]
             content = msg.get("content", "")
@@ -320,7 +210,7 @@ def call_ai(config, prompt):
             print("[IMPACT] model " + str(m.get("model")) + " failed: " + es[:300])
             # 过期 key 重试无意义：当前 key 所有模型全 401，直接短路剩余同 key 通道
             if "api_key_expired" in es or "401" in es:
-                raise RuntimeError("OPENCODE_API_KEY expired; rotate key in config.local.yaml / GitHub Secrets") from e
+                raise RuntimeError("AI key expired/401: rotate the failing channel key (NVIDIA_API_KEY / dots / GEMINI)") from e
     raise last_err if last_err else RuntimeError("no models available")
 
 
@@ -489,7 +379,7 @@ def main():
             print(f"[IMPACT] batch {i} failed: {e}")
             # 2026-12-29：key 过期不会在本轮内自愈，后续批次只会重复同一条
             # 失败链（dots 超时 150s + 全模型 401）——直接终止本轮。
-            if "OPENCODE_API_KEY expired" in str(e):
+            if "key expired/401" in str(e):
                 print("[IMPACT] aborting remaining batches (key expired)")
                 break
             continue

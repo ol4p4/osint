@@ -6,7 +6,7 @@ import json, os, re, sys, yaml
 from pathlib import Path
 from typing import List, Dict, Any
 from dataclasses import dataclass, asdict
-import urllib.request, urllib.error, uuid
+import urllib.request, urllib.error
 
 AI_ALLOWED_HOST = "opencode.ai"
 # AI 通道白名单（2026-09-17 多通道备援）：
@@ -347,33 +347,19 @@ class MacroAnalyzer:
         2) 单次尝试限时 min(timeout, 240)s；
         3) 优先复用上次成功的通道。"""
         models = []
-        # 小红书 dots 通道（2026-09-17 接入）：实测 1s 响应，比 NVIDIA 快一个数量级。
-        # 放在**链首**——OpenCode 已全线 403、NVIDIA 端点故障时，前面每一个都是白等
-        # （2026-09-17 实测：dots 排 NVIDIA 后面时，主笔仍要等 4×240s 才轮到，常超时失败）。
+        # 2026-12-30 用户决策：**本地不再用 OpenCode key**（已过期且不续），
+        # 本地链 = dots → NVIDIA integrate（→ Gemini 可达时）。OpenCode 直连、
+        # 4010 zen 代理两条腿整体拆除（zen_proxy 依赖同一套过期凭据，连带失效）。
+        # 小红书 dots 通道（2026-09-17 接入）：实测 1s 响应。
+        # 放在链首——近几日本地实测 dots 也超时，但一旦恢复它仍是最快通道；
+        # NVIDIA 端点 2026-12-29 复测本地 0.3s 可达，作为主力承接。
         dots_key = self._dots_key()
         if dots_key:
             models.append({"model": _dots_slug(self.model), "base_url": DOTS_BASE, "api_key": dots_key})
-        # 本机 OpenCode Zen 代理（2026-10-05 接入）：OpenCode 官网直连已被指纹校验
-        # 锁死（403 FreeTierError），本机 4010 代理用官方桌面凭据转发后恢复可用。
-        # 与 dots 同为秒级快通道，排在死掉的直连项之前；CI 上无 4010，预检 False
-        # 自动不加入链（CI 靠 Gemini 链首，互不影响）。
-        try:
-            from local.zen_proxy_client import reachable as _zen_reachable
-            if _zen_reachable():
-                zp_names = []
-                for n in [self.model] + [m.get("model", "") for m in self.fallback_models]:
-                    if n and n not in zp_names:
-                        zp_names.append(n)
-                for name in zp_names[:2]:
-                    models.append({"provider": "zen_proxy", "model": name,
-                                   "base_url": ZEN_PROXY_BASE, "api_key": ""})
-        except Exception:
-            pass  # 代理模块/预检异常不阻断其它通道
-        models.append({"model": self.model, "base_url": self.base_url, "api_key": self.api_key})
-        models.extend(self.fallback_models)
         nv_key = self._nvidia_key()
         if nv_key:
-            # NVIDIA integrate 备援通道（本地有 NVIDIA key 时启用）
+            # NVIDIA integrate 主力通道（2026-12-30 起）：模型名沿用 config 的
+            # OpenCode 名（仅作 slug 映射键），实际由 glm-5.3 / gpt-oss-20b 承接。
             nv_seen = set()
             for name in [self.model] + [m.get("model", "") for m in self.fallback_models]:
                 slug = _nv_slug(str(name))
@@ -393,19 +379,7 @@ class MacroAnalyzer:
                 api_base = m.get("base_url", self.base_url).rstrip("/")
                 key = m.get("api_key") or self.api_key
                 url = api_base + "/chat/completions"
-                if m.get("provider") == "zen_proxy":
-                    # 本机回环代理：不能用 _safe_ai_post（其守卫只放行 https+外域）。
-                    # 客户端内部把 SSE 拼回完整文本（代理为过上游校验强制 stream）。
-                    from local.zen_proxy_client import chat_completion as _zen_chat
-                    content = _zen_chat(
-                        m["model"],
-                        [{"role": "system", "content": system_prompt},
-                         {"role": "user", "content": user_prompt}],
-                        temperature=self.temperature,
-                        max_tokens=self.max_tokens_budget,
-                        timeout=min(timeout, 240),
-                    )
-                else:
+                if True:
                     body = {
                         "model": m["model"],
                         "messages": [
@@ -424,19 +398,16 @@ class MacroAnalyzer:
                     if eff:
                         body["reasoning_effort"] = eff
                     payload = json.dumps(body).encode("utf-8")
+                    # 2026-12-30：OpenCode 通道拆除后，请求头不再伪装官方客户端；
+                    # NVIDIA integrate / dots 都认标准 Bearer + 普通 UA。
                     headers = {
                         "Content-Type": "application/json",
                         "Authorization": "Bearer " + key,
-                        "User-Agent": "opencode/latest/1.3.15/cli",
-                        "x-opencode-client": "cli",
-                        "x-opencode-session": uuid.uuid4().hex,
-                        "x-opencode-project": uuid.uuid4().hex[:8],
-                        "x-opencode-request": uuid.uuid4().hex,
+                        "User-Agent": "osint-analyze/1.0",
                     }
                     if "askdiandian" in api_base:
                         # 小红书 dots 网关要求 api-key 头（Authorization 之外）
                         headers["api-key"] = key
-                        headers.pop("x-opencode-client", None)
                     # 单次尝试限时：防止某个卡住的端点把整轮预算烧光
                     # （2026-09-17：cap 从 150s 提到 240s——NVIDIA glm 在 1800 字
                     #  输入下实测需 43-200s，150s 会误杀正常请求）

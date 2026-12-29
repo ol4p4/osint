@@ -22,13 +22,13 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 PROJECT = Path(r"D:\osint").resolve()
 sys.path.insert(0, str(PROJECT))
 sys.path.insert(0, str(PROJECT / "local"))
-AI_ALLOWED_HOST = "opencode.ai"
+AI_ALLOWED_HOSTS = {"opencode.ai", "integrate.api.nvidia.com", "note3-prev-api.askdiandian.com"}
 
 
 def _safe_ai_post(url, payload, headers, timeout=150):
-    """SSRF 防护：仅 https + opencode.ai 白名单 + 解析结果不得指向私有/环回/保留地址"""
+    """SSRF 防护：仅 https + AI 域名白名单 + 解析结果不得指向私有/环回/保留地址"""
     parsed = urlparse(url)
-    if parsed.scheme != "https" or (parsed.hostname or "") != AI_ALLOWED_HOST:
+    if parsed.scheme != "https" or (parsed.hostname or "") not in AI_ALLOWED_HOSTS:
         raise ValueError("blocked non-whitelisted AI endpoint: " + url)
     import ipaddress
     for info in socket.getaddrinfo(parsed.hostname, 443):
@@ -41,10 +41,12 @@ def _safe_ai_post(url, payload, headers, timeout=150):
 
 
 def _ask_staff(question: str) -> str:
-    """把问题交给参谋长（persona 人设 + 四维框架），问答落盘 dialogues/qa_*.jsonl"""
+    """把问题交给参谋长（persona 人设 + 四维框架），问答落盘 dialogues/qa_*.jsonl。
+    2026-12-30：通道链切 dots → NVIDIA（本地停用 OpenCode），模型名沿用 config
+    的 OpenCode 名（仅作 NVIDIA slug 映射键）。"""
     try:
         import yaml
-        from secrets_loader import get_opencode_key
+        from secrets_loader import get_dots_key, get_nvidia_key
     except Exception as e:
         raise RuntimeError("无法加载参谋模块: " + str(e))
 
@@ -73,38 +75,58 @@ def _ask_staff(question: str) -> str:
     prompt = ("用户的问题或假设：\n" + question[:1000]
               + "\n\n请给出结构化研判（四维诊断+行动向量+避坑），中文回答。")
 
-    url = (api.get("base_url") or "").rstrip("/") + "/chat/completions"
-    payload = json.dumps({
-        "model": api.get("model"),
-        "messages": [{"role": "system", "content": system},
-                     {"role": "user", "content": prompt}],
-        "temperature": 0.4,
-        "max_tokens": 2000,
-    }).encode("utf-8")
-    headers = {
-        "Content-Type": "application/json",
-        "Authorization": "Bearer " + get_opencode_key(),
-        "User-Agent": "opencode/latest/1.3.15/cli",
-        "x-opencode-client": "cli",
-        "x-opencode-session": os.urandom(16).hex(),
-    }
-    # 本机 OpenCode Zen 代理优先（2026-10-05）：官网直连已被指纹校验 403；
-    # 4010 代理用官方桌面凭据转发恢复可用。回环目标不能走 _safe_ai_post
-    # （其守卫只放行 https+opencode.ai），客户端自带收窄守卫。失败自动回退直连。
+    messages = [{"role": "system", "content": system}, {"role": "user", "content": prompt}]
+
+    # 通道链（2026-12-30）：dots → NVIDIA integrate。OpenCode 直连与 4010 zen
+    # 代理拆除（依赖同一套过期凭据）。
+    attempts = []
+    dkey = get_dots_key()
+    if dkey:
+        attempts.append({"base_url": "https://note3-prev-api.askdiandian.com/v1",
+                         "model": "dots3-note-prev", "api_key": dkey})
+    nvkey = get_nvidia_key()
+    if nvkey:
+        sys.path.insert(0, str(PROJECT))
+        from local.analyze import _nv_slug
+        slug = _nv_slug(str(api.get("model", ""))) or "z-ai/glm-5.3"
+        attempts.append({"base_url": "https://integrate.api.nvidia.com/v1",
+                         "model": slug, "api_key": nvkey,
+                         "reasoning_effort": "low" if "gpt-oss" in slug else ""})
+    if not attempts:
+        raise RuntimeError("无可用 AI 通道（缺 dots / NVIDIA key），见 config.local.yaml")
+
     answer = ""
-    try:
-        sys.path.insert(0, str(PROJECT / "local"))
-        from zen_proxy_client import reachable as _zen_reachable, chat_completion as _zen_chat
-        if _zen_reachable():
-            answer = _zen_chat(
-                api.get("model"),
-                [{"role": "system", "content": system}, {"role": "user", "content": prompt}],
-                temperature=0.4, max_tokens=2000, timeout=150)
-    except Exception as e:
-        print("[ask] zen 代理通道失败，回退直连: " + str(e)[:160])
+    last_err = None
+    for m in attempts:
+        try:
+            payload = json.dumps({
+                "model": m["model"],
+                "messages": messages,
+                "temperature": 0.4,
+                "max_tokens": 2000,
+                **({"reasoning_effort": m["reasoning_effort"]} if m.get("reasoning_effort") else {}),
+            }).encode("utf-8")
+            if "nvidia" in m["base_url"]:
+                headers = {"Content-Type": "application/json",
+                           "Authorization": "Bearer " + m["api_key"],
+                           "User-Agent": "osint/1.0"}
+            else:
+                headers = {"Content-Type": "application/json",
+                           "Authorization": "Bearer " + m["api_key"],
+                           "User-Agent": "opencode/latest/1.3.15/cli",
+                           "api-key": m["api_key"]}
+            raw = _safe_ai_post(m["base_url"].rstrip("/") + "/chat/completions",
+                                payload, headers, 150)
+            msg = json.loads(raw)["choices"][0]["message"]
+            answer = (msg.get("content") or msg.get("reasoning_content") or "").strip()
+            if answer:
+                break
+            raise ValueError("empty response")
+        except Exception as e:
+            last_err = e
+            print("[ask] 通道 " + m["model"] + " 失败: " + str(e)[:160])
     if not answer:
-        raw = _safe_ai_post(url, payload, headers, 150)
-        answer = json.loads(raw)["choices"][0]["message"].get("content", "").strip()
+        raise RuntimeError("所有 AI 通道失败: " + str(last_err)[:200])
 
     qa_dir = Path(ROOT) / "dialogues"
     qa_dir.mkdir(parents=True, exist_ok=True)

@@ -18,8 +18,10 @@ ROOT = Path(r"D:\osint")
 sys.path.insert(0, str(ROOT))
 
 # 复用 local/analyze.py 的白名单 + SSRF 防护（analyze._safe_ai_post 已含 dots 域）
-from local.analyze import _safe_ai_post  # noqa: E402
-from secrets_loader import get_opencode_key, get_dots_key  # noqa: E402
+# 2026-12-30 用户决策：本地不再用 OpenCode key——通道链 = Gemini(可达时) → dots → NVIDIA。
+# MODEL_CHAIN 里的名字只作 NVIDIA slug 映射键（实际由 glm-5.3 / gpt-oss-20b 承接）。
+from local.analyze import _safe_ai_post, _nv_slug  # noqa: E402
+from secrets_loader import get_nvidia_key, get_dots_key  # noqa: E402
 
 # 模型降级链 (2026-10-08 实测更新: mimo-v2.5-free 已 410 弃用; ling-3.0-fin 返 404)
 MODEL_CHAIN = [
@@ -27,11 +29,11 @@ MODEL_CHAIN = [
     "nemotron-3.5-lightning-free",
 ]
 
-# 备援通道: 小红书 dots (2026-09-19 接入, 实测 ~1s 响应; OpenCode 限流时顶上)
+# 备援通道: 小红书 dots (2026-09-19 接入, 实测 ~1s 响应; NVIDIA 故障时顶上)
 DOTS_BASE = "https://note3-prev-api.askdiandian.com/v1"
 DOTS_MODEL = "dots3-note-prev"
 
-API_BASE = "https://opencode.ai/zen/v1"
+NVIDIA_BASE = "https://integrate.api.nvidia.com/v1"
 TIMEOUT = 90  # 90s/批, 3 条/批 (单条 ~15s, 5 条 + JSON 拼装 ~60-90s)
 BATCH_SIZE = 3
 MAX_PER_RUN = 30  # 单次最多翻译 30 条, 10 批 * 30s ≈ 5 分钟内
@@ -157,9 +159,32 @@ def _apply_translations(batch, translations, batch_idx):
     return n
 
 
-def translate_batch(items, api_key, deadline=None):
-    """items: list[dict] (单条情报); 返回 (translated, failed) 计数"""
-    if not api_key:
+def translate_batch(items, deadline=None):
+    """items: list[dict] (单条情报); 返回 (translated, failed) 计数。
+    2026-12-30：通道链改为 Gemini(可达时) → dots → NVIDIA，不再依赖 OpenCode key。"""
+    # 通道组装（每轮一次）：无任何可用通道时直接返回
+    channels = []
+    try:
+        from secrets_loader import get_gemini_key
+        from local.gemini_client import generate as _gemini_generate, reachable as _gemini_reachable
+        gkey = get_gemini_key()
+        if gkey and _gemini_reachable():
+            channels.append({"provider": "gemini", "model": "gemini", "api_key": gkey})
+    except Exception as e:
+        print(f"[translate_local] gemini 通道初始化跳过: {str(e)[:120]}")
+    dkey = get_dots_key()
+    if dkey:
+        channels.append({"base_url": DOTS_BASE, "model": DOTS_MODEL, "api_key": dkey})
+    nvkey = get_nvidia_key()
+    if nvkey:
+        nv_seen = set()
+        for name in MODEL_CHAIN:
+            slug = _nv_slug(str(name))
+            if slug and slug not in nv_seen:
+                nv_seen.add(slug)
+                channels.append({"base_url": NVIDIA_BASE, "model": slug, "api_key": nvkey})
+    if not channels:
+        print("[translate_local] no AI channel key (GEMINI_API_KEY / dots / NVIDIA_API_KEY), skip AI translate")
         return 0, 0
 
     translated = 0
@@ -177,49 +202,10 @@ def translate_batch(items, api_key, deadline=None):
 
         prompt = _build_prompt()
         batch_done = False
-        # 通道链（2026-10-05 用户指定顺序）: Gemini 优先 → dots 备援 → OpenCode。
-        # OpenCode 腿 = 本机 4010 代理（官网直连已被指纹校验 403；代理用官方桌面
-        # 凭据转发恢复可用）→ 官网直连兜底。CI 无 4010，预检自动跳过。
-        # Gemini 带可达性预检：本地境内不可达时跳过（否则每批白等 ~48s 黑洞超时）。
-        channels = []
-        try:
-            from secrets_loader import get_gemini_key
-            from local.gemini_client import generate as _gemini_generate, reachable as _gemini_reachable
-            gkey = get_gemini_key()
-            if gkey and _gemini_reachable():
-                channels.append({"provider": "gemini", "model": "gemini", "api_key": gkey})
-        except Exception as e:
-            print(f"[translate_local] gemini 通道初始化跳过: {str(e)[:120]}")
-        dkey = get_dots_key()
-        if dkey:
-            channels.append({"base_url": DOTS_BASE, "model": DOTS_MODEL, "api_key": dkey})
-        try:
-            from local.zen_proxy_client import reachable as _zen_reachable
-            if _zen_reachable():
-                for m in MODEL_CHAIN:
-                    channels.append({"provider": "zen_proxy", "model": m, "api_key": ""})
-        except Exception as e:
-            print(f"[translate_local] zen 代理通道初始化跳过: {str(e)[:120]}")
-        channels.extend({"base_url": API_BASE, "model": m, "api_key": api_key} for m in MODEL_CHAIN)
         for ch in channels:
             if batch_done:
                 break
             model = ch["model"]
-            if ch.get("provider") == "zen_proxy":
-                try:
-                    from local.zen_proxy_client import chat_completion as _zen_chat
-                    content = _zen_chat(
-                        model,
-                        [{"role": "user", "content": prompt + "\n\n" + "\n".join(texts)}],
-                        temperature=0.3, max_tokens=12288, timeout=TIMEOUT)
-                    translations = _parse_response(content)
-                    if not isinstance(translations, list):
-                        raise ValueError("not a JSON array")
-                    translated += _apply_translations(batch, translations, i // BATCH_SIZE)
-                    batch_done = True
-                except Exception as e:
-                    print(f"[translate_local] batch {i//BATCH_SIZE} [{model}@zen_proxy] failed: {e}, trying next model")
-                continue
             if ch.get("provider") == "gemini":
                 for attempt in range(2):
                     try:
@@ -252,18 +238,21 @@ def translate_batch(items, api_key, deadline=None):
                 # 4096 时正文常被截成非法 JSON (Unterminated string); 提到 12288 降截断率
                 "max_tokens": 12288,
             }).encode("utf-8")
-            headers = {
-                "Content-Type": "application/json",
-                "Authorization": "Bearer " + ch["api_key"],
-                "User-Agent": "opencode/latest/1.3.15/cli",
-                "x-opencode-client": "cli",
-                "x-opencode-session": uuid.uuid4().hex,
-                "x-opencode-project": uuid.uuid4().hex[:8],
-                "x-opencode-request": uuid.uuid4().hex,
-            }
-            if "askdiandian" in ch["base_url"]:
-                headers["api-key"] = ch["api_key"]
-                headers.pop("x-opencode-client", None)
+            if "nvidia" in ch["base_url"]:
+                # NVIDIA integrate 不是 OpenCode 网关，最小头集即可
+                headers = {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + ch["api_key"],
+                    "User-Agent": "osint/1.0",
+                }
+            else:
+                headers = {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + ch["api_key"],
+                    "User-Agent": "opencode/latest/1.3.15/cli",
+                }
+                if "askdiandian" in ch["base_url"]:
+                    headers["api-key"] = ch["api_key"]
             for attempt in range(2):
                 try:
                     url = ch["base_url"].rstrip("/") + "/chat/completions"
@@ -427,10 +416,8 @@ def main():
         print(f"[translate_local] no jsonl found, skip")
         return
 
-    api_key = get_opencode_key()
-    if not api_key:
-        print("[translate_local] no OpenCode API key (config.local.yaml / env), skip")
-        return
+    # 2026-12-30：AI 通道可用性检查移到**预填之后**——预填是零成本纯 CPU 操作，
+    # 不能被"没 key 就整步跳过"连累（2026-10-14 池饥饿修复的同一原则）。
 
     # 取最新 24h 未翻译, 限 max 条
     candidates = collect_unjtranslated(jsonl_files, max_n=args.max)
@@ -460,7 +447,7 @@ def main():
         return
 
     deadline = time.time() + args.budget
-    translated, failed = translate_batch(candidates, api_key, deadline)
+    translated, failed = translate_batch(candidates, deadline)
     print(f"[translate_local] {translated} translated, {failed} failed")
 
     if translated:
