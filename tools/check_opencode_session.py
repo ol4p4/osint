@@ -46,6 +46,15 @@ import urllib.request
 from pathlib import Path
 from urllib.parse import urlparse
 
+# 2026-12-29：本工具输出含 ⚠/✓ 等非 GBK 字符，而 refresh.py 以 capture_output
+# 子进程捕获时 Windows stdout 是 cp936——print 直接 UnicodeEncodeError，
+# 61 轮日志里只剩 "sys.exit(main())" 截断栈、看不到任何诊断信息。强制 UTF-8。
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 

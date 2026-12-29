@@ -245,6 +245,33 @@ probe 本地连续多日跑不动（`probe_readings.json` 停在 10-08）；而 
 
 **判据**：**「功能失效」与「环境封锁」要分开归因**——probe 本地失效不是代码坏了，是 JEV 对本机 451；同一时刻 CI 上同一功能完好。本地跑不动的外部依赖型步骤，先查云端能否跑，而不是先改代码。这与 jev_signal_scan / merge_ci_diagnosis / weekly_report_cloud / merge_ci_weekly 是同一套"云端产出 + 本地收编"架构。
 
+## 断链恢复：git 僵局 + 100MB 文件限制 + 判定闭环修复（2026-12-29）
+
+**体检结论**：采集/看板正常（当日 23.7 万条、CI 15/15 全绿），但三条主链断了两月——
+① `UU data/indicator_assessments.json` 让 `git pull` 从 10-13 起失败 78 轮；
+② OpenCode key 过期（401 api_key_expired）+ JEV 本地 403 地域封锁，本地研判每轮只完成 10~29/100；
+③ 假设树涨到 102.21 MB，超过 GitHub 100 MB 单文件限制，即使 git 通了 push 也会被 GH001 拒绝。
+
+### 修复明细
+
+| 层 | 问题 | 修法 | 验证 |
+|---|---|---|---|
+| git | UU 冲突 + 10-19 autostash 残留 149 万行 staged 快照 | `git reset`(mixed) 清索引 → `fetch`+`reset --mixed origin/master` 采远端历史保本地工作区 → `git ls-files -d` 恢复 341 个 CI 产物 | 19:40 轮 `Git pull: Already up to date.`（10-13 以来首次） |
+| push | active_hypotheses.json 102.21MB > 100MB 限制 | `EVIDENCE_LOG_KEEP=300`（link_intel_hyp.py）+ `tools/prune_evidence_log.py`（阈值从生产代码导入）；裁掉条目的 intel/story id 移入节点 `seen_intel_ids/seen_story_ids` 保去重记忆 | 102.2→26.7MB；find_undiagnosed 仍有 846 条；push 成功（`f940af8..2508e37`） |
+| AI 断供 | 每个 key-expired 模型反复 401，一批白烧 5 通道 | analyze/citizen_impact/translate_local 三处识别 `api_key_expired`/401 硬熔断；impact 的 batch 循环收到过期错误直接终止本轮 | 待下轮日志确认 |
+| 调度 | ach-batch 1600s 超时无节流 → 整链每 30 分钟重跑、永不写 `.hyp_chain_last_run` | refresh.py 给 ach-batch 超时也写日节流戳并视作本日 critical 已尝试 | 待下轮日志确认 |
+| 验证闭环 | `verify_hypothesis` 把 JSON 解析异常字符串写进 reasoning 落 resolutions（6 条假 inconclusive 被幂等锁死） | 解析失败返回 False、`record_resolution` 跳过 `parse_error`；已清 6 条假行并解除对应节点 `resolved_at` | resolutions.jsonl 23→17 条，0 条解析错误 |
+| 校准 | Murphy 三分解闭合偏差 0.0729（旧 unc 公式 = 二值特例，partial=0.5 时恒等式破裂） | `uncertainty = mean((o-base)^2)` + 新增 `within_pred_var` 列；`usable` 标志 + 面板"校准不可用"提示 | 偏差 0.0729→**0.0017**，`usable=True` |
+| CI 绿灯假象 | 13 步 `|| echo skip`、`pip-audit \|\| true`、`[ -f intel_summary_*.json ]` 多文件报错 | 真异常不吞；`git add` 失败发 ::warning::；当日 intel 缺失直接 `exit 1`；Summary 改 `compgen -G`；加 XSS 回归测试 + Chart.js SRI 校验 | run 52517380214 |
+| 卫生 | 12 个 .pyc 被追踪、根目录 4 个孤儿快照、事实库/台账/校准结果未入库、intel_20261223.jsonl 仅 2 字节 | pyc 移出追踪、孤儿快照删除、白名单入库（resolutions/indicator_gaps）、12-23 的 215 条从 12-24 文件归位 | 干净 clone 可得全部资产 |
+
+**判据（可复用）**：
+- **GitHub pre-receive 检查的是 push 里每一个 blob，不只是最终树**——rebase 保留的旧 commit 里存着 107MB blob，后续 commit 裁到 26.7MB 也推不上去；必须 `reset --soft` 折叠成一个含瘦身 blob 的 commit。
+- **追加式 JSON 文件必须限界**：evidence_log 无上限增长 71 天就撞平台硬限制。凡"每天 append"的文件，先问"10 个月后多大"。
+- **裁剪不能丢去重记忆**：把被裁条目的 id 移入节点级 seen_* 数组，消费方（update_hyp_evidence）同时查 evidence_log 与 seen_*，老 intel 不会因不在 log 里被重复挂载。
+- **`api_key_expired` 是硬故障不是瞬时错误**：key 过期不会在运行中自愈，重试与降级全是白烧；识别后应熔断 key、终止本轮。
+- **Murphy 三分解的 `uncertainty = p(1-p)` 只对二值结果成立**：`partial=0.5` 一进来恒等式就破——正确通用式是 `mean((o-base)^2)`，另需单列桶内预测离散度 `within_pred_var`。
+
 ## 指标 AI 判定上云（2026-10-14）
 
 云端看板的指标判定区块此前**恒显示「未达阈值」**——实测 `indicator_assessments.json`

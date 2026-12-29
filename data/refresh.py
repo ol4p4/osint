@@ -805,7 +805,7 @@ def run_hypothesis_chain():
                 if name == "ach-batch":
                     ach_stamp.write_text(str(time.time()), encoding="utf-8")
             else:
-                print(f"hyp-chain[{name}] exit={r.returncode}: {(r.stderr or '')[:150]}")
+                print(f"hyp-chain[{name}] exit={r.returncode}: {(r.stderr or '')[:600]}")
         except subprocess.TimeoutExpired:
             print(f"hyp-chain[{name}]: timeout {tmo}s (跳过, 下轮继续)")
             # 2026-12-29：ach-batch 每次 1600s 超时却无任何节流，导致每 30 分钟
