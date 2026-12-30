@@ -30,16 +30,19 @@ DOTS_BASE = "https://note3-prev-api.askdiandian.com/v1"  # 备援通道（2026-0
 # analyze.py 本地链有该分支、cloud 侧一直没接——这条腿在云端是通的却闲置。
 NVIDIA_BASE = "https://integrate.api.nvidia.com/v1"
 # OpenCode 模型名 → NVIDIA 模型名（与 analyze._NV_SLUG_MAP 同源，勿各自漂移）
+# 2026-12-30 实测重写：旧池全灭（gpt-oss-20b EOL 410、glm-5.3 主力版/llama-3.2-11b 下架），
+# 新池可用 = qwen4-35b(1.1s)/lightning-30b(8s)/glm-5.3-flash(2.4s)。与 analyze._NV_SLUG_MAP 同步维护。
 NV_SLUG_MAP = {
-    "mimo-v2.5-free": "z-ai/glm-5.3",
-    "mimo-v2.6-flash-free": "z-ai/glm-5.3",
-    "nemotron-3.5-lightning-free": "openai/gpt-oss-20b",
-    "nemotron-3-ultra-free": "openai/gpt-oss-20b",
-    "longcat-2.5-preview-free": "openai/gpt-oss-20b",
-    "ling-3.0-flash-fin-free": "openai/gpt-oss-20b",
+    "mimo-v2.5-free": "qwen/qwen4-35b-a3b",
+    "mimo-v2.6-flash-free": "qwen/qwen4-35b-a3b",
+    "nemotron-3.5-lightning-free": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "nemotron-3-ultra-free": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "longcat-2.5-preview-free": "z-ai/glm-5.3-flash",
+    "ling-3.0-flash-fin-free": "z-ai/glm-5.3-flash",
 }
 # 推理型模型需限制思考量，否则陷入思考循环（实测：content 永远为空）
-NV_REASONING_EFFORT = {"openai/gpt-oss-20b": "low"}
+NV_REASONING_EFFORT = {"qwen/qwen4-35b-a3b": "low",
+                       "nvidia/nemotron-3.5-lightning-30b-a3b": "low"}
 # Google Gemini（2026-10-05 接入）：通道链首。OpenCode 免费层已锁死
 # （"free tier can only be used from within OpenCode"）、dots key 只在本地
 # config.local.yaml（CI 拿不到）→ impact 曾长期 analyzed 0/50。

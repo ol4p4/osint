@@ -24,23 +24,26 @@ DOTS_BASE = "https://note3-prev-api.askdiandian.com/v1"
 # 收窄守卫（见 local/zen_proxy_client.py）。CI 上无 4010，预检自动跳过。
 ZEN_PROXY_BASE = "http://127.0.0.1:4010/v1"
 
-# OpenCode 模型名 → NVIDIA integrate 模型名（备援通道）
-# 2026-09-17 实测选型（重要修正）：
-#   gpt-oss-20b 是推理模型，**默认会陷入思考循环**（"说一个字"烧 4096 token 仍无 content），
-#   但加 reasoning_effort=low 后 2 秒返回正常答案；真实裁判任务 20s vs glm-flash 173s 空响应。
-#   → 裁判/副笔用 gpt-oss-20b（快、稳）；主笔生成用 glm-5.3（中文长文质量好）。
+# config 模型名 → NVIDIA integrate 模型名（2026-12-30 按实测模型池重写）。
+# 2026-12-30 实测：旧池全灭——gpt-oss-20b EOL(410, 2026-11-18)、z-ai/glm-5.3 主力版
+# 与 llama-3.2-11b 均已下架；新池可用聊天模型仅 qwen4-35b(1.1s) /
+# nemotron-3.5-lightning-30b(8s) / glm-5.3-flash(2.4s，2026-10-18 bench 的 115s 已不成立)。
+# 角色：qwen4=参谋长主笔（最快，中文质量好）；lightning-30b=裁判（nemotron 血统传承，
+# 接受 reasoning_effort=low 且 JSON 判定干净）；glm-flash=第三备援。
 _NV_SLUG_MAP = {
-    "mimo-v2.5-free": "z-ai/glm-5.3",          # 旧名保留（历史条目/旧配置仍可能引用）
-    "mimo-v2.6-flash-free": "z-ai/glm-5.3",    # 2026-10-08: mimo-v2.5-free 已 410 弃用，接替者同血统
-    "nemotron-3.5-lightning-free": "openai/gpt-oss-20b",
-    "nemotron-3-ultra-free": "openai/gpt-oss-20b",
-    "longcat-2.5-preview-free": "openai/gpt-oss-20b",   # 2026-10-08 新增（替代已 404 的 ling-3.0-fin）
-    "ling-3.0-flash-fin-free": "openai/gpt-oss-20b",
+    "mimo-v2.5-free": "qwen/qwen4-35b-a3b",             # 旧名保留（历史条目/旧配置仍可能引用）
+    "mimo-v2.6-flash-free": "qwen/qwen4-35b-a3b",       # 参谋长主笔
+    "nemotron-3.5-lightning-free": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "nemotron-3-ultra-free": "nvidia/nemotron-3.5-lightning-30b-a3b",   # 裁判
+    "longcat-2.5-preview-free": "z-ai/glm-5.3-flash",   # 第三备援
+    "ling-3.0-flash-fin-free": "z-ai/glm-5.3-flash",
 }
 
-# 推理型模型的思考量控制（不加会陷入思考循环，content 永远为空）
+# 推理型模型的思考量控制（不加会陷入思考循环，content 永远为空）。
+# 2026-12-30 实测 qwen4/lightning 均接受 low 且 JSON 判定正常。
 _NV_REASONING_EFFORT = {
-    "openai/gpt-oss-20b": "low",
+    "qwen/qwen4-35b-a3b": "low",
+    "nvidia/nemotron-3.5-lightning-30b-a3b": "low",
 }
 
 

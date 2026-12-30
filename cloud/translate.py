@@ -51,17 +51,19 @@ NVIDIA_BASE = "https://integrate.api.nvidia.com/v1"
 # _safe_post 白名单（gemini 走 local.gemini_client 自带守卫，不在这里）
 OPENAI_HOSTS = {"note3-prev-api.askdiandian.com", "integrate.api.nvidia.com"}
 
-# NVIDIA 翻译模型降级链（2026-10-18 bench 实测重整，run 39118560082 / 39118987446）
-#   · openai/gpt-oss-120b 已 410 Gone（下架）→ 剔除；链上留着只会让每批白撞一次
-#   · z-ai/glm-5.3-flash 两轮实测 131.7s / 115.9s → 贴 150s 超时线，**不可用**
-#     （与 analyze.py 2026-09-17 旧实测「glm-flash 173s」同结论：flash 变体在此通道异常慢；
-#      有趣的是主力版 glm-5.3 实测仅 4.1s——慢的是 NVIDIA 托管的 flash 变体，不是 GLM 血统）
-#   · 新增 z-ai/glm-5.3（主力版，4.1s）：GLM 血统中文质量好（analyze 主笔同款），
-#     插在 llama-3.2-11b 之前（质量优于 11B，速度同档）
+# NVIDIA 翻译模型降级链（2026-12-30 按实测模型池重写）。
+# 2026-12-30 实测（/v1/models 拉取 + 逐个真调）：2026-10-18 bench 的整条链已全灭——
+#   · openai/gpt-oss-20b EOL（HTTP 410，2026-11-18 下架；120b 此前已下架）
+#   · z-ai/glm-5.3 主力版 / meta/llama-3.2-11b-vision-instruct 均已从目录消失
+# 新池可用聊天模型仅三个（本地实测时延）：
+#   · qwen/qwen4-35b-a3b                     1.1s  中文质量好（analyze 主笔同款）
+#   · z-ai/glm-5.3-flash                     2.4s  （10-18 bench 的 115s 已不成立，flash 变体已修复）
+#   · nvidia/nemotron-3.5-lightning-30b-a3b  8.0s
+# （nvidia/nemotron-3.5-bolt-e4b 实测 60s 超时；nemotron-3.5-decision-8b 404 —— 均不可用）
 MODEL_CHAIN = [
-    "openai/gpt-oss-20b",
-    "z-ai/glm-5.3",
-    "meta/llama-3.2-11b-vision-instruct",
+    "qwen/qwen4-35b-a3b",
+    "z-ai/glm-5.3-flash",
+    "nvidia/nemotron-3.5-lightning-30b-a3b",
 ]
 BATCH_SIZE = 5
 GEMINI_MIN_GAP = 4.5          # 免费层 15 RPM → ≥4.5s/批留余量（实测口径，同 citizen_impact）

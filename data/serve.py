@@ -87,11 +87,11 @@ def _ask_staff(question: str) -> str:
     nvkey = get_nvidia_key()
     if nvkey:
         sys.path.insert(0, str(PROJECT))
-        from local.analyze import _nv_slug
-        slug = _nv_slug(str(api.get("model", ""))) or "z-ai/glm-5.3"
+        from local.analyze import _nv_slug, _NV_REASONING_EFFORT
+        slug = _nv_slug(str(api.get("model", ""))) or "qwen/qwen4-35b-a3b"
         attempts.append({"base_url": "https://integrate.api.nvidia.com/v1",
                          "model": slug, "api_key": nvkey,
-                         "reasoning_effort": "low" if "gpt-oss" in slug else ""})
+                         "reasoning_effort": _NV_REASONING_EFFORT.get(slug, "")})
     if not attempts:
         raise RuntimeError("无可用 AI 通道（缺 dots / NVIDIA key），见 config.local.yaml")
 
