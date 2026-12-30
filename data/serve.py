@@ -22,7 +22,8 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 PROJECT = Path(r"D:\osint").resolve()
 sys.path.insert(0, str(PROJECT))
 sys.path.insert(0, str(PROJECT / "local"))
-AI_ALLOWED_HOSTS = {"opencode.ai", "integrate.api.nvidia.com", "note3-prev-api.askdiandian.com"}
+AI_ALLOWED_HOSTS = {"opencode.ai", "integrate.api.nvidia.com", "note3-prev-api.askdiandian.com",
+                    "developer.amd.com.cn"}
 
 
 def _safe_ai_post(url, payload, headers, timeout=150):
@@ -92,8 +93,17 @@ def _ask_staff(question: str) -> str:
         attempts.append({"base_url": "https://integrate.api.nvidia.com/v1",
                          "model": slug, "api_key": nvkey,
                          "reasoning_effort": _NV_REASONING_EFFORT.get(slug, "")})
+    # AMD Radeon API 独立血统备援（2026-12-30 接入）：Qwen3.8-27B 实测 5.1s
+    try:
+        from secrets_loader import get_amd_key
+        amdkey = get_amd_key()
+    except Exception:
+        amdkey = ""
+    if amdkey:
+        attempts.append({"base_url": "https://developer.amd.com.cn/radeon/api/v1",
+                         "model": "Qwen3.8-27B", "api_key": amdkey})
     if not attempts:
-        raise RuntimeError("无可用 AI 通道（缺 dots / NVIDIA key），见 config.local.yaml")
+        raise RuntimeError("无可用 AI 通道（缺 dots / NVIDIA / AMD key），见 config.local.yaml")
 
     answer = ""
     last_err = None

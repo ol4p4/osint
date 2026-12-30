@@ -14,9 +14,11 @@ AI_ALLOWED_HOST = "opencode.ai"
 #   2. NVIDIA integrate——本地 key，gpt-oss-20b（+reasoning_effort=low）/ glm-5.3
 #   3. 小红书 dots——note3-prev-api.askdiandian.com（双通道备援，实测 1s 响应）
 # OpenRouter 已移除（免费层日限 10 次请求）
-AI_ALLOWED_HOSTS = {"opencode.ai", "integrate.api.nvidia.com", "note3-prev-api.askdiandian.com"}
+AI_ALLOWED_HOSTS = {"opencode.ai", "integrate.api.nvidia.com", "note3-prev-api.askdiandian.com",
+                    "developer.amd.com.cn"}   # AMD Radeon API（2026-12-30 用户接入）
 NVIDIA_BASE = "https://integrate.api.nvidia.com/v1"
 DOTS_BASE = "https://note3-prev-api.askdiandian.com/v1"
+AMD_BASE = "https://developer.amd.com.cn/radeon/api/v1"   # AMD Radeon API（2026-12-30 接入）
 # 本机 OpenCode Zen 代理（127.0.0.1:4010，E:\OpenCode\zen-proxy.py）。
 # 2026-10-05：OpenCode 免费层对非官方客户端全线 403 后，本机代理用官方桌面
 # 凭据转发，是"OpenCode 通道"在本地唯一活着的形态。**不走 _safe_ai_post**
@@ -210,6 +212,15 @@ class MacroAnalyzer:
         except Exception:
             return ""
 
+    @staticmethod
+    def _amd_key():
+        """AMD Radeon API 备援 key（2026-12-30 接入，独立血统）。"""
+        try:
+            from secrets_loader import get_amd_key
+            return get_amd_key()
+        except Exception:
+            return ""
+
     def analyze_batch(self, items, macro_context):
         """逐批分析；连续多批无有效产出时提前放弃。
 
@@ -369,6 +380,12 @@ class MacroAnalyzer:
                 if slug and slug not in nv_seen:
                     nv_seen.add(slug)
                     models.append({"model": slug, "base_url": NVIDIA_BASE, "api_key": nv_key})
+        # AMD Radeon API 独立血统备援（2026-12-30 用户接入）：实测 Qwen3.8-27B 5.1s
+        # 最快（MiMo-V2.6 36.8s/GLM-flash 21.3s 偏慢；DeepSeek-V4.1/Hy4.1 常撞 429 容量）。
+        # 排 NVIDIA 链之后——时延不占优，价值在**完全独立的供应商**（NVIDIA 池再换代时兜底）。
+        amd_key = self._amd_key()
+        if amd_key:
+            models.append({"model": "Qwen3.8-27B", "base_url": AMD_BASE, "api_key": amd_key})
         # 优先复用上次成功的通道（同进程内连续调用场景）
         if _LAST_GOOD[0]:
             models.sort(key=lambda m: 0 if (m.get("base_url"), m.get("model")) == _LAST_GOOD[0] else 1)

@@ -83,7 +83,8 @@ GRADUATE_CONTEXT = (
 def _safe_ai_post(url, payload, headers, timeout=120):
     """SSRF 防护：仅 https + 白名单域名 + 解析结果不得指向私有/环回/保留地址"""
     parsed = urlparse(url)
-    allowed = (AI_ALLOWED_HOST, urlparse(DOTS_BASE).hostname, urlparse(NVIDIA_BASE).hostname)
+    allowed = (AI_ALLOWED_HOST, urlparse(DOTS_BASE).hostname, urlparse(NVIDIA_BASE).hostname,
+               "developer.amd.com.cn")   # AMD Radeon API（2026-12-30 接入）
     if parsed.scheme != "https" or (parsed.hostname or "") not in allowed:
         raise ValueError("blocked non-whitelisted AI endpoint: " + url)
     for info in socket.getaddrinfo(parsed.hostname, 443):
@@ -140,6 +141,16 @@ def call_ai(config, prompt):
                 nv_seen.add(slug)
                 attempts.append({"base_url": NVIDIA_BASE, "model": slug, "api_key": nvkey,
                                  "reasoning_effort": NV_REASONING_EFFORT.get(slug)})
+    # AMD Radeon API 独立血统备援（2026-12-30 用户接入）：Qwen3.8-27B 实测 5.1s 最快。
+    # 排 NVIDIA 链之后——价值在供应商独立性（NVIDIA 池再换代时兜底）。
+    try:
+        from secrets_loader import get_amd_key
+        amdkey = get_amd_key()
+    except Exception:
+        amdkey = ""
+    if amdkey:
+        attempts.append({"base_url": "https://developer.amd.com.cn/radeon/api/v1",
+                         "model": "Qwen3.8-27B", "api_key": amdkey})
     last_err = None
     for m in attempts:
         try:
@@ -174,8 +185,8 @@ def call_ai(config, prompt):
             if m.get("reasoning_effort"):
                 body["reasoning_effort"] = m["reasoning_effort"]
             payload = json.dumps(body).encode("utf-8")
-            if "nvidia" in url:
-                # NVIDIA integrate 不是 OpenCode 网关，不认 x-opencode-* 定制头
+            if "nvidia" in url or "amd.com.cn" in url:
+                # NVIDIA integrate / AMD Radeon 不是 OpenCode 网关，最小头集即可
                 headers = {"Content-Type": "application/json",
                            "Authorization": "Bearer " + (m.get("api_key") or ""),
                            "User-Agent": "osint/1.0"}

@@ -183,8 +183,17 @@ def translate_batch(items, deadline=None):
             if slug and slug not in nv_seen:
                 nv_seen.add(slug)
                 channels.append({"base_url": NVIDIA_BASE, "model": slug, "api_key": nvkey})
+    # AMD Radeon API 独立血统备援（2026-12-30 用户接入）：Qwen3.8-27B 实测 5.1s 最快
+    try:
+        from secrets_loader import get_amd_key
+        amdkey = get_amd_key()
+    except Exception:
+        amdkey = ""
+    if amdkey:
+        channels.append({"base_url": "https://developer.amd.com.cn/radeon/api/v1",
+                         "model": "Qwen3.8-27B", "api_key": amdkey})
     if not channels:
-        print("[translate_local] no AI channel key (GEMINI_API_KEY / dots / NVIDIA_API_KEY), skip AI translate")
+        print("[translate_local] no AI channel key (GEMINI_API_KEY / dots / NVIDIA_API_KEY / AMD_API_KEY), skip AI translate")
         return 0, 0
 
     translated = 0
@@ -238,8 +247,8 @@ def translate_batch(items, deadline=None):
                 # 4096 时正文常被截成非法 JSON (Unterminated string); 提到 12288 降截断率
                 "max_tokens": 12288,
             }).encode("utf-8")
-            if "nvidia" in ch["base_url"]:
-                # NVIDIA integrate 不是 OpenCode 网关，最小头集即可
+            if "nvidia" in ch["base_url"] or "amd.com.cn" in ch["base_url"]:
+                # NVIDIA integrate / AMD Radeon 不是 OpenCode 网关，最小头集即可
                 headers = {
                     "Content-Type": "application/json",
                     "Authorization": "Bearer " + ch["api_key"],

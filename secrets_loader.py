@@ -117,6 +117,28 @@ def get_jev_key() -> str:
     return ""
 
 
+def get_amd_key() -> str:
+    """AMD Radeon API key（2026-12-30 用户接入，独立血统备援）。
+
+    端点 https://developer.amd.com.cn/radeon/api/v1（OpenAI 兼容），
+    实测本地 0.3s 可达；模型池 18 个，聊天可用最快 = Qwen3.8-27B（5.1s）。
+    key 来源：环境变量 AMD_API_KEY，或本地配置文件 amd.api_key
+    （与 dots/jev/nvidia 同一套 config.local.yaml 模式）。
+    """
+    key = os.environ.get("AMD_API_KEY", "")
+    if key:
+        return key
+    local = _ROOT / "config.local.yaml"
+    if local.exists():
+        try:
+            import yaml
+            cfg = yaml.safe_load(local.read_text(encoding="utf-8")) or {}
+            return (cfg.get("amd") or {}).get("api_key", "") or ""
+        except Exception:
+            pass
+    return ""
+
+
 def get_gemini_key() -> str:
     """Google Gemini key（2026-10-05 接入，AI 通道链首）。
 
