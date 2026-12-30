@@ -1,0 +1,66 @@
+{
+ "at": "2026-12-30T05:30:41",
+ "window": "2026-12-27 ~ 2026-12-30",
+ "samples": 150,
+ "gate_threshold": 0.08,
+ "strong_threshold": 0.2,
+ "stats": {
+  "hyp_e2b46e32": {
+   "samples": 150,
+   "mention_count": 20,
+   "mention_ratio": 0.1333,
+   "signal_count": 0,
+   "signal_ratio": 0.0,
+   "max_gate": 0.16,
+   "mean_gate": 0.0577,
+   "strong_signals": []
+  },
+  "mega_war3": {
+   "samples": 150,
+   "mention_count": 45,
+   "mention_ratio": 0.3,
+   "signal_count": 8,
+   "signal_ratio": 0.0533,
+   "max_gate": 0.3,
+   "mean_gate": 0.0767,
+   "strong_signals": [
+    0.3,
+    0.28,
+    0.28,
+    0.26,
+    0.23,
+    0.21,
+    0.21,
+    0.2
+   ]
+  },
+  "mega_global_economic_crisis": {
+   "samples": 150,
+   "mention_count": 76,
+   "mention_ratio": 0.5067,
+   "signal_count": 7,
+   "signal_ratio": 0.0467,
+   "max_gate": 0.24,
+   "mean_gate": 0.0891,
+   "strong_signals": [
+    0.24,
+    0.22,
+    0.21,
+    0.21,
+    0.21,
+    0.2,
+    0.2
+   ]
+  },
+  "hyp_d26158d3": {
+   "samples": 150,
+   "mention_count": 5,
+   "mention_ratio": 0.0333,
+   "signal_count": 0,
+   "signal_ratio": 0.0,
+   "max_gate": 0.13,
+   "mean_gate": 0.0439,
+   "strong_signals": []
+  }
+ }
+}
