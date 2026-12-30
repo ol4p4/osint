@@ -1,6 +1,6 @@
 {
  "date": "20261230",
- "generated_at": "2026-12-30T08:16:38.961166+00:00",
+ "generated_at": "2026-12-30T13:57:08.370577+00:00",
  "channel": "JEV: free(jev-1.13-free)",
  "majors": [
   {
@@ -37,6 +37,22 @@
  "signal_count": 5,
  "signals": [
   {
+   "id": "d30fe3c636cdf451",
+   "title": "玉渊谭天：智谱等国产大模型企业正在推进国产芯片适配工作 近期就会有好消息发布",
+   "source": "新浪财经-7x24直播",
+   "published_at": "2026-12-30T12:36:21+00:00",
+   "score": 0.88,
+   "hits": [
+    {
+     "hyp_id": "HM102",
+     "code": "I",
+     "conf": 0.68,
+     "gate": 0.24,
+     "selectivity": 4.8
+    }
+   ]
+  },
+  {
    "id": "a1c13773b5cbe859",
    "title": "大陆官媒称2026年是“台独”遭遇全方位挫败的一年",
    "source": "联合早报-中国",
@@ -46,9 +62,9 @@
     {
      "hyp_id": "HM001",
      "code": "I",
-     "conf": 0.68,
-     "gate": 0.16,
-     "selectivity": 4.0
+     "conf": 0.64,
+     "gate": 0.17,
+     "selectivity": 4.25
     }
    ]
   },
@@ -62,32 +78,9 @@
     {
      "hyp_id": "HM001",
      "code": "C",
-     "conf": 0.63,
-     "gate": 0.25,
-     "selectivity": 5.0
-    }
-   ]
-  },
-  {
-   "id": "cab52324ec108ef3",
-   "title": "韩国拟2027年向企业分配3.3万枚GPU，并下调中小企业和初创企业使用费",
-   "source": "新浪财经-7x24直播",
-   "published_at": "2026-12-30T07:58:23+00:00",
-   "score": 0.766,
-   "hits": [
-    {
-     "hyp_id": "HM102",
-     "code": "I",
-     "conf": 0.83,
-     "gate": 0.38,
-     "selectivity": 9.5
-    },
-    {
-     "hyp_id": "HM003",
-     "code": "I",
-     "conf": 0.53,
-     "gate": 0.17,
-     "selectivity": 9.5
+     "conf": 0.61,
+     "gate": 0.28,
+     "selectivity": 5.6
     }
    ]
   },
@@ -101,25 +94,25 @@
     {
      "hyp_id": "HM003",
      "code": "I",
-     "conf": 0.52,
+     "conf": 0.57,
      "gate": 0.15,
      "selectivity": 4.4
     }
    ]
   },
   {
-   "id": "32c0cd30b81e49c6",
-   "title": "年度盘点|涨价、缺货、扩产：AI搅动半导体产业链的这一年",
-   "source": "第一财经-新闻",
-   "published_at": "2026-12-30T01:56:06+00:00",
-   "score": 0.678,
+   "id": "e6bbbcd807059079",
+   "title": "China making strides in options for invading Taiwan, Pentagon report says",
+   "source": "Japan Times",
+   "published_at": "2026-12-30T07:29:00+00:00",
+   "score": 0.583,
    "hits": [
     {
-     "hyp_id": "HM102",
+     "hyp_id": "HM001",
      "code": "C",
-     "conf": 0.57,
-     "gate": 0.31,
-     "selectivity": 6.2
+     "conf": 0.5,
+     "gate": 0.6,
+     "selectivity": 8.57
     }
    ]
   }
