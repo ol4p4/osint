@@ -1,17 +1,9 @@
 # JEV 信号扫描 - 20261230
 
-扫描 100 条 / 失败 0 条 / 命中信号 5 条（通道 JEV: free(jev-1.13-free)）
+扫描 100 条 / 失败 0 条 / 命中信号 3 条（通道 JEV: free(jev-1.13-free)）
 
 ## HM001 台海冲突升级风险（3 条）
 
-- `C` gate=0.60 → HM001(0.50) ｜ China making strides in options for invading Taiwan, Pentagon report says
-- `C` gate=0.28 → HM001(0.61) ｜ 特朗普称台湾是中国一部分 赖清德：台湾就是台湾
-- `I` gate=0.17 → HM001(0.64) ｜ 大陆官媒称2026年是“台独”遭遇全方位挫败的一年
-
-## HM102 AI算力与关键材料短缺限制技术商业化速度（1 条）
-
-- `I` gate=0.24 → HM102(0.68) ｜ 玉渊谭天：智谱等国产大模型企业正在推进国产芯片适配工作 近期就会有好消息发布
-
-## HM003 AI技术成本上升触发宏观经济波动与金融风险（1 条）
-
-- `I` gate=0.15 → HM003(0.57) ｜ 英伟达AI霸权松动：谷歌预计明年芯片产量追平，客户转向谷歌和AMD，黄仁勋麻烦继续
+- `C` gate=0.62 → HM001(0.52) ｜ China making strides in options for invading Taiwan, Pentagon report says
+- `C` gate=0.28 → HM001(0.63) ｜ 特朗普称台湾是中国一部分 赖清德：台湾就是台湾
+- `I` gate=0.18 → HM001(0.64) ｜ 大陆官媒称2026年是“台独”遭遇全方位挫败的一年
