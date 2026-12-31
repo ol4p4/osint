@@ -1,6 +1,6 @@
 {
  "date": "20261231",
- "generated_at": "2026-12-31T05:26:20.803496+00:00",
+ "generated_at": "2026-12-31T14:07:51.570714+00:00",
  "channel": "JEV: free(jev-1.13-free)",
  "majors": [
   {
@@ -34,69 +34,53 @@
  ],
  "scanned": 100,
  "failed": 0,
- "signal_count": 4,
+ "signal_count": 3,
  "signals": [
   {
-   "id": "dc6e67bfe587b2f5",
-   "title": "特朗普签署法案加快对台军售审批程序",
-   "source": "联合早报-中国",
-   "published_at": "2026-12-31T03:34:00+00:00",
-   "score": 0.797,
-   "hits": [
-    {
-     "hyp_id": "HM001",
-     "code": "C",
-     "conf": 0.98,
-     "gate": 0.69,
-     "selectivity": 17.25
-    }
-   ]
-  },
-  {
-   "id": "151883413a43666d",
-   "title": "年终盘点 | 国产算力伸手摸向模型训练，下一步是万亿参数",
-   "source": "第一财经-新闻",
-   "published_at": "2026-12-31T02:08:38+00:00",
-   "score": 0.739,
+   "id": "fb7ca6b30b669eda",
+   "title": "周四美股盘前你需要了解的全球要闻",
+   "source": "华尔街见闻-快讯",
+   "published_at": "2026-12-31T13:32:19+00:00",
+   "score": 0.815,
    "hits": [
     {
      "hyp_id": "HM102",
-     "code": "I",
-     "conf": 0.85,
-     "gate": 0.25,
-     "selectivity": 6.25
+     "code": "C",
+     "conf": 0.76,
+     "gate": 0.41,
+     "selectivity": 5.12
     }
    ]
   },
   {
-   "id": "2a17317d4a99869c",
-   "title": "阿根廷启动招标，为电网新增2.5吉瓦容量",
-   "source": "华尔街见闻-快讯",
-   "published_at": "2026-12-30T23:05:25+00:00",
-   "score": 0.683,
-   "hits": [
-    {
-     "hyp_id": "HM100",
-     "code": "I",
-     "conf": 0.7,
-     "gate": 0.15,
-     "selectivity": 3.0
-    }
-   ]
-  },
-  {
-   "id": "e6bbbcd807059079",
-   "title": "China making strides in options for invading Taiwan, Pentagon report says",
-   "source": "Japan Times",
-   "published_at": "2026-12-30T07:29:00+00:00",
-   "score": 0.466,
+   "id": "85f945dfe8eca6fc",
+   "title": "特朗普签署《豪猪法案》 简化对台军售程序",
+   "source": "联合早报-中国",
+   "published_at": "2026-12-31T10:35:26+00:00",
+   "score": 0.733,
    "hits": [
     {
      "hyp_id": "HM001",
      "code": "C",
-     "conf": 0.53,
-     "gate": 0.6,
-     "selectivity": 8.57
+     "conf": 0.95,
+     "gate": 0.57,
+     "selectivity": 14.25
+    }
+   ]
+  },
+  {
+   "id": "674c660b89e17ea1",
+   "title": "China set to start with measured retaliation over U.S. chip curbs",
+   "source": "Japan Times",
+   "published_at": "2026-12-31T00:34:00+00:00",
+   "score": 0.526,
+   "hits": [
+    {
+     "hyp_id": "HM102",
+     "code": "C",
+     "conf": 0.59,
+     "gate": 0.47,
+     "selectivity": 3.13
     }
    ]
   }
