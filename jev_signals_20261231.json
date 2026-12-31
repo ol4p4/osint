@@ -1,0 +1,104 @@
+{
+ "date": "20261231",
+ "generated_at": "2026-12-31T05:26:20.803496+00:00",
+ "channel": "JEV: free(jev-1.13-free)",
+ "majors": [
+  {
+   "id": "HM100",
+   "title": "全球能源转型加速导致传统能源需求骤降"
+  },
+  {
+   "id": "HM101",
+   "title": "美加贸易摩擦升级引发全球供应链重构"
+  },
+  {
+   "id": "HM102",
+   "title": "AI算力与关键材料短缺限制技术商业化速度"
+  },
+  {
+   "id": "HM001",
+   "title": "台海冲突升级风险"
+  },
+  {
+   "id": "HM002",
+   "title": "全球能源供应格局重塑导致大国竞争"
+  },
+  {
+   "id": "HM003",
+   "title": "AI技术成本上升触发宏观经济波动与金融风险"
+  },
+  {
+   "id": "HM004",
+   "title": "生物安全事件升级引发跨境防控收紧"
+  }
+ ],
+ "scanned": 100,
+ "failed": 0,
+ "signal_count": 4,
+ "signals": [
+  {
+   "id": "dc6e67bfe587b2f5",
+   "title": "特朗普签署法案加快对台军售审批程序",
+   "source": "联合早报-中国",
+   "published_at": "2026-12-31T03:34:00+00:00",
+   "score": 0.797,
+   "hits": [
+    {
+     "hyp_id": "HM001",
+     "code": "C",
+     "conf": 0.98,
+     "gate": 0.69,
+     "selectivity": 17.25
+    }
+   ]
+  },
+  {
+   "id": "151883413a43666d",
+   "title": "年终盘点 | 国产算力伸手摸向模型训练，下一步是万亿参数",
+   "source": "第一财经-新闻",
+   "published_at": "2026-12-31T02:08:38+00:00",
+   "score": 0.739,
+   "hits": [
+    {
+     "hyp_id": "HM102",
+     "code": "I",
+     "conf": 0.85,
+     "gate": 0.25,
+     "selectivity": 6.25
+    }
+   ]
+  },
+  {
+   "id": "2a17317d4a99869c",
+   "title": "阿根廷启动招标，为电网新增2.5吉瓦容量",
+   "source": "华尔街见闻-快讯",
+   "published_at": "2026-12-30T23:05:25+00:00",
+   "score": 0.683,
+   "hits": [
+    {
+     "hyp_id": "HM100",
+     "code": "I",
+     "conf": 0.7,
+     "gate": 0.15,
+     "selectivity": 3.0
+    }
+   ]
+  },
+  {
+   "id": "e6bbbcd807059079",
+   "title": "China making strides in options for invading Taiwan, Pentagon report says",
+   "source": "Japan Times",
+   "published_at": "2026-12-30T07:29:00+00:00",
+   "score": 0.466,
+   "hits": [
+    {
+     "hyp_id": "HM001",
+     "code": "C",
+     "conf": 0.53,
+     "gate": 0.6,
+     "selectivity": 8.57
+    }
+   ]
+  }
+ ]
+}
