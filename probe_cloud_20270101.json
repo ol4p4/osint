@@ -1,70 +1,65 @@
 {
- "at": "2027-01-01T03:09:29",
+ "at": "2027-01-01T05:49:25",
  "window": "2026-12-29 ~ 2027-01-01",
  "samples": 150,
  "gate_threshold": 0.08,
  "strong_threshold": 0.2,
  "stats": {
-  "hyp_d26158d3": {
-   "samples": 150,
-   "mention_count": 10,
-   "mention_ratio": 0.0667,
-   "signal_count": 0,
-   "signal_ratio": 0.0,
-   "max_gate": 0.12,
-   "mean_gate": 0.0485,
-   "strong_signals": []
-  },
-  "hyp_e2b46e32": {
-   "samples": 150,
-   "mention_count": 31,
-   "mention_ratio": 0.2067,
-   "signal_count": 0,
-   "signal_ratio": 0.0,
-   "max_gate": 0.15,
-   "mean_gate": 0.0615,
-   "strong_signals": []
-  },
   "mega_global_economic_crisis": {
    "samples": 150,
-   "mention_count": 87,
-   "mention_ratio": 0.58,
-   "signal_count": 10,
-   "signal_ratio": 0.0667,
-   "max_gate": 0.3,
-   "mean_gate": 0.0987,
+   "mention_count": 82,
+   "mention_ratio": 0.5467,
+   "signal_count": 9,
+   "signal_ratio": 0.06,
+   "max_gate": 0.24,
+   "mean_gate": 0.0942,
    "strong_signals": [
-    0.3,
-    0.25,
     0.24,
     0.24,
     0.24,
     0.23,
-    0.21,
-    0.21,
-    0.21,
+    0.23,
+    0.22,
+    0.2,
+    0.2,
     0.2
    ]
   },
+  "hyp_e2b46e32": {
+   "samples": 150,
+   "mention_count": 36,
+   "mention_ratio": 0.24,
+   "signal_count": 0,
+   "signal_ratio": 0.0,
+   "max_gate": 0.15,
+   "mean_gate": 0.0641,
+   "strong_signals": []
+  },
   "mega_war3": {
    "samples": 150,
-   "mention_count": 38,
-   "mention_ratio": 0.2533,
-   "signal_count": 9,
-   "signal_ratio": 0.06,
+   "mention_count": 35,
+   "mention_ratio": 0.2333,
+   "signal_count": 5,
+   "signal_ratio": 0.0333,
    "max_gate": 0.27,
-   "mean_gate": 0.0724,
+   "mean_gate": 0.0665,
    "strong_signals": [
     0.27,
-    0.26,
-    0.25,
     0.25,
     0.24,
     0.24,
-    0.23,
-    0.23,
-    0.21
+    0.23
    ]
+  },
+  "hyp_d26158d3": {
+   "samples": 150,
+   "mention_count": 16,
+   "mention_ratio": 0.1067,
+   "signal_count": 0,
+   "signal_ratio": 0.0,
+   "max_gate": 0.13,
+   "mean_gate": 0.0495,
+   "strong_signals": []
   }
  }
 }

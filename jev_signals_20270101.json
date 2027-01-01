@@ -1,6 +1,6 @@
 {
  "date": "20270101",
- "generated_at": "2027-01-01T03:08:40.367531+00:00",
+ "generated_at": "2027-01-01T05:49:00.196872+00:00",
  "channel": "JEV: free(jev-1.13-free)",
  "majors": [
   {
@@ -34,37 +34,53 @@
  ],
  "scanned": 100,
  "failed": 0,
- "signal_count": 2,
+ "signal_count": 3,
  "signals": [
   {
    "id": "85f945dfe8eca6fc",
    "title": "特朗普签署《豪猪法案》 简化对台军售程序",
    "source": "联合早报-中国",
    "published_at": "2026-12-31T10:35:26+00:00",
-   "score": 0.607,
+   "score": 0.584,
    "hits": [
     {
      "hyp_id": "HM001",
      "code": "C",
-     "conf": 0.96,
-     "gate": 0.57,
-     "selectivity": 14.25
+     "conf": 0.95,
+     "gate": 0.58,
+     "selectivity": 14.5
     }
    ]
   },
   {
    "id": "d1b88f914f74d876",
-   "title": "美国提高对加拿大汽车关税，加剧贸易战",
+   "title": "美国将加拿大汽车关税提高至35%，加剧贸易战",
    "source": "Japan Times",
    "published_at": "2026-12-31T23:43:00+00:00",
-   "score": 0.709,
+   "score": 0.682,
    "hits": [
     {
      "hyp_id": "HM101",
      "code": "C",
-     "conf": 0.84,
-     "gate": 0.68,
-     "selectivity": 13.6
+     "conf": 0.92,
+     "gate": 0.73,
+     "selectivity": 14.6
+    }
+   ]
+  },
+  {
+   "id": "0804ccbf66bcb43e",
+   "title": "赖清德：特朗普签署《豪猪法案》证明台美关系持续强韧",
+   "source": "联合早报-中国",
+   "published_at": "2027-01-01T03:45:38+00:00",
+   "score": 0.713,
+   "hits": [
+    {
+     "hyp_id": "HM001",
+     "code": "C",
+     "conf": 0.79,
+     "gate": 0.42,
+     "selectivity": 10.5
     }
    ]
   }
