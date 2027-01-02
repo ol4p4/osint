@@ -4,4 +4,4 @@
 
 ## HM101 美加贸易摩擦升级引发全球供应链重构（1 条）
 
-- `C` gate=0.66 → HM101(0.82) ｜ U.S. raises tariff on Canadian autos, intensifying trade war
+- `C` gate=0.64 → HM101(0.83) ｜ U.S. raises tariff on Canadian autos, intensifying trade war

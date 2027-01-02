@@ -1,6 +1,6 @@
 {
  "date": "20270102",
- "generated_at": "2027-01-02T05:16:14.681097+00:00",
+ "generated_at": "2027-01-02T13:19:16.560913+00:00",
  "channel": "JEV: free(jev-1.13-free)",
  "note": "CI 侧只读诊断产物；本地按需合并进 ach_matrix.json",
  "diagnosed": 60,
@@ -64,45 +64,45 @@
    "diagnosis": {
     "HM100": {
      "code": "N",
-     "conf": 0.96,
-     "gate": 0.04,
-     "selectivity": 1.33
+     "conf": 0.95,
+     "gate": 0.05,
+     "selectivity": 1.67
     },
     "HM101": {
      "code": "N",
      "conf": 0.97,
      "gate": 0.03,
-     "selectivity": 1.33
+     "selectivity": 1.67
     },
     "HM102": {
      "code": "N",
      "conf": 0.97,
      "gate": 0.03,
-     "selectivity": 1.33
+     "selectivity": 1.67
     },
     "HM001": {
      "code": "N",
      "conf": 0.97,
      "gate": 0.03,
-     "selectivity": 1.33
+     "selectivity": 1.67
     },
     "HM002": {
      "code": "N",
-     "conf": 0.98,
-     "gate": 0.02,
-     "selectivity": 1.33
+     "conf": 0.97,
+     "gate": 0.03,
+     "selectivity": 1.67
     },
     "HM003": {
      "code": "N",
-     "conf": 0.96,
-     "gate": 0.04,
-     "selectivity": 1.33
+     "conf": 0.97,
+     "gate": 0.03,
+     "selectivity": 1.67
     },
     "HM004": {
      "code": "N",
      "conf": 0.98,
      "gate": 0.02,
-     "selectivity": 1.33
+     "selectivity": 1.67
     }
    }
   },
@@ -116,43 +116,43 @@
      "code": "N",
      "conf": 0.97,
      "gate": 0.03,
-     "selectivity": 1.0
+     "selectivity": 1.5
     },
     "HM101": {
      "code": "N",
      "conf": 0.97,
      "gate": 0.03,
-     "selectivity": 1.0
+     "selectivity": 1.5
     },
     "HM102": {
      "code": "N",
-     "conf": 0.97,
-     "gate": 0.03,
-     "selectivity": 1.0
+     "conf": 0.98,
+     "gate": 0.02,
+     "selectivity": 1.5
     },
     "HM001": {
      "code": "N",
      "conf": 0.98,
      "gate": 0.02,
-     "selectivity": 1.0
+     "selectivity": 1.5
     },
     "HM002": {
      "code": "N",
      "conf": 0.98,
      "gate": 0.02,
-     "selectivity": 1.0
+     "selectivity": 1.5
     },
     "HM003": {
      "code": "N",
      "conf": 0.97,
      "gate": 0.03,
-     "selectivity": 1.0
+     "selectivity": 1.5
     },
     "HM004": {
      "code": "N",
      "conf": 0.98,
      "gate": 0.02,
-     "selectivity": 1.0
+     "selectivity": 1.5
     }
    }
   },
@@ -164,45 +164,45 @@
    "diagnosis": {
     "HM100": {
      "code": "N",
-     "conf": 0.91,
-     "gate": 0.09,
-     "selectivity": 1.8
+     "conf": 0.9,
+     "gate": 0.1,
+     "selectivity": 2.0
     },
     "HM101": {
      "code": "N",
      "conf": 0.92,
      "gate": 0.08,
-     "selectivity": 1.8
+     "selectivity": 2.0
     },
     "HM102": {
      "code": "N",
      "conf": 0.95,
      "gate": 0.05,
-     "selectivity": 1.8
+     "selectivity": 2.0
     },
     "HM001": {
      "code": "N",
      "conf": 0.95,
      "gate": 0.05,
-     "selectivity": 1.8
+     "selectivity": 2.0
     },
     "HM002": {
      "code": "N",
      "conf": 0.95,
      "gate": 0.05,
-     "selectivity": 1.8
+     "selectivity": 2.0
     },
     "HM003": {
      "code": "N",
-     "conf": 0.94,
-     "gate": 0.06,
-     "selectivity": 1.8
+     "conf": 0.95,
+     "gate": 0.05,
+     "selectivity": 2.0
     },
     "HM004": {
      "code": "N",
      "conf": 0.97,
      "gate": 0.03,
-     "selectivity": 1.8
+     "selectivity": 2.0
     }
    }
   },
@@ -214,45 +214,45 @@
    "diagnosis": {
     "HM100": {
      "code": "N",
-     "conf": 0.91,
-     "gate": 0.09,
-     "selectivity": 1.5
+     "conf": 0.92,
+     "gate": 0.08,
+     "selectivity": 1.33
     },
     "HM101": {
      "code": "N",
      "conf": 0.94,
      "gate": 0.06,
-     "selectivity": 1.5
+     "selectivity": 1.33
     },
     "HM102": {
      "code": "N",
      "conf": 0.92,
      "gate": 0.08,
-     "selectivity": 1.5
+     "selectivity": 1.33
     },
     "HM001": {
      "code": "N",
      "conf": 0.96,
      "gate": 0.04,
-     "selectivity": 1.5
+     "selectivity": 1.33
     },
     "HM002": {
      "code": "N",
      "conf": 0.94,
      "gate": 0.06,
-     "selectivity": 1.5
+     "selectivity": 1.33
     },
     "HM003": {
      "code": "N",
      "conf": 0.92,
      "gate": 0.08,
-     "selectivity": 1.5
+     "selectivity": 1.33
     },
     "HM004": {
      "code": "N",
      "conf": 0.97,
      "gate": 0.03,
-     "selectivity": 1.5
+     "selectivity": 1.33
     }
    }
   },
@@ -288,8 +288,8 @@
     },
     "HM002": {
      "code": "N",
-     "conf": 0.94,
-     "gate": 0.06,
+     "conf": 0.93,
+     "gate": 0.07,
      "selectivity": 2.0
     },
     "HM003": {
@@ -320,8 +320,8 @@
     },
     "HM101": {
      "code": "N",
-     "conf": 0.95,
-     "gate": 0.05,
+     "conf": 0.96,
+     "gate": 0.04,
      "selectivity": 1.25
     },
     "HM102": {
@@ -338,8 +338,8 @@
     },
     "HM002": {
      "code": "N",
-     "conf": 0.96,
-     "gate": 0.04,
+     "conf": 0.97,
+     "gate": 0.03,
      "selectivity": 1.25
     },
     "HM003": {
@@ -366,43 +366,43 @@
      "code": "N",
      "conf": 0.97,
      "gate": 0.03,
-     "selectivity": 1.33
+     "selectivity": 1.0
     },
     "HM101": {
      "code": "N",
      "conf": 0.97,
      "gate": 0.03,
-     "selectivity": 1.33
+     "selectivity": 1.0
     },
     "HM102": {
      "code": "N",
      "conf": 0.97,
      "gate": 0.03,
-     "selectivity": 1.33
+     "selectivity": 1.0
     },
     "HM001": {
      "code": "N",
      "conf": 0.97,
      "gate": 0.03,
-     "selectivity": 1.33
+     "selectivity": 1.0
     },
     "HM002": {
      "code": "N",
      "conf": 0.98,
      "gate": 0.02,
-     "selectivity": 1.33
+     "selectivity": 1.0
     },
     "HM003": {
      "code": "N",
-     "conf": 0.96,
-     "gate": 0.04,
-     "selectivity": 1.33
+     "conf": 0.97,
+     "gate": 0.03,
+     "selectivity": 1.0
     },
     "HM004": {
      "code": "N",
      "conf": 0.98,
      "gate": 0.02,
-     "selectivity": 1.33
+     "selectivity": 1.0
     }
    }
   },
@@ -432,14 +432,14 @@
     },
     "HM001": {
      "code": "N",
-     "conf": 0.97,
-     "gate": 0.03,
+     "conf": 0.96,
+     "gate": 0.04,
      "selectivity": 2.4
     },
     "HM002": {
      "code": "N",
-     "conf": 0.91,
-     "gate": 0.09,
+     "conf": 0.89,
+     "gate": 0.11,
      "selectivity": 2.4
     },
     "HM003": {
@@ -464,45 +464,45 @@
    "diagnosis": {
     "HM100": {
      "code": "N",
-     "conf": 0.88,
-     "gate": 0.12,
-     "selectivity": 1.5
+     "conf": 0.89,
+     "gate": 0.11,
+     "selectivity": 1.38
     },
     "HM101": {
      "code": "N",
      "conf": 0.94,
      "gate": 0.06,
-     "selectivity": 1.5
+     "selectivity": 1.38
     },
     "HM102": {
      "code": "N",
      "conf": 0.89,
      "gate": 0.11,
-     "selectivity": 1.5
+     "selectivity": 1.38
     },
     "HM001": {
      "code": "N",
      "conf": 0.96,
      "gate": 0.04,
-     "selectivity": 1.5
+     "selectivity": 1.38
     },
     "HM002": {
      "code": "N",
      "conf": 0.92,
      "gate": 0.08,
-     "selectivity": 1.5
+     "selectivity": 1.38
     },
     "HM003": {
      "code": "N",
-     "conf": 0.88,
-     "gate": 0.12,
-     "selectivity": 1.5
+     "conf": 0.89,
+     "gate": 0.11,
+     "selectivity": 1.38
     },
     "HM004": {
      "code": "N",
      "conf": 0.97,
      "gate": 0.03,
-     "selectivity": 1.5
+     "selectivity": 1.38
     }
    }
   },
@@ -514,45 +514,45 @@
    "diagnosis": {
     "HM100": {
      "code": "N",
-     "conf": 0.9,
-     "gate": 0.1,
-     "selectivity": 2.0
+     "conf": 0.88,
+     "gate": 0.12,
+     "selectivity": 3.0
     },
     "HM101": {
      "code": "N",
      "conf": 0.96,
      "gate": 0.04,
-     "selectivity": 2.0
+     "selectivity": 3.0
     },
     "HM102": {
      "code": "N",
-     "conf": 0.95,
-     "gate": 0.05,
-     "selectivity": 2.0
+     "conf": 0.96,
+     "gate": 0.04,
+     "selectivity": 3.0
     },
     "HM001": {
      "code": "N",
      "conf": 0.97,
      "gate": 0.03,
-     "selectivity": 2.0
+     "selectivity": 3.0
     },
     "HM002": {
      "code": "N",
      "conf": 0.93,
      "gate": 0.07,
-     "selectivity": 2.0
+     "selectivity": 3.0
     },
     "HM003": {
      "code": "N",
      "conf": 0.95,
      "gate": 0.05,
-     "selectivity": 2.0
+     "selectivity": 3.0
     },
     "HM004": {
      "code": "N",
      "conf": 0.97,
      "gate": 0.03,
-     "selectivity": 2.0
+     "selectivity": 3.0
     }
    }
   },
@@ -594,8 +594,8 @@
     },
     "HM004": {
      "code": "N",
-     "conf": 0.97,
-     "gate": 0.03,
+     "conf": 0.98,
+     "gate": 0.02,
      "selectivity": 3.6
     },
     "HM100": {
@@ -620,8 +620,8 @@
     },
     "HM101": {
      "code": "N",
-     "conf": 0.95,
-     "gate": 0.05,
+     "conf": 0.96,
+     "gate": 0.04,
      "selectivity": 2.5
     },
     "HM102": {
@@ -682,8 +682,8 @@
     },
     "HM001": {
      "code": "N",
-     "conf": 0.97,
-     "gate": 0.03,
+     "conf": 0.96,
+     "gate": 0.04,
      "selectivity": 1.33
     },
     "HM002": {
@@ -726,8 +726,8 @@
     },
     "HM102": {
      "code": "N",
-     "conf": 0.96,
-     "gate": 0.04,
+     "conf": 0.97,
+     "gate": 0.03,
      "selectivity": 1.75
     },
     "HM001": {
@@ -770,8 +770,8 @@
     },
     "HM101": {
      "code": "N",
-     "conf": 0.96,
-     "gate": 0.04,
+     "conf": 0.97,
+     "gate": 0.03,
      "selectivity": 1.5
     },
     "HM102": {
@@ -782,8 +782,8 @@
     },
     "HM001": {
      "code": "N",
-     "conf": 0.97,
-     "gate": 0.03,
+     "conf": 0.98,
+     "gate": 0.02,
      "selectivity": 1.5
     },
     "HM002": {
@@ -794,8 +794,8 @@
     },
     "HM003": {
      "code": "N",
-     "conf": 0.95,
-     "gate": 0.05,
+     "conf": 0.96,
+     "gate": 0.04,
      "selectivity": 1.5
     },
     "HM004": {
@@ -814,14 +814,14 @@
    "diagnosis": {
     "HM100": {
      "code": "N",
-     "conf": 0.9,
-     "gate": 0.1,
+     "conf": 0.89,
+     "gate": 0.11,
      "selectivity": 1.71
     },
     "HM101": {
      "code": "N",
-     "conf": 0.95,
-     "gate": 0.05,
+     "conf": 0.96,
+     "gate": 0.04,
      "selectivity": 1.71
     },
     "HM102": {
@@ -864,45 +864,45 @@
    "diagnosis": {
     "HM100": {
      "code": "N",
-     "conf": 0.87,
-     "gate": 0.13,
-     "selectivity": 2.6
+     "conf": 0.86,
+     "gate": 0.14,
+     "selectivity": 3.5
     },
     "HM101": {
      "code": "N",
-     "conf": 0.95,
-     "gate": 0.05,
-     "selectivity": 2.6
+     "conf": 0.96,
+     "gate": 0.04,
+     "selectivity": 3.5
     },
     "HM102": {
      "code": "N",
      "conf": 0.95,
      "gate": 0.05,
-     "selectivity": 2.6
+     "selectivity": 3.5
     },
     "HM001": {
      "code": "N",
      "conf": 0.96,
      "gate": 0.04,
-     "selectivity": 2.6
+     "selectivity": 3.5
     },
     "HM002": {
      "code": "N",
      "conf": 0.91,
      "gate": 0.09,
-     "selectivity": 2.6
+     "selectivity": 3.5
     },
     "HM003": {
      "code": "N",
      "conf": 0.96,
      "gate": 0.04,
-     "selectivity": 2.6
+     "selectivity": 3.5
     },
     "HM004": {
      "code": "N",
      "conf": 0.97,
      "gate": 0.03,
-     "selectivity": 2.6
+     "selectivity": 3.5
     }
    }
   },
@@ -966,43 +966,43 @@
      "code": "N",
      "conf": 0.94,
      "gate": 0.06,
-     "selectivity": 1.5
+     "selectivity": 2.0
     },
     "HM101": {
      "code": "N",
      "conf": 0.96,
      "gate": 0.04,
-     "selectivity": 1.5
+     "selectivity": 2.0
     },
     "HM102": {
      "code": "N",
      "conf": 0.97,
      "gate": 0.03,
-     "selectivity": 1.5
+     "selectivity": 2.0
     },
     "HM001": {
      "code": "N",
      "conf": 0.97,
      "gate": 0.03,
-     "selectivity": 1.5
+     "selectivity": 2.0
     },
     "HM002": {
      "code": "N",
      "conf": 0.96,
      "gate": 0.04,
-     "selectivity": 1.5
+     "selectivity": 2.0
     },
     "HM003": {
      "code": "N",
-     "conf": 0.96,
-     "gate": 0.04,
-     "selectivity": 1.5
+     "conf": 0.97,
+     "gate": 0.03,
+     "selectivity": 2.0
     },
     "HM004": {
      "code": "N",
      "conf": 0.98,
      "gate": 0.02,
-     "selectivity": 1.5
+     "selectivity": 2.0
     }
    }
   },
@@ -1044,8 +1044,8 @@
     },
     "HM003": {
      "code": "N",
-     "conf": 0.91,
-     "gate": 0.09,
+     "conf": 0.92,
+     "gate": 0.08,
      "selectivity": 1.5
     },
     "HM004": {
@@ -1066,43 +1066,43 @@
      "code": "N",
      "conf": 0.9,
      "gate": 0.1,
-     "selectivity": 1.43
+     "selectivity": 1.57
     },
     "HM101": {
      "code": "N",
-     "conf": 0.93,
-     "gate": 0.07,
-     "selectivity": 1.43
+     "conf": 0.92,
+     "gate": 0.08,
+     "selectivity": 1.57
     },
     "HM102": {
      "code": "N",
-     "conf": 0.9,
-     "gate": 0.1,
-     "selectivity": 1.43
+     "conf": 0.89,
+     "gate": 0.11,
+     "selectivity": 1.57
     },
     "HM001": {
      "code": "N",
      "conf": 0.93,
      "gate": 0.07,
-     "selectivity": 1.43
+     "selectivity": 1.57
     },
     "HM002": {
      "code": "N",
      "conf": 0.93,
      "gate": 0.07,
-     "selectivity": 1.43
+     "selectivity": 1.57
     },
     "HM003": {
      "code": "N",
-     "conf": 0.93,
-     "gate": 0.07,
-     "selectivity": 1.43
+     "conf": 0.94,
+     "gate": 0.06,
+     "selectivity": 1.57
     },
     "HM004": {
      "code": "N",
      "conf": 0.97,
      "gate": 0.03,
-     "selectivity": 1.43
+     "selectivity": 1.57
     }
    }
   },
@@ -1116,43 +1116,43 @@
      "code": "N",
      "conf": 0.94,
      "gate": 0.06,
-     "selectivity": 2.5
+     "selectivity": 2.67
     },
     "HM102": {
      "code": "N",
      "conf": 0.92,
      "gate": 0.08,
-     "selectivity": 2.5
+     "selectivity": 2.67
     },
     "HM001": {
      "code": "N",
      "conf": 0.97,
      "gate": 0.03,
-     "selectivity": 2.5
+     "selectivity": 2.67
     },
     "HM002": {
      "code": "N",
-     "conf": 0.91,
-     "gate": 0.09,
-     "selectivity": 2.5
+     "conf": 0.92,
+     "gate": 0.08,
+     "selectivity": 2.67
     },
     "HM003": {
      "code": "N",
      "conf": 0.95,
      "gate": 0.05,
-     "selectivity": 2.5
+     "selectivity": 2.67
     },
     "HM004": {
      "code": "N",
-     "conf": 0.97,
-     "gate": 0.03,
-     "selectivity": 2.5
+     "conf": 0.98,
+     "gate": 0.02,
+     "selectivity": 2.67
     },
     "HM100": {
      "code": "N",
-     "conf": 0.6,
-     "gate": 0.15,
-     "selectivity": 2.5
+     "conf": 0.61,
+     "gate": 0.16,
+     "selectivity": 2.67
     }
    }
   },
@@ -1216,43 +1216,43 @@
      "code": "N",
      "conf": 0.94,
      "gate": 0.06,
-     "selectivity": 2.17
+     "selectivity": 2.33
     },
     "HM101": {
      "code": "N",
-     "conf": 0.87,
-     "gate": 0.13,
-     "selectivity": 2.17
+     "conf": 0.86,
+     "gate": 0.14,
+     "selectivity": 2.33
     },
     "HM102": {
      "code": "N",
-     "conf": 0.89,
-     "gate": 0.11,
-     "selectivity": 2.17
+     "conf": 0.9,
+     "gate": 0.1,
+     "selectivity": 2.33
     },
     "HM001": {
      "code": "N",
-     "conf": 0.96,
-     "gate": 0.04,
-     "selectivity": 2.17
+     "conf": 0.97,
+     "gate": 0.03,
+     "selectivity": 2.33
     },
     "HM002": {
      "code": "N",
-     "conf": 0.96,
-     "gate": 0.04,
-     "selectivity": 2.17
+     "conf": 0.95,
+     "gate": 0.05,
+     "selectivity": 2.33
     },
     "HM003": {
      "code": "N",
      "conf": 0.94,
      "gate": 0.06,
-     "selectivity": 2.17
+     "selectivity": 2.33
     },
     "HM004": {
      "code": "N",
      "conf": 0.98,
      "gate": 0.02,
-     "selectivity": 2.17
+     "selectivity": 2.33
     }
    }
   },
@@ -1264,45 +1264,45 @@
    "diagnosis": {
     "HM100": {
      "code": "N",
-     "conf": 0.93,
-     "gate": 0.07,
-     "selectivity": 12.5
+     "conf": 0.92,
+     "gate": 0.08,
+     "selectivity": 15.0
     },
     "HM102": {
      "code": "N",
-     "conf": 0.94,
-     "gate": 0.06,
-     "selectivity": 12.5
+     "conf": 0.95,
+     "gate": 0.05,
+     "selectivity": 15.0
     },
     "HM001": {
      "code": "N",
      "conf": 0.96,
      "gate": 0.04,
-     "selectivity": 12.5
+     "selectivity": 15.0
     },
     "HM002": {
      "code": "N",
-     "conf": 0.96,
-     "gate": 0.04,
-     "selectivity": 12.5
+     "conf": 0.95,
+     "gate": 0.05,
+     "selectivity": 15.0
     },
     "HM003": {
      "code": "N",
-     "conf": 0.94,
-     "gate": 0.06,
-     "selectivity": 12.5
+     "conf": 0.95,
+     "gate": 0.05,
+     "selectivity": 15.0
     },
     "HM004": {
      "code": "N",
      "conf": 0.97,
      "gate": 0.03,
-     "selectivity": 12.5
+     "selectivity": 15.0
     },
     "HM101": {
      "code": "C",
-     "conf": 0.85,
+     "conf": 0.88,
      "gate": 0.75,
-     "selectivity": 12.5
+     "selectivity": 15.0
     }
    }
   },
@@ -1314,45 +1314,45 @@
    "diagnosis": {
     "HM100": {
      "code": "N",
-     "conf": 0.94,
-     "gate": 0.06,
-     "selectivity": 10.25
+     "conf": 0.93,
+     "gate": 0.07,
+     "selectivity": 10.0
     },
     "HM102": {
      "code": "N",
      "conf": 0.95,
      "gate": 0.05,
-     "selectivity": 10.25
+     "selectivity": 10.0
     },
     "HM001": {
      "code": "N",
      "conf": 0.96,
      "gate": 0.04,
-     "selectivity": 10.25
+     "selectivity": 10.0
     },
     "HM002": {
      "code": "N",
      "conf": 0.96,
      "gate": 0.04,
-     "selectivity": 10.25
+     "selectivity": 10.0
     },
     "HM003": {
      "code": "N",
      "conf": 0.96,
      "gate": 0.04,
-     "selectivity": 10.25
+     "selectivity": 10.0
     },
     "HM004": {
      "code": "N",
      "conf": 0.97,
      "gate": 0.03,
-     "selectivity": 10.25
+     "selectivity": 10.0
     },
     "HM101": {
      "code": "C",
-     "conf": 0.54,
-     "gate": 0.41,
-     "selectivity": 10.25
+     "conf": 0.56,
+     "gate": 0.4,
+     "selectivity": 10.0
     }
    }
   },
@@ -1364,45 +1364,45 @@
    "diagnosis": {
     "HM100": {
      "code": "N",
-     "conf": 0.92,
-     "gate": 0.08,
-     "selectivity": 12.8
+     "conf": 0.94,
+     "gate": 0.06,
+     "selectivity": 13.0
     },
     "HM102": {
      "code": "N",
      "conf": 0.95,
      "gate": 0.05,
-     "selectivity": 12.8
+     "selectivity": 13.0
     },
     "HM001": {
      "code": "N",
      "conf": 0.96,
      "gate": 0.04,
-     "selectivity": 12.8
+     "selectivity": 13.0
     },
     "HM002": {
      "code": "N",
-     "conf": 0.95,
-     "gate": 0.05,
-     "selectivity": 12.8
+     "conf": 0.96,
+     "gate": 0.04,
+     "selectivity": 13.0
     },
     "HM003": {
      "code": "N",
      "conf": 0.94,
      "gate": 0.06,
-     "selectivity": 12.8
+     "selectivity": 13.0
     },
     "HM004": {
      "code": "N",
      "conf": 0.97,
      "gate": 0.03,
-     "selectivity": 12.8
+     "selectivity": 13.0
     },
     "HM101": {
      "code": "C",
-     "conf": 0.91,
-     "gate": 0.64,
-     "selectivity": 12.8
+     "conf": 0.9,
+     "gate": 0.65,
+     "selectivity": 13.0
     }
    }
   },
@@ -1464,45 +1464,45 @@
    "diagnosis": {
     "HM100": {
      "code": "N",
-     "conf": 0.93,
-     "gate": 0.07,
-     "selectivity": 2.33
+     "conf": 0.94,
+     "gate": 0.06,
+     "selectivity": 2.8
     },
     "HM101": {
      "code": "N",
      "conf": 0.86,
      "gate": 0.14,
-     "selectivity": 2.33
+     "selectivity": 2.8
     },
     "HM102": {
      "code": "N",
-     "conf": 0.86,
-     "gate": 0.14,
-     "selectivity": 2.33
+     "conf": 0.87,
+     "gate": 0.13,
+     "selectivity": 2.8
     },
     "HM001": {
      "code": "N",
      "conf": 0.96,
      "gate": 0.04,
-     "selectivity": 2.33
+     "selectivity": 2.8
     },
     "HM002": {
      "code": "N",
      "conf": 0.95,
      "gate": 0.05,
-     "selectivity": 2.33
+     "selectivity": 2.8
     },
     "HM003": {
      "code": "N",
-     "conf": 0.94,
-     "gate": 0.06,
-     "selectivity": 2.33
+     "conf": 0.95,
+     "gate": 0.05,
+     "selectivity": 2.8
     },
     "HM004": {
      "code": "N",
      "conf": 0.97,
      "gate": 0.03,
-     "selectivity": 2.33
+     "selectivity": 2.8
     }
    }
   },
@@ -1576,14 +1576,14 @@
     },
     "HM001": {
      "code": "N",
-     "conf": 0.96,
-     "gate": 0.04,
+     "conf": 0.95,
+     "gate": 0.05,
      "selectivity": 10.83
     },
     "HM002": {
      "code": "N",
-     "conf": 0.96,
-     "gate": 0.04,
+     "conf": 0.95,
+     "gate": 0.05,
      "selectivity": 10.83
     },
     "HM003": {
@@ -1614,45 +1614,45 @@
    "diagnosis": {
     "HM100": {
      "code": "N",
-     "conf": 0.9,
-     "gate": 0.1,
-     "selectivity": 3.5
+     "conf": 0.89,
+     "gate": 0.11,
+     "selectivity": 3.27
     },
     "HM001": {
      "code": "N",
      "conf": 0.92,
      "gate": 0.08,
-     "selectivity": 3.5
+     "selectivity": 3.27
     },
     "HM002": {
      "code": "N",
      "conf": 0.92,
      "gate": 0.08,
-     "selectivity": 3.5
+     "selectivity": 3.27
     },
     "HM003": {
      "code": "N",
      "conf": 0.88,
      "gate": 0.12,
-     "selectivity": 3.5
+     "selectivity": 3.27
     },
     "HM004": {
      "code": "N",
      "conf": 0.97,
      "gate": 0.03,
-     "selectivity": 3.5
+     "selectivity": 3.27
     },
     "HM101": {
      "code": "N",
-     "conf": 0.91,
-     "gate": 0.35,
-     "selectivity": 3.5
+     "conf": 0.92,
+     "gate": 0.36,
+     "selectivity": 3.27
     },
     "HM102": {
      "code": "N",
-     "conf": 0.73,
-     "gate": 0.22,
-     "selectivity": 3.5
+     "conf": 0.74,
+     "gate": 0.23,
+     "selectivity": 3.27
     }
    }
   },
@@ -1664,45 +1664,45 @@
    "diagnosis": {
     "HM100": {
      "code": "N",
-     "conf": 0.89,
-     "gate": 0.11,
-     "selectivity": 3.45
+     "conf": 0.9,
+     "gate": 0.1,
+     "selectivity": 3.9
     },
     "HM001": {
      "code": "N",
      "conf": 0.92,
      "gate": 0.08,
-     "selectivity": 3.45
+     "selectivity": 3.9
     },
     "HM002": {
      "code": "N",
-     "conf": 0.91,
-     "gate": 0.09,
-     "selectivity": 3.45
+     "conf": 0.92,
+     "gate": 0.08,
+     "selectivity": 3.9
     },
     "HM003": {
      "code": "N",
      "conf": 0.87,
      "gate": 0.13,
-     "selectivity": 3.45
+     "selectivity": 3.9
     },
     "HM004": {
      "code": "N",
      "conf": 0.97,
      "gate": 0.03,
-     "selectivity": 3.45
+     "selectivity": 3.9
     },
     "HM101": {
      "code": "N",
      "conf": 0.68,
-     "gate": 0.38,
-     "selectivity": 3.45
+     "gate": 0.39,
+     "selectivity": 3.9
     },
     "HM102": {
      "code": "N",
-     "conf": 0.59,
-     "gate": 0.33,
-     "selectivity": 3.45
+     "conf": 0.6,
+     "gate": 0.34,
+     "selectivity": 3.9
     }
    }
   },
@@ -1716,43 +1716,43 @@
      "code": "N",
      "conf": 0.92,
      "gate": 0.08,
-     "selectivity": 10.14
+     "selectivity": 9.57
     },
     "HM102": {
      "code": "N",
      "conf": 0.93,
      "gate": 0.07,
-     "selectivity": 10.14
+     "selectivity": 9.57
     },
     "HM001": {
      "code": "N",
      "conf": 0.96,
      "gate": 0.04,
-     "selectivity": 10.14
+     "selectivity": 9.57
     },
     "HM002": {
      "code": "N",
      "conf": 0.95,
      "gate": 0.05,
-     "selectivity": 10.14
+     "selectivity": 9.57
     },
     "HM003": {
      "code": "N",
      "conf": 0.93,
      "gate": 0.07,
-     "selectivity": 10.14
+     "selectivity": 9.57
     },
     "HM004": {
      "code": "N",
      "conf": 0.97,
      "gate": 0.03,
-     "selectivity": 10.14
+     "selectivity": 9.57
     },
     "HM101": {
      "code": "C",
-     "conf": 0.93,
-     "gate": 0.71,
-     "selectivity": 10.14
+     "conf": 0.92,
+     "gate": 0.67,
+     "selectivity": 9.57
     }
    }
   },
@@ -1764,45 +1764,45 @@
    "diagnosis": {
     "HM100": {
      "code": "N",
-     "conf": 0.94,
-     "gate": 0.06,
-     "selectivity": 2.33
+     "conf": 0.93,
+     "gate": 0.07,
+     "selectivity": 1.86
     },
     "HM101": {
      "code": "N",
-     "conf": 0.86,
-     "gate": 0.14,
-     "selectivity": 2.33
+     "conf": 0.87,
+     "gate": 0.13,
+     "selectivity": 1.86
     },
     "HM102": {
      "code": "N",
      "conf": 0.92,
      "gate": 0.08,
-     "selectivity": 2.33
+     "selectivity": 1.86
     },
     "HM001": {
      "code": "N",
      "conf": 0.95,
      "gate": 0.05,
-     "selectivity": 2.33
+     "selectivity": 1.86
     },
     "HM002": {
      "code": "N",
      "conf": 0.95,
      "gate": 0.05,
-     "selectivity": 2.33
+     "selectivity": 1.86
     },
     "HM003": {
      "code": "N",
-     "conf": 0.92,
-     "gate": 0.08,
-     "selectivity": 2.33
+     "conf": 0.91,
+     "gate": 0.09,
+     "selectivity": 1.86
     },
     "HM004": {
      "code": "N",
      "conf": 0.97,
      "gate": 0.03,
-     "selectivity": 2.33
+     "selectivity": 1.86
     }
    }
   },
@@ -1814,45 +1814,45 @@
    "diagnosis": {
     "HM100": {
      "code": "N",
-     "conf": 0.91,
-     "gate": 0.09,
-     "selectivity": 3.75
+     "conf": 0.92,
+     "gate": 0.08,
+     "selectivity": 3.5
     },
     "HM001": {
      "code": "N",
      "conf": 0.94,
      "gate": 0.06,
-     "selectivity": 3.75
+     "selectivity": 3.5
     },
     "HM002": {
      "code": "N",
-     "conf": 0.94,
-     "gate": 0.06,
-     "selectivity": 3.75
+     "conf": 0.93,
+     "gate": 0.07,
+     "selectivity": 3.5
     },
     "HM003": {
      "code": "N",
      "conf": 0.92,
      "gate": 0.08,
-     "selectivity": 3.75
+     "selectivity": 3.5
     },
     "HM004": {
      "code": "N",
      "conf": 0.97,
      "gate": 0.03,
-     "selectivity": 3.75
+     "selectivity": 3.5
     },
     "HM101": {
      "code": "N",
      "conf": 0.83,
-     "gate": 0.3,
-     "selectivity": 3.75
+     "gate": 0.28,
+     "selectivity": 3.5
     },
     "HM102": {
      "code": "N",
      "conf": 0.86,
-     "gate": 0.21,
-     "selectivity": 3.75
+     "gate": 0.22,
+     "selectivity": 3.5
     }
    }
   },
@@ -1866,43 +1866,43 @@
      "code": "N",
      "conf": 0.96,
      "gate": 0.04,
-     "selectivity": 1.6
+     "selectivity": 1.33
     },
     "HM101": {
      "code": "N",
-     "conf": 0.95,
-     "gate": 0.05,
-     "selectivity": 1.6
+     "conf": 0.94,
+     "gate": 0.06,
+     "selectivity": 1.33
     },
     "HM102": {
      "code": "N",
      "conf": 0.94,
      "gate": 0.06,
-     "selectivity": 1.6
+     "selectivity": 1.33
     },
     "HM001": {
      "code": "N",
      "conf": 0.94,
      "gate": 0.06,
-     "selectivity": 1.6
+     "selectivity": 1.33
     },
     "HM002": {
      "code": "N",
      "conf": 0.97,
      "gate": 0.03,
-     "selectivity": 1.6
+     "selectivity": 1.33
     },
     "HM003": {
      "code": "N",
      "conf": 0.92,
      "gate": 0.08,
-     "selectivity": 1.6
+     "selectivity": 1.33
     },
     "HM004": {
      "code": "N",
      "conf": 0.97,
      "gate": 0.03,
-     "selectivity": 1.6
+     "selectivity": 1.33
     }
    }
   },
@@ -1914,45 +1914,45 @@
    "diagnosis": {
     "HM100": {
      "code": "N",
-     "conf": 0.93,
-     "gate": 0.07,
-     "selectivity": 7.33
+     "conf": 0.94,
+     "gate": 0.06,
+     "selectivity": 7.67
     },
     "HM102": {
      "code": "N",
      "conf": 0.94,
      "gate": 0.06,
-     "selectivity": 7.33
+     "selectivity": 7.67
     },
     "HM001": {
      "code": "N",
      "conf": 0.94,
      "gate": 0.06,
-     "selectivity": 7.33
+     "selectivity": 7.67
     },
     "HM002": {
      "code": "N",
      "conf": 0.94,
      "gate": 0.06,
-     "selectivity": 7.33
+     "selectivity": 7.67
     },
     "HM003": {
      "code": "N",
      "conf": 0.94,
      "gate": 0.06,
-     "selectivity": 7.33
+     "selectivity": 7.67
     },
     "HM004": {
      "code": "N",
      "conf": 0.97,
      "gate": 0.03,
-     "selectivity": 7.33
+     "selectivity": 7.67
     },
     "HM101": {
      "code": "I",
      "conf": 0.98,
-     "gate": 0.44,
-     "selectivity": 7.33
+     "gate": 0.46,
+     "selectivity": 7.67
     }
    }
   },
@@ -1966,43 +1966,43 @@
      "code": "N",
      "conf": 0.94,
      "gate": 0.06,
-     "selectivity": 7.33
+     "selectivity": 7.5
     },
     "HM102": {
      "code": "N",
-     "conf": 0.94,
-     "gate": 0.06,
-     "selectivity": 7.33
+     "conf": 0.93,
+     "gate": 0.07,
+     "selectivity": 7.5
     },
     "HM001": {
      "code": "N",
      "conf": 0.95,
      "gate": 0.05,
-     "selectivity": 7.33
+     "selectivity": 7.5
     },
     "HM002": {
      "code": "N",
-     "conf": 0.94,
-     "gate": 0.06,
-     "selectivity": 7.33
+     "conf": 0.95,
+     "gate": 0.05,
+     "selectivity": 7.5
     },
     "HM003": {
      "code": "N",
-     "conf": 0.95,
-     "gate": 0.05,
-     "selectivity": 7.33
+     "conf": 0.94,
+     "gate": 0.06,
+     "selectivity": 7.5
     },
     "HM004": {
      "code": "N",
-     "conf": 0.96,
-     "gate": 0.04,
-     "selectivity": 7.33
+     "conf": 0.97,
+     "gate": 0.03,
+     "selectivity": 7.5
     },
     "HM101": {
      "code": "N",
-     "conf": 0.63,
-     "gate": 0.44,
-     "selectivity": 7.33
+     "conf": 0.66,
+     "gate": 0.45,
+     "selectivity": 7.5
     }
    }
   },
@@ -2032,8 +2032,8 @@
     },
     "HM001": {
      "code": "N",
-     "conf": 0.97,
-     "gate": 0.03,
+     "conf": 0.96,
+     "gate": 0.04,
      "selectivity": 1.2
     },
     "HM002": {
@@ -2066,43 +2066,43 @@
      "code": "N",
      "conf": 0.94,
      "gate": 0.06,
-     "selectivity": 1.5
+     "selectivity": 1.2
     },
     "HM101": {
      "code": "N",
      "conf": 0.94,
      "gate": 0.06,
-     "selectivity": 1.5
+     "selectivity": 1.2
     },
     "HM102": {
      "code": "N",
-     "conf": 0.94,
-     "gate": 0.06,
-     "selectivity": 1.5
+     "conf": 0.95,
+     "gate": 0.05,
+     "selectivity": 1.2
     },
     "HM001": {
      "code": "N",
-     "conf": 0.96,
-     "gate": 0.04,
-     "selectivity": 1.5
+     "conf": 0.97,
+     "gate": 0.03,
+     "selectivity": 1.2
     },
     "HM002": {
      "code": "N",
-     "conf": 0.96,
-     "gate": 0.04,
-     "selectivity": 1.5
+     "conf": 0.95,
+     "gate": 0.05,
+     "selectivity": 1.2
     },
     "HM003": {
      "code": "N",
      "conf": 0.96,
      "gate": 0.04,
-     "selectivity": 1.5
+     "selectivity": 1.2
     },
     "HM004": {
      "code": "N",
      "conf": 0.97,
      "gate": 0.03,
-     "selectivity": 1.5
+     "selectivity": 1.2
     }
    }
   },
@@ -2132,8 +2132,8 @@
     },
     "HM001": {
      "code": "N",
-     "conf": 0.97,
-     "gate": 0.03,
+     "conf": 0.96,
+     "gate": 0.04,
      "selectivity": 1.5
     },
     "HM002": {
@@ -2144,8 +2144,8 @@
     },
     "HM003": {
      "code": "N",
-     "conf": 0.96,
-     "gate": 0.04,
+     "conf": 0.97,
+     "gate": 0.03,
      "selectivity": 1.5
     },
     "HM004": {
@@ -2164,8 +2164,8 @@
    "diagnosis": {
     "HM100": {
      "code": "N",
-     "conf": 0.92,
-     "gate": 0.08,
+     "conf": 0.93,
+     "gate": 0.07,
      "selectivity": 1.83
     },
     "HM101": {
@@ -2176,8 +2176,8 @@
     },
     "HM102": {
      "code": "N",
-     "conf": 0.92,
-     "gate": 0.08,
+     "conf": 0.91,
+     "gate": 0.09,
      "selectivity": 1.83
     },
     "HM001": {
@@ -2214,45 +2214,45 @@
    "diagnosis": {
     "HM100": {
      "code": "N",
-     "conf": 0.87,
-     "gate": 0.13,
-     "selectivity": 1.86
+     "conf": 0.86,
+     "gate": 0.14,
+     "selectivity": 2.33
     },
     "HM101": {
      "code": "N",
      "conf": 0.94,
      "gate": 0.06,
-     "selectivity": 1.86
+     "selectivity": 2.33
     },
     "HM102": {
      "code": "N",
-     "conf": 0.9,
-     "gate": 0.1,
-     "selectivity": 1.86
+     "conf": 0.91,
+     "gate": 0.09,
+     "selectivity": 2.33
     },
     "HM001": {
      "code": "N",
-     "conf": 0.95,
-     "gate": 0.05,
-     "selectivity": 1.86
+     "conf": 0.96,
+     "gate": 0.04,
+     "selectivity": 2.33
     },
     "HM002": {
      "code": "N",
      "conf": 0.88,
      "gate": 0.12,
-     "selectivity": 1.86
+     "selectivity": 2.33
     },
     "HM003": {
      "code": "N",
-     "conf": 0.93,
-     "gate": 0.07,
-     "selectivity": 1.86
+     "conf": 0.94,
+     "gate": 0.06,
+     "selectivity": 2.33
     },
     "HM004": {
      "code": "N",
      "conf": 0.97,
      "gate": 0.03,
-     "selectivity": 1.86
+     "selectivity": 2.33
     }
    }
   },
@@ -2264,45 +2264,45 @@
    "diagnosis": {
     "HM100": {
      "code": "N",
-     "conf": 0.93,
-     "gate": 0.07,
-     "selectivity": 2.22
+     "conf": 0.94,
+     "gate": 0.06,
+     "selectivity": 2.11
     },
     "HM101": {
      "code": "N",
-     "conf": 0.8,
-     "gate": 0.2,
-     "selectivity": 2.22
+     "conf": 0.81,
+     "gate": 0.19,
+     "selectivity": 2.11
     },
     "HM102": {
      "code": "N",
-     "conf": 0.82,
-     "gate": 0.18,
-     "selectivity": 2.22
+     "conf": 0.81,
+     "gate": 0.19,
+     "selectivity": 2.11
     },
     "HM001": {
      "code": "N",
      "conf": 0.91,
      "gate": 0.09,
-     "selectivity": 2.22
+     "selectivity": 2.11
     },
     "HM002": {
      "code": "N",
-     "conf": 0.95,
-     "gate": 0.05,
-     "selectivity": 2.22
+     "conf": 0.94,
+     "gate": 0.06,
+     "selectivity": 2.11
     },
     "HM003": {
      "code": "N",
      "conf": 0.86,
      "gate": 0.14,
-     "selectivity": 2.22
+     "selectivity": 2.11
     },
     "HM004": {
      "code": "N",
      "conf": 0.96,
      "gate": 0.04,
-     "selectivity": 2.22
+     "selectivity": 2.11
     }
    }
   },
@@ -2316,43 +2316,43 @@
      "code": "N",
      "conf": 0.94,
      "gate": 0.06,
-     "selectivity": 7.0
+     "selectivity": 6.5
     },
     "HM102": {
      "code": "N",
      "conf": 0.96,
      "gate": 0.04,
-     "selectivity": 7.0
+     "selectivity": 6.5
     },
     "HM001": {
      "code": "N",
      "conf": 0.97,
      "gate": 0.03,
-     "selectivity": 7.0
+     "selectivity": 6.5
     },
     "HM002": {
      "code": "N",
      "conf": 0.97,
      "gate": 0.03,
-     "selectivity": 7.0
+     "selectivity": 6.5
     },
     "HM003": {
      "code": "N",
      "conf": 0.96,
      "gate": 0.04,
-     "selectivity": 7.0
+     "selectivity": 6.5
     },
     "HM004": {
      "code": "N",
      "conf": 0.98,
      "gate": 0.02,
-     "selectivity": 7.0
+     "selectivity": 6.5
     },
     "HM101": {
      "code": "C",
-     "conf": 0.5,
-     "gate": 0.28,
-     "selectivity": 7.0
+     "conf": 0.49,
+     "gate": 0.26,
+     "selectivity": 6.5
     }
    }
   },
@@ -2370,14 +2370,14 @@
     },
     "HM101": {
      "code": "N",
-     "conf": 0.95,
-     "gate": 0.05,
+     "conf": 0.96,
+     "gate": 0.04,
      "selectivity": 1.5
     },
     "HM102": {
      "code": "N",
-     "conf": 0.97,
-     "gate": 0.03,
+     "conf": 0.96,
+     "gate": 0.04,
      "selectivity": 1.5
     },
     "HM001": {
@@ -2394,8 +2394,8 @@
     },
     "HM003": {
      "code": "N",
-     "conf": 0.95,
-     "gate": 0.05,
+     "conf": 0.96,
+     "gate": 0.04,
      "selectivity": 1.5
     },
     "HM004": {
@@ -2438,8 +2438,8 @@
     },
     "HM002": {
      "code": "N",
-     "conf": 0.93,
-     "gate": 0.07,
+     "conf": 0.94,
+     "gate": 0.06,
      "selectivity": 1.6
     },
     "HM003": {
@@ -2450,8 +2450,8 @@
     },
     "HM004": {
      "code": "N",
-     "conf": 0.98,
-     "gate": 0.02,
+     "conf": 0.97,
+     "gate": 0.03,
      "selectivity": 1.6
     }
    }
@@ -2470,8 +2470,8 @@
     },
     "HM101": {
      "code": "N",
-     "conf": 0.94,
-     "gate": 0.06,
+     "conf": 0.95,
+     "gate": 0.05,
      "selectivity": 3.0
     },
     "HM102": {
@@ -2500,8 +2500,8 @@
     },
     "HM004": {
      "code": "N",
-     "conf": 0.97,
-     "gate": 0.03,
+     "conf": 0.98,
+     "gate": 0.02,
      "selectivity": 3.0
     }
    }
@@ -2566,43 +2566,43 @@
      "code": "N",
      "conf": 0.94,
      "gate": 0.06,
-     "selectivity": 2.5
+     "selectivity": 3.2
     },
     "HM102": {
      "code": "N",
-     "conf": 0.93,
-     "gate": 0.07,
-     "selectivity": 2.5
+     "conf": 0.94,
+     "gate": 0.06,
+     "selectivity": 3.2
     },
     "HM001": {
      "code": "N",
-     "conf": 0.94,
-     "gate": 0.06,
-     "selectivity": 2.5
+     "conf": 0.95,
+     "gate": 0.05,
+     "selectivity": 3.2
     },
     "HM002": {
      "code": "N",
      "conf": 0.97,
      "gate": 0.03,
-     "selectivity": 2.5
+     "selectivity": 3.2
     },
     "HM003": {
      "code": "N",
      "conf": 0.95,
      "gate": 0.05,
-     "selectivity": 2.5
+     "selectivity": 3.2
     },
     "HM004": {
      "code": "N",
-     "conf": 0.97,
-     "gate": 0.03,
-     "selectivity": 2.5
+     "conf": 0.98,
+     "gate": 0.02,
+     "selectivity": 3.2
     },
     "HM101": {
      "code": "N",
-     "conf": 0.94,
-     "gate": 0.15,
-     "selectivity": 2.5
+     "conf": 0.96,
+     "gate": 0.16,
+     "selectivity": 3.2
     }
    }
   },
@@ -2614,45 +2614,45 @@
    "diagnosis": {
     "HM100": {
      "code": "N",
-     "conf": 0.96,
-     "gate": 0.04,
-     "selectivity": 1.0
+     "conf": 0.95,
+     "gate": 0.05,
+     "selectivity": 1.25
     },
     "HM101": {
      "code": "N",
      "conf": 0.96,
      "gate": 0.04,
-     "selectivity": 1.0
+     "selectivity": 1.25
     },
     "HM102": {
      "code": "N",
      "conf": 0.97,
      "gate": 0.03,
-     "selectivity": 1.0
+     "selectivity": 1.25
     },
     "HM001": {
      "code": "N",
      "conf": 0.97,
      "gate": 0.03,
-     "selectivity": 1.0
+     "selectivity": 1.25
     },
     "HM002": {
      "code": "N",
      "conf": 0.96,
      "gate": 0.04,
-     "selectivity": 1.0
+     "selectivity": 1.25
     },
     "HM003": {
      "code": "N",
      "conf": 0.97,
      "gate": 0.03,
-     "selectivity": 1.0
+     "selectivity": 1.25
     },
     "HM004": {
      "code": "N",
      "conf": 0.96,
      "gate": 0.04,
-     "selectivity": 1.0
+     "selectivity": 1.25
     }
    }
   },
@@ -2664,8 +2664,8 @@
    "diagnosis": {
     "HM100": {
      "code": "N",
-     "conf": 0.95,
-     "gate": 0.05,
+     "conf": 0.96,
+     "gate": 0.04,
      "selectivity": 1.75
     },
     "HM101": {
@@ -2694,8 +2694,8 @@
     },
     "HM003": {
      "code": "N",
-     "conf": 0.97,
-     "gate": 0.03,
+     "conf": 0.96,
+     "gate": 0.04,
      "selectivity": 1.75
     },
     "HM004": {
@@ -2776,14 +2776,14 @@
     },
     "HM102": {
      "code": "N",
-     "conf": 0.97,
-     "gate": 0.03,
+     "conf": 0.98,
+     "gate": 0.02,
      "selectivity": 1.0
     },
     "HM001": {
      "code": "N",
-     "conf": 0.98,
-     "gate": 0.02,
+     "conf": 0.97,
+     "gate": 0.03,
      "selectivity": 1.0
     },
     "HM002": {
@@ -2816,43 +2816,43 @@
      "code": "N",
      "conf": 0.95,
      "gate": 0.05,
-     "selectivity": 4.0
+     "selectivity": 3.8
     },
     "HM102": {
      "code": "N",
-     "conf": 0.93,
-     "gate": 0.07,
-     "selectivity": 4.0
+     "conf": 0.92,
+     "gate": 0.08,
+     "selectivity": 3.8
     },
     "HM001": {
      "code": "N",
      "conf": 0.97,
      "gate": 0.03,
-     "selectivity": 4.0
+     "selectivity": 3.8
     },
     "HM002": {
      "code": "N",
      "conf": 0.92,
      "gate": 0.08,
-     "selectivity": 4.0
+     "selectivity": 3.8
     },
     "HM003": {
      "code": "N",
      "conf": 0.96,
      "gate": 0.04,
-     "selectivity": 4.0
+     "selectivity": 3.8
     },
     "HM004": {
      "code": "N",
      "conf": 0.97,
      "gate": 0.03,
-     "selectivity": 4.0
+     "selectivity": 3.8
     },
     "HM100": {
      "code": "N",
-     "conf": 0.69,
-     "gate": 0.2,
-     "selectivity": 4.0
+     "conf": 0.75,
+     "gate": 0.19,
+     "selectivity": 3.8
     }
    }
   },
@@ -2864,45 +2864,45 @@
    "diagnosis": {
     "HM100": {
      "code": "N",
-     "conf": 0.92,
-     "gate": 0.08,
-     "selectivity": 1.33
+     "conf": 0.91,
+     "gate": 0.09,
+     "selectivity": 1.5
     },
     "HM101": {
      "code": "N",
-     "conf": 0.93,
-     "gate": 0.07,
-     "selectivity": 1.33
+     "conf": 0.92,
+     "gate": 0.08,
+     "selectivity": 1.5
     },
     "HM102": {
      "code": "N",
      "conf": 0.92,
      "gate": 0.08,
-     "selectivity": 1.33
+     "selectivity": 1.5
     },
     "HM001": {
      "code": "N",
      "conf": 0.96,
      "gate": 0.04,
-     "selectivity": 1.33
+     "selectivity": 1.5
     },
     "HM002": {
      "code": "N",
-     "conf": 0.94,
-     "gate": 0.06,
-     "selectivity": 1.33
+     "conf": 0.95,
+     "gate": 0.05,
+     "selectivity": 1.5
     },
     "HM003": {
      "code": "N",
-     "conf": 0.95,
-     "gate": 0.05,
-     "selectivity": 1.33
+     "conf": 0.94,
+     "gate": 0.06,
+     "selectivity": 1.5
     },
     "HM004": {
      "code": "N",
-     "conf": 0.97,
-     "gate": 0.03,
-     "selectivity": 1.33
+     "conf": 0.96,
+     "gate": 0.04,
+     "selectivity": 1.5
     }
    }
   },
@@ -2916,43 +2916,43 @@
      "code": "N",
      "conf": 0.97,
      "gate": 0.03,
-     "selectivity": 2.0
+     "selectivity": 2.33
     },
     "HM101": {
      "code": "N",
-     "conf": 0.95,
-     "gate": 0.05,
-     "selectivity": 2.0
+     "conf": 0.96,
+     "gate": 0.04,
+     "selectivity": 2.33
     },
     "HM102": {
      "code": "N",
-     "conf": 0.94,
-     "gate": 0.06,
-     "selectivity": 2.0
+     "conf": 0.93,
+     "gate": 0.07,
+     "selectivity": 2.33
     },
     "HM001": {
      "code": "N",
      "conf": 0.97,
      "gate": 0.03,
-     "selectivity": 2.0
+     "selectivity": 2.33
     },
     "HM002": {
      "code": "N",
      "conf": 0.97,
      "gate": 0.03,
-     "selectivity": 2.0
+     "selectivity": 2.33
     },
     "HM003": {
      "code": "N",
      "conf": 0.94,
      "gate": 0.06,
-     "selectivity": 2.0
+     "selectivity": 2.33
     },
     "HM004": {
      "code": "N",
-     "conf": 0.98,
-     "gate": 0.02,
-     "selectivity": 2.0
+     "conf": 0.97,
+     "gate": 0.03,
+     "selectivity": 2.33
     }
    }
   },
@@ -2964,45 +2964,45 @@
    "diagnosis": {
     "HM100": {
      "code": "N",
-     "conf": 0.9,
-     "gate": 0.1,
-     "selectivity": 1.67
+     "conf": 0.91,
+     "gate": 0.09,
+     "selectivity": 1.5
     },
     "HM101": {
      "code": "N",
      "conf": 0.91,
      "gate": 0.09,
-     "selectivity": 1.67
+     "selectivity": 1.5
     },
     "HM102": {
      "code": "N",
      "conf": 0.91,
      "gate": 0.09,
-     "selectivity": 1.67
+     "selectivity": 1.5
     },
     "HM001": {
      "code": "N",
      "conf": 0.96,
      "gate": 0.04,
-     "selectivity": 1.67
+     "selectivity": 1.5
     },
     "HM002": {
      "code": "N",
      "conf": 0.94,
      "gate": 0.06,
-     "selectivity": 1.67
+     "selectivity": 1.5
     },
     "HM003": {
      "code": "N",
      "conf": 0.94,
      "gate": 0.06,
-     "selectivity": 1.67
+     "selectivity": 1.5
     },
     "HM004": {
      "code": "N",
      "conf": 0.96,
      "gate": 0.04,
-     "selectivity": 1.67
+     "selectivity": 1.5
     }
    }
   }

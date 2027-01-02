@@ -1,6 +1,6 @@
 {
  "date": "20270102",
- "generated_at": "2027-01-02T05:15:58.506820+00:00",
+ "generated_at": "2027-01-02T13:19:01.226922+00:00",
  "channel": "JEV: free(jev-1.13-free)",
  "majors": [
   {
@@ -41,14 +41,14 @@
    "title": "U.S. raises tariff on Canadian autos, intensifying trade war",
    "source": "Japan Times",
    "published_at": "2026-12-31T23:43:00+00:00",
-   "score": 0.486,
+   "score": 0.433,
    "hits": [
     {
      "hyp_id": "HM101",
      "code": "C",
-     "conf": 0.82,
-     "gate": 0.66,
-     "selectivity": 13.2
+     "conf": 0.83,
+     "gate": 0.64,
+     "selectivity": 12.8
     }
    ]
   }
