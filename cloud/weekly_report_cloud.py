@@ -56,22 +56,24 @@ sys.path.insert(0, str(ROOT / "local"))
 
 # 周报是散文（不是 JSON），所以不能复用 citizen_impact.call_ai——那个函数的
 # 返回值检查写死了"必须含 '['"（防推理模型把思维链当正文返回），散文会被判失败。
-# 这里用同一条通道链（Gemini → dots → NVIDIA → 本机 zen → OpenCode），只改产出校验。
+# 2026-12-30/2027-01-01：OpenCode 退役 + NVIDIA 模型池换血，通道链统一为
+# Gemini → dots → NVIDIA（新池 qwen4/lightning-30b/glm-flash）。只改产出校验。
 USER_AGENT = "osint-weekly/1.0"
-AI_ALLOWED_HOST = "opencode.ai"
+AI_ALLOWED_HOST = "opencode.ai"   # 仅 JEV free 端点保留，本脚本不再发请求到该域
 DOTS_BASE = "https://note3-prev-api.askdiandian.com/v1"
-# NVIDIA integrate（2026-10-12 接入）：US runner 实测可用（11.6s），补作独立血统的
-# 第二条腿。slug 映射与 citizen_impact / analyze 同源，勿各自漂移。
 NVIDIA_BASE = "https://integrate.api.nvidia.com/v1"
+# 2026-12-30 实测重写：旧池（gpt-oss-20b EOL 410、glm-5.3 主力版/llama-3.2 下架）
+# 全灭；与 analyze._NV_SLUG_MAP / citizen_impact.NV_SLUG_MAP 同步维护。
 NV_SLUG_MAP = {
-    "mimo-v2.5-free": "z-ai/glm-5.3",
-    "mimo-v2.6-flash-free": "z-ai/glm-5.3",
-    "nemotron-3.5-lightning-free": "openai/gpt-oss-20b",
-    "nemotron-3-ultra-free": "openai/gpt-oss-20b",
-    "longcat-2.5-preview-free": "openai/gpt-oss-20b",
-    "ling-3.0-flash-fin-free": "openai/gpt-oss-20b",
+    "mimo-v2.5-free": "qwen/qwen4-35b-a3b",
+    "mimo-v2.6-flash-free": "qwen/qwen4-35b-a3b",
+    "nemotron-3.5-lightning-free": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "nemotron-3-ultra-free": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "longcat-2.5-preview-free": "z-ai/glm-5.3-flash",
+    "ling-3.0-flash-fin-free": "z-ai/glm-5.3-flash",
 }
-NV_REASONING_EFFORT = {"openai/gpt-oss-20b": "low"}
+NV_REASONING_EFFORT = {"qwen/qwen4-35b-a3b": "low",
+                       "nvidia/nemotron-3.5-lightning-30b-a3b": "low"}
 
 
 def _safe_post(url, payload, headers, timeout=180):
@@ -84,7 +86,8 @@ def _safe_post(url, payload, headers, timeout=180):
     import socket
     from urllib.parse import urlparse
     parsed = urlparse(url)
-    allowed = (AI_ALLOWED_HOST, urlparse(DOTS_BASE).hostname, urlparse(NVIDIA_BASE).hostname)
+    allowed = (AI_ALLOWED_HOST, urlparse(DOTS_BASE).hostname, urlparse(NVIDIA_BASE).hostname,
+               "developer.amd.com.cn")
     if parsed.scheme != "https" or (parsed.hostname or "") not in allowed:
         raise ValueError("blocked non-whitelisted AI endpoint: " + url)
     for info in socket.getaddrinfo(parsed.hostname, 443):
@@ -97,45 +100,11 @@ def _safe_post(url, payload, headers, timeout=180):
         return resp.read().decode("utf-8")
 
 
-def _sse_to_text(raw):
-    """把 SSE 响应拼回 OpenAI 风格的非流式 JSON（桌面通道强制 stream=true）。
-
-    与 cloud/citizen_impact._sse_to_completion 逻辑同源（同一上游、同一 SSE 形状），
-    也与 local/zen_proxy_client._extract_content 一致，避免三处行为漂移。
-    """
-    parts = []
-    finish = None
-    for line in (raw or "").splitlines():
-        line = line.strip()
-        if not line.startswith("data:"):
-            continue
-        data = line[5:].strip()
-        if data == "[DONE]":
-            break
-        try:
-            d = json.loads(data)
-        except Exception:
-            continue
-        chs = d.get("choices") or []
-        if not chs:
-            continue
-        ch = chs[0] or {}
-        if ch.get("finish_reason"):
-            finish = ch["finish_reason"]
-        c = (ch.get("delta") or {}).get("content")
-        if isinstance(c, str) and c:
-            parts.append(c)
-    return json.dumps({"choices": [{"message": {"content": "".join(parts)},
-                                    "finish_reason": finish or "stop"}]},
-                      ensure_ascii=False)
-
-
 def call_ai(system, prompt):
-    """散文通道链：Gemini → dots → 本机 zen 代理 → OpenCode。
+    """散文通道链（2027-01-01）：Gemini → dots → NVIDIA → AMD，全链无 OpenCode。
 
-    通道顺序与 cloud/citizen_impact.call_ai 保持一致（那边是 2026-10-05 用户
-    指定的顺序，且各有实测依据）。**唯一区别**：产出校验只要求"非空且不像
-    思维链泄漏"，不要求 JSON。
+    通道顺序与 cloud/citizen_impact.call_ai 保持一致。**唯一区别**：产出校验
+    只要求"非空且不像思维链泄漏"，不要求 JSON。
     """
     attempts = []
 
@@ -173,68 +142,26 @@ def call_ai(system, prompt):
                 attempts.append({"base_url": NVIDIA_BASE, "model": slug, "api_key": nvkey,
                                  "reasoning_effort": NV_REASONING_EFFORT.get(slug)})
 
-    # ④ 本机 zen 代理（CI 无 4010 端口，预检自动跳过）
+    # ④ AMD Radeon API 独立血统备援（CI 未配 AMD_API_KEY 时自动跳过）：
+    # Qwen3.8-27B 实测 5.1s；排 NVIDIA 链之后，价值在供应商独立性。
     try:
-        from local.zen_proxy_client import reachable as _z_reach
-        if _z_reach():
-            for m in ("mimo-v2.6-flash-free", "nemotron-3.5-lightning-free"):
-                attempts.append({"provider": "zen_proxy", "model": m})
+        from secrets_loader import get_amd_key
+        amdkey = get_amd_key()
     except Exception:
-        pass
-
-    # ⑤ OpenCode 官网直连（垫底）
-    try:
-        from secrets_loader import get_opencode_key
-        okey = get_opencode_key()
-    except Exception:
-        okey = ""
-    import yaml
-    try:
-        cfg = yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf-8")) or {}
-    except Exception:
-        cfg = {}
-    api_cfg = cfg.get("api", {})
-    attempts.append({"base_url": api_cfg.get("base_url", "https://opencode.ai/zen/v1"),
-                     "model": api_cfg.get("model", "mimo-v2.6-flash-free"),
-                     "api_key": okey or api_cfg.get("api_key", "")})
-    for fb in (api_cfg.get("fallback_models") or []):
-        fb = dict(fb)
-        fb["api_key"] = fb.get("api_key") or okey
-        attempts.append(fb)
-    # opencode-desktop（2026-10-12 接入）：冒充官方桌面客户端的**末位兜底**。
-    # 实测 CI（US runner）+ 本机 session 可 200（见 secrets_loader.get_opencode_session）。
-    # 性质特殊（绕过"仅限官方客户端"限制），故恒排链尾。
-    try:
-        from secrets_loader import (get_opencode_session, OPENCODE_DESKTOP_TOOLS,
-                                    OPENCODE_DESKTOP_UA)
-        oc_sess = get_opencode_session()
-        if oc_sess and okey:
-            attempts.append({"provider": "opencode_desktop",
-                             "base_url": api_cfg.get("base_url", "https://opencode.ai/zen/v1"),
-                             "model": api_cfg.get("model", "mimo-v2.6-flash-free"),
-                             "api_key": okey, "session": oc_sess,
-                             "desktop_ua": OPENCODE_DESKTOP_UA,
-                             "desktop_tools": OPENCODE_DESKTOP_TOOLS})
-    except Exception:
-        pass
+        amdkey = ""
+    if amdkey:
+        attempts.append({"base_url": "https://developer.amd.com.cn/radeon/api/v1",
+                         "model": "Qwen3.8-27B", "api_key": amdkey})
 
     last_err = None
     for m in attempts:
         label = m.get("provider") or m.get("model")
         try:
-            if m.get("provider") == "zen_proxy":
-                from local.zen_proxy_client import chat_completion as _zen_chat
-                text = _zen_chat(m["model"],
-                                 [{"role": "system", "content": system},
-                                  {"role": "user", "content": prompt}],
-                                 temperature=0.3, max_tokens=12288, timeout=180)
-            elif m.get("provider") == "gemini":
+            if m.get("provider") == "gemini":
                 from local.gemini_client import generate as _gemini
                 text = _gemini(m["api_key"], prompt, system_prompt=system,
                                timeout=240, max_tokens=12288)
             else:
-                import urllib.error
-                import urllib.request
                 url = (m.get("base_url") or "").rstrip("/") + "/chat/completions"
                 body = {
                     "model": m.get("model"),
@@ -244,33 +171,15 @@ def call_ai(system, prompt):
                     # 推理模型 reasoning 计入 max_tokens，按 reasoning+正文双份估算
                     "max_tokens": 12288,
                 }
-                # NVIDIA 的 gpt-oss-20b 不加 reasoning_effort 会陷入思考循环、
-                # content 永远为空（analyze.py 同款实测）
                 if m.get("reasoning_effort"):
                     body["reasoning_effort"] = m["reasoning_effort"]
-                if m.get("provider") == "opencode_desktop":
-                    # 桌面通道：上游放行要求 stream=true + 齐 6 个官方工具；
-                    # 响应是 SSE，需拼回（见下方 _sse 分支）
-                    body["stream"] = True
-                    body["stream_options"] = {"include_usage": True}
-                    body["tools"] = m["desktop_tools"]
-                    body["tool_choice"] = "auto"
                 payload = json.dumps(body).encode("utf-8")
                 headers = {"Content-Type": "application/json",
                            "Authorization": "Bearer " + (m.get("api_key") or ""),
                            "User-Agent": USER_AGENT}
                 if "askdiandian" in url:
                     headers["api-key"] = m.get("api_key") or ""
-                elif m.get("provider") == "opencode_desktop":
-                    # 冒充官方桌面客户端（cli 标识一律 403）
-                    headers = {"Content-Type": "application/json",
-                               "Authorization": "Bearer " + (m.get("api_key") or ""),
-                               "User-Agent": m["desktop_ua"],
-                               "x-opencode-client": "desktop",
-                               "x-opencode-session": m["session"]}
                 raw = _safe_post(url, payload, headers, 180)
-                if m.get("provider") == "opencode_desktop":
-                    raw = _sse_to_text(raw)
                 result = json.loads(raw)
                 msg = result["choices"][0]["message"]
                 text = msg.get("content", "")

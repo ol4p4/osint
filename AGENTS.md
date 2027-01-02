@@ -57,7 +57,7 @@ refresh.py: git pull + 合并 CI 数据 + 可选翻译
 | DeepSeek | 已弃用 | 输出过于官方，无批判性 |
 
 **OpenCode 已全面退役（2026-12-30 用户决策）**：key 过期不续，本地与 CI 的 chat 链均不再含 OpenCode 腿。
-本地链 = **dots（实测 1.6s）→ NVIDIA integrate → AMD Radeon（→ Gemini 可达时）**；CI 链 = Gemini → dots → NVIDIA。
+本地链 = **dots（实测 1.6s）→ NVIDIA integrate → AMD Radeon（→ Gemini 可达时）**；CI 链 = **Gemini → dots → NVIDIA（新池）→ AMD（可选）**，2027-01-01 云上同步去 OpenCode（weekly_report_cloud + daily.yml 移除 session-check 步与两个过期 secret 注入）。
 `https://opencode.ai/zen/v1` 仅剩一个合法用途：**JEV free 免 key 匿名端点**（`jev-1.13-free`，ACH/探针用，不依赖任何 OpenCode 凭据）。
 NVIDIA key 已装 `config.local.yaml` 的 `nvidia.api_key`（`secrets_loader.get_nvidia_key` 优先读环境变量 `NVIDIA_API_KEY`）；
 **2026-12-29 复测本地直连 integrate.api.nvidia.com 0.3s 可达**（2026-09-19 的"本地超时"结论已过时）。
@@ -103,14 +103,14 @@ MiMo-V2.6-Flash 36.8s / GLM-5.3-Flash 21.3s / Qwen4-35B-A3B 48.3s 可用但慢�
 | `local/calibration.py` | P0-1 校准评分：读 resolutions.jsonl 算 Brier + Murphy 三分解 + 十桶校准曲线 → `data/calibration.json`；refresh.py 自动调 |
 | `local/jev_client.py` | **JEV 决策模型客户端**（2026-09-21）：System One API 调用 + SSRF 白名单 + 用量记账 + 重试；`diagnose_evidence()` 供 ACH 用 |
 | `local/weekly_report.py` | **周报共享逻辑**（2026-10-12）：取材（源/主题配额取样）+ 组 prompt + 渲染，纯逻辑不碰网络；本地 `hypothesis_engine` 与云端 `weekly_report_cloud` 共用，见 §"周报上云" |
-| `cloud/weekly_report_cloud.py` | **CI 侧周报**（2026-10-12）：只读假设树、只写 `weekly_cloud_*.md`；散文通道链 Gemini→dots→zen→OpenCode；自带周一判断 + 当日产物幂等闸门 |
+| `cloud/weekly_report_cloud.py` | **CI 侧周报**（2026-10-12）：只读假设树、只写 `weekly_cloud_*.md`；散文通道链 Gemini→dots→NVIDIA→AMD（2027-01-01 去 OpenCode）；自带周一判断 + 当日产物幂等闸门 |
 | `tools/merge_ci_weekly.py` | **收编云端周报**（2026-10-12）：三情形——本地无→收编 / 本地失败占位→替换 / 本地成功→保留本地；refresh 链 `merge-weekly` 步自动跑 |
 | `tools/merge_ci_diagnosis.py` | **合并云端 ACH 诊断**（2026-10-12）：把 CI 的 `ach_diagnosis_*.json` 增量补进矩阵（只补空不覆盖），零 AI 调用；refresh 链 `merge-ci` 步自动跑 |
 | `tools/jev_probe.py` | JEV Phase 0 探针：A/B 对比历史判定 + 人工金标准测试 |
 | `tools/jev_usage.py` | JEV 用量账本（API 无用量端点，本地记账）→ `data/jev_usage.json` |
 | `tools/fetch_macro_indicators.py` | 宏观指标抓取（汇率/利率/GDP/CPI/失业率，12个指标），产物 `data/macro_indicators.json`，refresh.py 自动调用；`--history` 子命令抓 NBS 分年龄组失业率历史月度序列 |
 | `tools/fetch_now.py` | 本地 24h 全量拉取（**仅国内源**，`scope:ci` 的 33 个外国源跳过——境外源一律由 CI 在 GitHub Actions 上采集，本地拉不动是常态），append 到今日 jsonl；refresh.py 自动调 |
-| `tools/translate_local.py` | 本地翻译（**通道链：Gemini → dots → 本机 4010 zen 代理 → OpenCode 官网直连**），每跑 30 条 6 分钟，写回 jsonl；refresh.py 自动调 |
+| `tools/translate_local.py` | 本地翻译（**通道链：Gemini → dots → NVIDIA → AMD**，2026-12-30 起无 OpenCode），每跑 30 条 6 分钟，写回 jsonl；refresh.py 自动调 |
 | `local/zen_proxy_client.py` | **本机 OpenCode Zen 代理客户端**（2026-10-05）：`reachable()` 预检（CI 无 4010 自动跳过）+ `chat_completion()` 把代理强制的 SSE 响应拼回完整文本；自带收窄回环守卫，见 §"本机 OpenCode Zen 代理接入" |
 | `local/intel_gate.py` | **AI 准入排序**（2026-10-05 建 / 2026-10-06 从硬过滤改为排序）：按「新鲜度 → `base_score` → 时间」排优先级，**不丢弃任何条目**；`OSINT_AI_SCORE_GATE=0` 退化纯时间序；被 translate_local / citizen_impact 共用，见 §"AI 准入排序" |
 | `tools/rescore_recent.py` | 词表扩充后的**一次性存量回填**（2026-10-06）：只补 `base_score=0` 的条目（严格增量，不改正分），默认近 7 天，写回前自动备份 `.bak_rescore_*` |
@@ -2379,7 +2379,7 @@ Gemini 免费层 RPD=500×2 lite → 70 批/天 ≈ 8% 用量，宽裕。
 
 ---
 
-*最后更新：2026-12-30 - **AMD Radeon API 接入**（用户提供的独立血统第四通道：developer.amd.com.cn/radeon，实测 Qwen3.8-27B 5.1s 入链、四条本地链已接、白名单三处；DeepSeek-V4.1/Hy4.1 撞 429 容量留档）；同日 **OpenCode 退役、本地链切 NVIDIA + 模型池换血**（key 已装入；实测旧池全灭 gpt-oss-20b EOL/glm-5.3 主力版下架，新链 qwen4-35b 参谋长 + lightning-30b 裁判 + glm-5.3-flash 备援，CI translate MODEL_CHAIN 同步重写，端到端 3.3s 验证通过）；此前同日 **OpenCode 退役、本地链切 NVIDIA**（用户决策：key 过期不续）：analyze/citizen_impact/translate_local/serve 四处本地 AI 链统一为 dots → NVIDIA integrate（→ Gemini 可达时），OpenCode 直连、4010 zen 代理、opencode-desktop 腿全拆；`get_nvidia_key` 支持 config.local.yaml `nvidia.api_key`；translate_local 预填不再被 key 门挡；refresh 移除 session-check 步（CI 保留）；实测本地 NVIDIA 0.3s 可达（推翻 2026-09-19"本地超时"）。2026-12-29 - **断链恢复与防复发**：解除阻塞 78 轮 `git pull` 的 `UU data/indicator_assessments.json`（本地与远端分叉 71 天，补回 205 个 CI commit 与 78 天假设树/ACH 矩阵状态）；识别 `api_key_expired` 硬熔断、ach-batch 超时日节流、assess 空结果不覆盖、session-check 明确报 key 过期并打印完整栈；修 `verify_hypothesis` 解析异常被当成裁判结论落盘（清 6 条假 resolution）、Murphy 三分解闭合偏差 0.0729→0.0017 并加 `usable` 标志；daily.yml 补 XSS 回归测试与 Chart.js SRI 校验、收紧 `|| echo skip` 吞错、修 Summary 与 push.paths；`gen_dashboard`/`verify_hypotheses`/`indicator_facts`/`indicator_gaps`/`watchdog.ps1` 小修；12 个 `.pyc` 移出追踪、事实库/台账/校准结果入库、修复 12-23 空情报文件。2026-10-22 - 安全批次（`safe_json` XSS、Chart.js SRI、pip-audit、actions SHA pin、`CREATE_NO_WINDOW`、daily_run.ps1 固定 Python）。2026-10-20 - **公开军演事件台账**（只收公开宣布，台账+计数接入"台海军演次数"）+ **指标检索核实层**（看板覆盖率 14→63/139，事实库批量导入/缺口清单/看板原文链接与口径，FRED CSV+IPv4 修复）；2026-10-14 - 翻译重新上云（三通道+中文预填，CI 实跑 20/20 成功）+ net_proxy 降级梯 + 财联社去重修复 + 看板生成/发布上云（CI 全绿，双路径 200）+ 本地预填池饥饿修复（存量 39,955 条回填，中文缺失 703→0）+ **四面板数据上云**（宏观/失业率/估值/校准，云端四数据全非 null）+ **Firecrawl 直调 API 上云**（共享客户端 firecrawl_client.py，SSRF+429 退避）。*
+*最后更新：2027-01-01 - **云上去 OpenCode 收尾**：weekly_report_cloud.py 拆 zen_proxy/opencode-desktop 腿并换血 NVIDIA slug、补 AMD 备援；daily.yml 移除 OPENCODE_API_KEY/OC_DESKTOP_SESSION 注入与 session-check 步骤；analyze.py 移除空转的 self.api_key；GitHub Secrets 暂留（已无消费方）。2026-12-30 - **AMD Radeon API 接入**（用户提供的独立血统第四通道：developer.amd.com.cn/radeon，实测 Qwen3.8-27B 5.1s 入链、四条本地链已接、白名单三处；DeepSeek-V4.1/Hy4.1 撞 429 容量留档）；同日 **OpenCode 退役、本地链切 NVIDIA + 模型池换血**（key 已装入；实测旧池全灭 gpt-oss-20b EOL/glm-5.3 主力版下架，新链 qwen4-35b 参谋长 + lightning-30b 裁判 + glm-5.3-flash 备援，CI translate MODEL_CHAIN 同步重写，端到端 3.3s 验证通过）；此前同日 **OpenCode 退役、本地链切 NVIDIA**（用户决策：key 过期不续）：analyze/citizen_impact/translate_local/serve 四处本地 AI 链统一为 dots → NVIDIA integrate（→ Gemini 可达时），OpenCode 直连、4010 zen 代理、opencode-desktop 腿全拆；`get_nvidia_key` 支持 config.local.yaml `nvidia.api_key`；translate_local 预填不再被 key 门挡；refresh 移除 session-check 步（CI 保留）；实测本地 NVIDIA 0.3s 可达（推翻 2026-09-19"本地超时"）。2026-12-29 - **断链恢复与防复发**：解除阻塞 78 轮 `git pull` 的 `UU data/indicator_assessments.json`（本地与远端分叉 71 天，补回 205 个 CI commit 与 78 天假设树/ACH 矩阵状态）；识别 `api_key_expired` 硬熔断、ach-batch 超时日节流、assess 空结果不覆盖、session-check 明确报 key 过期并打印完整栈；修 `verify_hypothesis` 解析异常被当成裁判结论落盘（清 6 条假 resolution）、Murphy 三分解闭合偏差 0.0729→0.0017 并加 `usable` 标志；daily.yml 补 XSS 回归测试与 Chart.js SRI 校验、收紧 `|| echo skip` 吞错、修 Summary 与 push.paths；`gen_dashboard`/`verify_hypotheses`/`indicator_facts`/`indicator_gaps`/`watchdog.ps1` 小修；12 个 `.pyc` 移出追踪、事实库/台账/校准结果入库、修复 12-23 空情报文件。2026-10-22 - 安全批次（`safe_json` XSS、Chart.js SRI、pip-audit、actions SHA pin、`CREATE_NO_WINDOW`、daily_run.ps1 固定 Python）。2026-10-20 - **公开军演事件台账**（只收公开宣布，台账+计数接入"台海军演次数"）+ **指标检索核实层**（看板覆盖率 14→63/139，事实库批量导入/缺口清单/看板原文链接与口径，FRED CSV+IPv4 修复）；2026-10-14 - 翻译重新上云（三通道+中文预填，CI 实跑 20/20 成功）+ net_proxy 降级梯 + 财联社去重修复 + 看板生成/发布上云（CI 全绿，双路径 200）+ 本地预填池饥饿修复（存量 39,955 条回填，中文缺失 703→0）+ **四面板数据上云**（宏观/失业率/估值/校准，云端四数据全非 null）+ **Firecrawl 直调 API 上云**（共享客户端 firecrawl_client.py，SSRF+429 退避）。*
 
 
 

@@ -610,7 +610,7 @@ def fetch_gdelt():
 
 
 def translate_now():
-    """本地 OpenCode Zen 翻译未翻译条目 (mimo-v2.5-free + nemotron 降级链)。
+    """本地翻译未翻译条目（通道链 Gemini → dots → NVIDIA → AMD，2026-12-30 起无 OpenCode）。
     2026-09-04: 翻译挪出 CI 后本地承担全部翻译吞吐, 放宽到 100 条/900s;
     替代依赖 CI 翻译 (CI 50 条/4h 跟不上本地 fetch_now 200+ 条/24h)。
 

@@ -179,10 +179,9 @@ class MacroAnalyzer:
         self.persona = persona
         self.kb = knowledge_base
         api_cfg = config.get("api", {})
-        # 密钥走 secrets_loader（env > config.local.yaml > config.yaml），仓库内 config.yaml 不存真实 key
-        sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-        from secrets_loader import get_opencode_key
-        self.api_key = get_opencode_key() or os.environ.get("OPENAI_API_KEY")
+        # 2026-12-30 OpenCode 退役：各通道 key 由 secrets_loader 按各自函数取
+        # （dots/NVIDIA/AMD），self.api_key 不再承载任何请求，保留空串兼容旧调用方
+        self.api_key = ""
         self.base_url = api_cfg.get("base_url", "https://api.deepseek.com/v1")
         self.model = api_cfg.get("model", "deepseek-chat")
         self.fallback_models = api_cfg.get("fallback_models", [])

@@ -85,7 +85,6 @@ jobs:
       # 替代 CI 50条/4h 的吞吐瓶颈; CI 只做采集+研判+push, job 显著缩短
       - name: Citizen impact analysis
         env:
-          OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
           # 2026-10-05: Gemini 通道。CI 上 OpenCode 免费层已锁死（free tier can only be
           # used from within OpenCode）、dots key 只在本地 → impact 长期 analyzed 0/50 空转。
           # 实测接入后 45/50（gemini-3.5-flash-lite）。
@@ -100,12 +99,6 @@ jobs:
           # 此前只有 analyze.py 本地链有该分支、cloud 侧一直没接。现已在
           # citizen_impact / weekly_report_cloud 补上 NVIDIA 分支。
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
-          # 2026-10-12: opencode-desktop 末位兜底。OpenCode 免费层对第三方客户端
-          # 一律 403，本地 4010 代理靠"冒充官方桌面客户端 + 已登记 session"绕行。
-          # 实测 session **不绑 key/机器**（CI 上 200），故可复用。
-          # ⚠️ 性质特殊：绕过的是"仅限官方客户端"限制，上游加强校验即失效；
-          # 代码侧恒排链尾，只在前序正常 API 通道全不可用时才用。
-          OC_DESKTOP_SESSION: ${{ secrets.OC_DESKTOP_SESSION }}
         run: |
           cd ${{ github.workspace }}
           python cloud/citizen_impact.py || echo "Impact step skipped"
@@ -166,8 +159,6 @@ jobs:
           DOTS_API_KEY: ${{ secrets.DOTS_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
-          OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
-          OC_DESKTOP_SESSION: ${{ secrets.OC_DESKTOP_SESSION }}
         run: |
           cd ${{ github.workspace }}
           python tools/assess_indicators.py --force
@@ -184,29 +175,12 @@ jobs:
       - name: Weekly report (cloud fallback)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
           # 2026-10-12: 同 impact 步骤，补 dots 作第二通道（散文通道链已含该分支）
           DOTS_API_KEY: ${{ secrets.DOTS_API_KEY }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
-          # 2026-10-12: opencode-desktop 末位兜底（同 impact 步骤，恒排链尾）
-          OC_DESKTOP_SESSION: ${{ secrets.OC_DESKTOP_SESSION }}
         run: |
           cd ${{ github.workspace }}
           python cloud/weekly_report_cloud.py --dir . || echo "Weekly cloud report skipped"
-
-      # opencode-desktop session 有效性巡检（2026-10-12）
-      # 为什么需要：该通道复用用户桌面登录态的 session，是 5 条腿中唯一会
-      # "静默失效"的——它恒排链尾，平时根本不调用，session 过期/被吊销也没人知道，
-      # 直到某天真的需要兜底才发现腿是断的。本步骤把它变成显式警告。
-      # 退出码恒 0（观测步骤不阻塞流水线，同 probe/assess 教训）；
-      # 失效时发 GitHub ::warning:: 注解（UI 可见，日志易被忽略）。
-      - name: Check opencode-desktop session validity
-        env:
-          OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
-          OC_DESKTOP_SESSION: ${{ secrets.OC_DESKTOP_SESSION }}
-        run: |
-          cd ${{ github.workspace }}
-          python tools/check_opencode_session.py --github-annotate || echo "Session check skipped"
 
       - name: Generate daily briefing
         run: |
