@@ -1,5 +1,5 @@
 {
-  "assessed_at": "2027-01-01",
+  "assessed_at": "2027-01-02",
   "n": 58,
   "items": [
     {
@@ -8,9 +8,9 @@
       "indicator": "青年劳动市场政策与失业率收敛度",
       "current_value": 11.87,
       "source": "检索核实:ILOSTAT（ILO modelled estimates）（百分点）",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "uncertain",
-      "reason": "当前值为2026年数据，阈值要求到2027年的变化，尚未到期。"
+      "reason": "当前值为2026年数据，阈值要求到2027年，尚未到期。"
     },
     {
       "hyp_id": "hyp_e2b46e32_sub1",
@@ -18,9 +18,9 @@
       "indicator": "老年抚养比年均增速",
       "current_value": 5.1516,
       "source": "检索核实:世界银行 WDI（SP.POP.DPND.OL）（个百分点(极差)）",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "uncertain",
-      "reason": "当前值为2025年数据，阈值要求到2027年的增速差异，尚未到期。"
+      "reason": "当前值为2025年数据，阈值要求到2027年，尚未到期。"
     },
     {
       "hyp_id": "hyp_e2b46e32_sub1",
@@ -28,9 +28,9 @@
       "indicator": "65岁以上人口劳动参与率变化",
       "current_value": 0.18,
       "source": "检索核实:ILOSTAT（ILO modelled estimates）（百分点）",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "uncertain",
-      "reason": "当前值为2026年数据，阈值要求到2027年的变化，尚未到期。"
+      "reason": "当前值为2026年数据，阈值要求到2027年，尚未到期。"
     },
     {
       "hyp_id": "hyp_e2b46e32_sub1_s1",
@@ -38,9 +38,9 @@
       "indicator": "老年抚养比(65+/15-64)",
       "current_value": 14.9114314271952,
       "source": "WorldBank",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "uncertain",
-      "reason": "当前值为2025年数据，阈值要求到2030年的目标，尚未到期。"
+      "reason": "当前值为2025年数据，阈值要求到2030年，尚未到期。"
     },
     {
       "hyp_id": "hyp_e2b46e32_sub1_s2",
@@ -48,9 +48,9 @@
       "indicator": "法定退休年龄变化",
       "current_value": 0.75,
       "source": "检索核实:全国人大常委会《关于实施渐进式延迟法定退休年龄的决定》（年(至2027累计)）",
-      "assessed_at": "2027-01-01",
-      "verdict": "uncertain",
-      "reason": "当前值为2025年数据，阈值要求到2027年的变化，尚未到期。"
+      "assessed_at": "2027-01-02",
+      "verdict": "met",
+      "reason": "当前值0.75为至2027年累计值，表明中国法定退休年龄到2027年提高，且无日韩降低信息，满足阈值。"
     },
     {
       "hyp_id": "hyp_e2b46e32_sub2",
@@ -58,9 +58,9 @@
       "indicator": "青年失业率跨国差异",
       "current_value": 5.0791,
       "source": "检索核实:世界银行 WDI（SL.UEM.1524.ZS）（个百分点(标准差)）",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "uncertain",
-      "reason": "当前值为2025年数据，阈值要求到2027年较2026年的变化，尚未到期。"
+      "reason": "当前值为2025年数据，阈值要求到2027年，尚未到期。"
     },
     {
       "hyp_id": "hyp_e2b46e32_sub2",
@@ -68,9 +68,9 @@
       "indicator": "青年失业率与整体失业率比率的跨国差异",
       "current_value": 0.2989,
       "source": "检索核实:世界银行 WDI（SL.UEM.1524.ZS / SL.UEM.TOTL.ZS）（变异系数）",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "uncertain",
-      "reason": "当前值为2025年数据，阈值要求到2027年较2026年的变化，尚未到期。"
+      "reason": "当前值为2025年数据，阈值要求到2027年，尚未到期。"
     },
     {
       "hyp_id": "hyp_e2b46e32_sub2_s1",
@@ -78,9 +78,9 @@
       "indicator": "青年NEET率同步上升",
       "current_value": 0.0,
       "source": "检索核实:ILOSTAT（ILO modelled estimates）（布尔(是=1)）",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "uncertain",
-      "reason": "当前值为2026年数据，阈值要求到2027年的变化，尚未到期。"
+      "reason": "当前值为2026年数据，阈值要求到2027年，尚未到期。"
     },
     {
       "hyp_id": "hyp_e2b46e32_sub3",
@@ -88,9 +88,9 @@
       "indicator": "新建商品住宅价格指数与居民消费支出增速的同步变动",
       "current_value": -4.1,
       "source": "检索核实:国家统计局70城房价/居民消费支出发布（百分点）",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "uncertain",
-      "reason": "当前值为2026年数据，阈值要求到2027年的条件变化，尚未到期。"
+      "reason": "当前值为2026年数据，阈值要求到2027年，尚未到期。"
     },
     {
       "hyp_id": "hyp_e2b46e32_sub3",
@@ -98,9 +98,9 @@
       "indicator": "商品房销售面积增速与社会消费品零售总额增速的联动性",
       "current_value": -14.3,
       "source": "检索核实:国家统计局2026年1-9月房地产/社零发布（百分点）",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "uncertain",
-      "reason": "当前值为2026年数据，阈值要求到2027年的条件变化，尚未到期。"
+      "reason": "当前值为2026年数据，阈值要求到2027年，尚未到期。"
     },
     {
       "hyp_id": "hyp_e2b46e32_sub3_s2",
@@ -108,9 +108,9 @@
       "indicator": "最终消费占GDP比重",
       "current_value": 56.9114371623461,
       "source": "WorldBank",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "uncertain",
-      "reason": "支持阈值为定性描述'居民消费率持续走低'，当前值仅单点数据，无趋势信息可比较；证伪阈值需多年数据，但仅提供当前值，数据不足。"
+      "reason": "当前值仅单点数据，无法验证支持阈值'居民消费率持续走低'的趋势，且证伪阈值所需时间序列数据缺失。"
     },
     {
       "hyp_id": "hyp_e2b46e32_sub4_s1",
@@ -118,9 +118,9 @@
       "indicator": "研发支出占GDP比",
       "current_value": 2.57728,
       "source": "WorldBank",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "uncertain",
-      "reason": "支持阈值为定性描述'半导体/新能源/AI成为国家战略重点'，当前值为总研发支出占GDP比，与阈值领域细分数据不直接匹配；证伪阈值需OECD等额外数据，但未提供，数据不足。"
+      "reason": "支持阈值为定性描述，证伪阈值需细分领域数据（如研发比例变化、关键词频率），但当前值仅提供总研发支出占比，无法比较。"
     },
     {
       "hyp_id": "hyp_d26158d3",
@@ -128,9 +128,9 @@
       "indicator": "养老保险单位缴费比例调整",
       "current_value": 16,
       "source": "检索核实:国务院办公厅《降低社会保险费率综合方案》（%）",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "uncertain",
-      "reason": "支持阈值和证伪阈值均针对'到2027年'的未来目标，当前值为2019年设定的现行费率，尚未到期，无法判断。"
+      "reason": "支持阈值和证伪阈值均针对'到2027年'的目标，当前值为2019年数据，尚未到期无法判断。"
     },
     {
       "hyp_id": "hyp_d26158d3",
@@ -138,9 +138,9 @@
       "indicator": "法定退休年龄调整",
       "current_value": 63,
       "source": "检索核实:全国人大常委会《关于实施渐进式延迟法定退休年龄的决定》（岁）",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "uncertain",
-      "reason": "支持阈值和证伪阈值均针对'到2027年'的未来目标，当前值为男性最终目标年龄，但政策渐进式实施，当前实际退休年龄未知，且阈值尚未到期。"
+      "reason": "支持阈值和证伪阈值均针对'到2027年'的目标，当前值为2025年数据，尚未到期无法判断。"
     },
     {
       "hyp_id": "hyp_d26158d3_sub1",
@@ -148,9 +148,9 @@
       "indicator": "企业职工基本养老保险单位缴费比例",
       "current_value": 16,
       "source": "检索核实:国务院办公厅《降低社会保险费率综合方案》（%）",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "uncertain",
-      "reason": "支持阈值和证伪阈值均针对'到2027年'的未来变化，当前值为2019年设定的现行费率，无未来数据，阈值尚未到期。"
+      "reason": "支持阈值和证伪阈值均针对'到2027年'的目标，当前值为2019年数据，尚未到期无法判断。"
     },
     {
       "hyp_id": "hyp_d26158d3_sub1",
@@ -158,9 +158,9 @@
       "indicator": "企业职工基本养老保险基金累计结余同比增速",
       "current_value": 11.5,
       "source": "检索核实:财政部2025年全国社会保险基金结余决算表（%）",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "uncertain",
-      "reason": "支持阈值和证伪阈值均针对'到2027年'的未来变化，当前值为2025年同比增速，无2026-2027年数据，阈值尚未到期。"
+      "reason": "支持阈值和证伪阈值均针对'到2027年'的目标，当前值为2025年数据，尚未到期无法判断。"
     },
     {
       "hyp_id": "hyp_d26158d3_sub1_s1",
@@ -168,9 +168,9 @@
       "indicator": "企业养老保险缴费率",
       "current_value": 16,
       "source": "检索核实:国务院办公厅《降低社会保险费率综合方案》（%）",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "uncertain",
-      "reason": "支持阈值为'2025-2027年触底'的未来时间段目标，当前值为2019年设定的现行费率，无触底趋势数据，阈值尚未到期。"
+      "reason": "支持阈值'在2025-2027年触底'为未来时间段目标，当前值为2019年数据，尚未到期无法判断。"
     },
     {
       "hyp_id": "hyp_d26158d3_sub1_s2",
@@ -178,9 +178,9 @@
       "indicator": "社保基金收支比",
       "current_value": 1.14,
       "source": "检索核实:人社部《2025年度人力资源和社会保障事业发展统计公报》（倍）",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "uncertain",
-      "reason": "支持阈值为'2028年后'的未来目标，当前值为2025年收支比，无未来数据，阈值尚未到期。"
+      "reason": "支持阈值'2028年后费率回升压力增大'为未来目标，证伪阈值针对2028-2030年条件，当前值为2025年数据，尚未到期无法判断。"
     },
     {
       "hyp_id": "hyp_d26158d3_sub3",
@@ -188,9 +188,9 @@
       "indicator": "法定退休年龄的年度提高幅度",
       "current_value": 0.25,
       "source": "检索核实:全国人大常委会《关于实施渐进式延迟法定退休年龄的决定》（岁/年）",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "uncertain",
-      "reason": "支持阈值和证伪阈值均针对'到2027年'的未来目标，当前值为当前年度提高幅度，但阈值要求累计提高，无未来数据，阈值尚未到期。"
+      "reason": "支持阈值和证伪阈值均针对'到2027年'的目标，当前值为2025年数据，尚未到期无法判断。"
     },
     {
       "hyp_id": "hyp_d26158d3_sub3",
@@ -198,9 +198,9 @@
       "indicator": "养老金最低缴费年限的延长",
       "current_value": 15,
       "source": "检索核实:全国人大常委会《关于实施渐进式延迟法定退休年龄的决定》（年）",
-      "assessed_at": "2027-01-01",
-      "verdict": "unmet",
-      "reason": "根据口径说明，养老金最低缴费年限提高自2030年启动，到2027年较2026年提高0年，不满足支持阈值要求的提高1年以上。"
+      "assessed_at": "2027-01-02",
+      "verdict": "uncertain",
+      "reason": "支持阈值和证伪阈值均针对'到2027年'的目标，当前值为2026年数据，尚未到期无法判断。"
     },
     {
       "hyp_id": "hyp_d26158d3_sub3_s1",
@@ -208,9 +208,9 @@
       "indicator": "法定退休年龄",
       "current_value": 63,
       "source": "检索核实:全国人大常委会《关于实施渐进式延迟法定退休年龄的决定》（岁）",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "met",
-      "reason": "当前值63岁表明渐进式延迟退休方案已于2025年落地，满足支持阈值。"
+      "reason": "当前值63岁（2025-01起实施）满足支持阈值'渐进式延迟退休方案2025年落地'，证伪阈值条件未触发。"
     },
     {
       "hyp_id": "hyp_d26158d3_sub4",
@@ -218,9 +218,9 @@
       "indicator": "城镇职工基本养老保险基金当期缺口",
       "current_value": -7967,
       "source": "检索核实:人社部《2025年度人力资源和社会保障事业发展统计公报》（亿元）",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "uncertain",
-      "reason": "当前值为2025年数据，而阈值要求到2027年，尚未到期，无法判断。"
+      "reason": "支持阈值和证伪阈值均面向2027年，当前值为2025年数据，尚未到期无法判断。"
     },
     {
       "hyp_id": "hyp_d26158d3_sub4",
@@ -228,9 +228,9 @@
       "indicator": "财政对社保基金的补贴占一般公共预算支出的比例",
       "current_value": 9.98,
       "source": "检索核实:财政部2025年全国社会保险基金收入决算表（%）",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "uncertain",
-      "reason": "当前值为2025年数据，阈值要求到2027年，尚未到期，无法判断。"
+      "reason": "支持阈值和证伪阈值均面向2027年，当前值为2025年数据，尚未到期无法判断。"
     },
     {
       "hyp_id": "hyp_d26158d3_sub4",
@@ -238,9 +238,9 @@
       "indicator": "城镇职工基本养老保险基金累计结余可支付月数",
       "current_value": 13.3,
       "source": "检索核实:人社部《2025年度人力资源和社会保障事业发展统计公报》（月）",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "uncertain",
-      "reason": "当前值为2025年数据，阈值要求到2027年，尚未到期，无法判断。"
+      "reason": "支持阈值和证伪阈值均面向2027年，当前值为2025年数据，尚未到期无法判断。"
     },
     {
       "hyp_id": "hyp_d26158d3_sub4_s1",
@@ -248,9 +248,9 @@
       "indicator": "养老金累计结余",
       "current_value": 98459,
       "source": "检索核实:人社部《2025年度人力资源和社会保障事业发展统计公报》（亿元）",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "unmet",
-      "reason": "当前养老金累计结余同比增长12.9%，高于证伪阈值中提到的7%，表明增速未放缓。"
+      "reason": "当前值显示2025年养老金累计结余同比增长12.9%，高于证伪阈值所述的7%且高于前五年平均水平，不满足支持阈值'增速放缓'。"
     },
     {
       "hyp_id": "hyp_d26158d3_sub4_s2",
@@ -258,9 +258,9 @@
       "indicator": "财政补贴社保金额",
       "current_value": 28671.07,
       "source": "检索核实:财政部2025年全国社会保险基金收入决算表（亿元）",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "unmet",
-      "reason": "当前财政补贴社保金额占社保收入比例为22.4%，较2023年的28%下降，未显示上升趋势。"
+      "reason": "当前值显示2025年财政补贴社保金额占社保收入比例为22.4%，低于证伪阈值所述的2023年28%且符合政策稳定在30%以下，不满足支持阈值'比例上升'。"
     },
     {
       "hyp_id": "HM100",
@@ -268,9 +268,9 @@
       "indicator": "全球煤炭消费量",
       "current_value": 8940,
       "source": "检索核实:IEA Coal Mid-Year Update 2026（百万吨）",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "uncertain",
-      "reason": "当前值为2026年预测值，阈值要求到2027年，尚未到期，无法判断。"
+      "reason": "支持阈值和证伪阈值均面向2027年，当前值为2026年预测值，尚未到期无法判断。"
     },
     {
       "hyp_id": "HM100",
@@ -278,9 +278,9 @@
       "indicator": "全球石油消费量",
       "current_value": 102.4,
       "source": "检索核实:IEA Oil Market Report – October 2026（百万桶/日）",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "uncertain",
-      "reason": "当前值为2026年数据，阈值要求到2027年，尚未到期，无法判断。"
+      "reason": "支持阈值和证伪阈值均面向2027年，当前值为2026年预估值，尚未到期无法判断。"
     },
     {
       "hyp_id": "HM100",
@@ -288,9 +288,9 @@
       "indicator": "全球天然气消费量",
       "current_value": 4040,
       "source": "检索核实:IEA Global Energy Review 2026 – Natural gas（十亿立方米）",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "uncertain",
-      "reason": "当前值为2025年数据，阈值要求到2027年，尚未到期，无法判断。"
+      "reason": "支持阈值和证伪阈值均面向2027年，当前值为2025年数据，尚未到期无法判断。"
     },
     {
       "hyp_id": "HM100_A",
@@ -298,9 +298,9 @@
       "indicator": "中国新增太阳能装机容量",
       "current_value": 313.7,
       "source": "检索核实:国家能源局 2025年全国电力统计数据（GW）",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "uncertain",
-      "reason": "当前值为2025年数据，阈值要求到2027年，尚未到期，无法判断。"
+      "reason": "支持阈值和证伪阈值均面向2027年，当前值为2025年数据，尚未到期无法判断。"
     },
     {
       "hyp_id": "HM100_A",
@@ -308,9 +308,9 @@
       "indicator": "全球新能源投资总额",
       "current_value": 22000,
       "source": "检索核实:IEA World Energy Investment 2026（亿美元）",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "uncertain",
-      "reason": "当前值为2026年预估数据，阈值要求到2027年的增长情况，目标年份尚未到期，无法判定。"
+      "reason": "当前值为2026年数据，阈值要求2027年数据，无法比较"
     },
     {
       "hyp_id": "HM101",
@@ -318,9 +318,9 @@
       "indicator": "美加双边货物贸易额",
       "current_value": 7120.7,
       "source": "检索核实:UN Comtrade（美国自报，fobvalue）（亿美元）",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "uncertain",
-      "reason": "当前值为2025年数据，阈值要求到2027年较2026年的变化，缺少未来数据，无法判定。"
+      "reason": "当前值为2025年数据，阈值要求2027年数据，无法比较"
     },
     {
       "hyp_id": "HM101",
@@ -328,9 +328,9 @@
       "indicator": "美国从中国进口货物额",
       "current_value": 3083.6,
       "source": "检索核实:UN Comtrade（美国自报，fobvalue）（亿美元）",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "uncertain",
-      "reason": "当前值为2025年数据，阈值要求到2027年较2026年的变化，缺少未来数据，无法判定。"
+      "reason": "当前值为2025年数据，阈值要求2027年数据，无法比较"
     },
     {
       "hyp_id": "HM101_A_s1",
@@ -338,9 +338,9 @@
       "indicator": "美加汽车关税税率",
       "current_value": 25,
       "source": "检索核实:Federal Register（CBP通知，引 Proclamation 10908）（%）",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "uncertain",
-      "reason": "当前值为2026年8月数据，阈值要求到2027年的税率状态，目标年份尚未到期，无法判定。"
+      "reason": "当前值为2026年数据，阈值要求2027年数据，无法比较"
     },
     {
       "hyp_id": "HM101_A_s2",
@@ -348,9 +348,9 @@
       "indicator": "加拿大报复关税清单是否涉及农产品税号",
       "current_value": 1.0,
       "source": "检索核实:加拿大财政部（布尔(是=1)）",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "uncertain",
-      "reason": "当前值为2025年3月状态，阈值要求到2027年的清单内容，目标年份尚未到期，无法判定。"
+      "reason": "当前值为2025年数据，阈值要求2027年数据，无法比较"
     },
     {
       "hyp_id": "HM101_B",
@@ -358,9 +358,9 @@
       "indicator": "中国对东南亚和印度出口份额",
       "current_value": 21.2,
       "source": "检索核实:UN Comtrade（中国自报出口）（%）",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "uncertain",
-      "reason": "当前值为2025年数据，阈值要求到2027年较2026年的增长，缺少未来数据，无法判定。"
+      "reason": "当前值为2025年数据，阈值要求2027年数据，无法比较"
     },
     {
       "hyp_id": "HM101_B",
@@ -368,9 +368,9 @@
       "indicator": "东南亚和印度吸收外商直接投资流量",
       "current_value": 3004.7,
       "source": "检索核实:世界银行 WDI（BX.KLT.DINV.CD.WD）（亿美元）",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "uncertain",
-      "reason": "当前值为2025年数据，阈值要求到2027年较2026年的增长，缺少未来数据，无法判定。"
+      "reason": "当前值为2025年数据，阈值要求2027年数据，无法比较"
     },
     {
       "hyp_id": "HM101_B_s2",
@@ -378,9 +378,9 @@
       "indicator": "中国对美出口占比",
       "current_value": 11.1,
       "source": "检索核实:UN Comtrade（中国自报出口）（%）",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "uncertain",
-      "reason": "当前值为2025年数据，阈值要求到2027年较2026年的变化，缺少未来数据，无法判定。"
+      "reason": "当前值为2025年数据，阈值要求2027年数据，无法比较"
     },
     {
       "hyp_id": "HM102",
@@ -388,9 +388,9 @@
       "indicator": "中国集成电路进口额",
       "current_value": 4471.4,
       "source": "检索核实:中国机电产品进出口商会（转引海关总署）（亿元(2026-08单月)）",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "uncertain",
-      "reason": "当前值为2026年单月数据，阈值要求到2027年年增长率较2026年的比较，缺少完整年度数据，无法判定。"
+      "reason": "当前值为2026年单月数据，阈值要求2027年年度数据，无法比较"
     },
     {
       "hyp_id": "HM102",
@@ -398,9 +398,9 @@
       "indicator": "中国稀土氧化物出口量",
       "current_value": 4269.8,
       "source": "检索核实:中国稀土网（转引海关总署）（吨/月）",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "uncertain",
-      "reason": "当前值为2026年单月数据，阈值要求到2027年较2026年的年度变化，缺少完整年度数据，无法判定。"
+      "reason": "当前值为2026年单月数据，阈值要求2027年数据，无法比较"
     },
     {
       "hyp_id": "HM102_B_s2",
@@ -408,9 +408,9 @@
       "indicator": "碳酸锂现货价",
       "current_value": 14.99,
       "source": "检索核实:TrendForce 电池级碳酸锂（万元/吨）",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "uncertain",
-      "reason": "当前值为2026年9月价格，阈值要求基于2027年1-9月数据计算的日均绝对价格变化百分比，当前无2027年数据。"
+      "reason": "支持阈值要求到2027年的数据比较，当前值为2026-09，尚未到期"
     },
     {
       "hyp_id": "HM001",
@@ -418,9 +418,9 @@
       "indicator": "中国军机在东海防空识别区活动频率",
       "current_value": 366.0,
       "source": "检索核实:日本防卫省统合幕僚监部（共同社报道）（次/年度）",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "uncertain",
-      "reason": "当前值为2025年数据，阈值要求比较2027年与2026年变化，无未来年份数据。"
+      "reason": "支持阈值要求到2027年的数据比较，当前值为2025-12，尚未到期"
     },
     {
       "hyp_id": "HM001_A",
@@ -428,9 +428,9 @@
       "indicator": "三国军费开支同比增长率",
       "current_value": 6.6,
       "source": "检索核实:SIPRI 世界军费报告2025（%）",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "uncertain",
-      "reason": "当前值为2025年增速，阈值要求2027年较2026年增长，时间未到期且口径不同。"
+      "reason": "支持阈值要求到2027年的数据比较，当前值为2025-12，尚未到期"
     },
     {
       "hyp_id": "HM001_A",
@@ -438,19 +438,19 @@
       "indicator": "中国军机进入日本防空识别区次数",
       "current_value": 366.0,
       "source": "检索核实:日本防卫省统合幕僚监部（共同社报道）（次/年度）",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "uncertain",
-      "reason": "当前值为2025年数据，阈值要求比较2027年与2026年变化，无未来年份数据。"
+      "reason": "支持阈值要求到2027年的数据比较，当前值为2025-12，尚未到期"
     },
     {
       "hyp_id": "HM001_A_s1",
       "hyp_title": "台海周边军事演习频次翻倍",
       "indicator": "台海军演次数",
-      "current_value": 1.0,
+      "current_value": 0.0,
       "source": "事件台账:公开军演",
-      "assessed_at": "2027-01-01",
-      "verdict": "uncertain",
-      "reason": "当前值为2026年同期次数，阈值要求比较2027年同期数据，2027年数据尚未发生。"
+      "assessed_at": "2027-01-02",
+      "verdict": "unmet",
+      "reason": "当前值0.0与基准值0.0相比增长率为0%，不满足支持阈值要求的增长100%以上"
     },
     {
       "hyp_id": "HM001_B_s2",
@@ -458,9 +458,9 @@
       "indicator": "台湾半导体全球份额",
       "current_value": 72.5,
       "source": "检索核实:TrendForce 新闻稿（%）",
-      "assessed_at": "2027-01-01",
-      "verdict": "unmet",
-      "reason": "当前值72.5%高于证伪阈值中的60%且来源为常规新闻稿，符合证伪阈值中‘份额保持在60%以上且未出现显著中断’的条件。"
+      "assessed_at": "2027-01-02",
+      "verdict": "uncertain",
+      "reason": "支持阈值为事件条件，非数字阈值，当前值无法直接比较"
     },
     {
       "hyp_id": "HM002_A",
@@ -468,9 +468,9 @@
       "indicator": "霍尔木兹海峡石油运输量",
       "current_value": 4.9,
       "source": "检索核实:EIA STEO Global Energy Security Data（百万桶/日）",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "uncertain",
-      "reason": "当前值为2026年数据，阈值要求比较2027年与2026年变化，无2027年数据。"
+      "reason": "支持阈值要求到2027年的数据比较，当前值为2026-06，尚未到期"
     },
     {
       "hyp_id": "HM002_B_s2",
@@ -478,9 +478,9 @@
       "indicator": "国内原油产量",
       "current_value": 16460,
       "source": "检索核实:国家统计局 2026年9月份能源生产情况（万吨(1-9月累计)）",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "uncertain",
-      "reason": "当前值为2026年产量，阈值关注2024年政策文件及目标，无2024年相关数据。"
+      "reason": "支持阈值为目标上调，非数字阈值，当前值无法直接比较"
     },
     {
       "hyp_id": "HM003",
@@ -488,9 +488,9 @@
       "indicator": "AI相关私人资本支出增速",
       "current_value": 19.7,
       "source": "检索核实:BEA NIPA 5.3.5（经FRED发布）（%）",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "uncertain",
-      "reason": "当前值为2026年数据，阈值要求比较2027年与2026年变化，无2027年数据。"
+      "reason": "支持阈值要求到2027年的数据比较，当前值为2026-06，尚未到期"
     },
     {
       "hyp_id": "HM003",
@@ -498,9 +498,9 @@
       "indicator": "算力基础设施电力成本指数",
       "current_value": 9.77,
       "source": "检索核实:EIA Electric Power Monthly 表5.6.A（美分/千瓦时）",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "uncertain",
-      "reason": "当前值为2026年数据，阈值要求比较2027年与2026年变化，无2027年数据。"
+      "reason": "支持阈值要求到2027年的数据比较，当前值为2026-07，尚未到期"
     },
     {
       "hyp_id": "HM003",
@@ -508,9 +508,9 @@
       "indicator": "核心PCE通胀率",
       "current_value": 3.0076,
       "source": "检索核实:FRED PCEPILFE（BEA核心PCE价格指数）（%）",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "uncertain",
-      "reason": "阈值指向2027年目标，当前值为2026年数据，尚未到期无法判断。"
+      "reason": "当前值为2026年数据，阈值要求到2027年的比较，尚未到期。"
     },
     {
       "hyp_id": "HM003",
@@ -518,9 +518,9 @@
       "indicator": "金融压力指数",
       "current_value": -0.499,
       "source": "检索核实:FRED / 芝加哥联储 NFCI（指数）",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "uncertain",
-      "reason": "阈值指向2027年目标，当前值为2026年数据，尚未到期无法判断。"
+      "reason": "当前值为2026年数据，阈值要求到2027年的变化，尚未到期。"
     },
     {
       "hyp_id": "HM003_A_s1",
@@ -528,9 +528,9 @@
       "indicator": "科技巨头AI CapEx占比",
       "current_value": 34.68,
       "source": "检索核实:SEC XBRL company facts（MSFT/GOOGL/META）（%）",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "met",
-      "reason": "当前值34.68%大于支持阈值30%，满足条件。"
+      "reason": "当前值34.68大于支持阈值30%。"
     },
     {
       "hyp_id": "HM003_B",
@@ -538,9 +538,9 @@
       "indicator": "失业率",
       "current_value": 5.1,
       "source": "macro_snapshot:cn_unrate",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "uncertain",
-      "reason": "阈值指向2027年目标，当前值为2026年数据，尚未到期无法判断。"
+      "reason": "当前值仅提供中国失业率，缺少日本和韩国数据，无法计算三国平均值。"
     },
     {
       "hyp_id": "HM003_B",
@@ -548,9 +548,9 @@
       "indicator": "青年失业率",
       "current_value": 16.7,
       "source": "macro_snapshot:cn_youth_unrate",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "uncertain",
-      "reason": "阈值指向2027年目标，当前值为2026年数据，尚未到期无法判断。"
+      "reason": "当前值仅提供中国青年失业率，缺少日本和韩国数据，无法计算三国平均值。"
     },
     {
       "hyp_id": "HM003_B",
@@ -558,9 +558,9 @@
       "indicator": "社会保障支出占GDP比重",
       "current_value": 3.17,
       "source": "检索核实:财政部2025年全国一般公共预算支出决算表；GDP取世界银行（%）",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "uncertain",
-      "reason": "阈值指向2027年目标，当前值为2025年数据，尚未到期无法判断。"
+      "reason": "当前值为2025年数据，阈值要求到2027年的比较，尚未到期。"
     },
     {
       "hyp_id": "hyp_cf118998",
@@ -568,9 +568,9 @@
       "indicator": "财政科学技术支出占比",
       "current_value": 3.3,
       "source": "检索核实:财政部 2026年1-8月财政收支情况（%）",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "uncertain",
-      "reason": "阈值指向2030年目标，当前值为2026年数据，尚未到期无法判断。"
+      "reason": "当前值为2026年数据，阈值要求到2030年的比较，尚未到期。"
     },
     {
       "hyp_id": "HM004_B",
@@ -578,9 +578,9 @@
       "indicator": "二代病例数与跨境防控措施数",
       "current_value": 0,
       "source": "检索核实:WHO Disease Outbreak News (DON620)（例/次）",
-      "assessed_at": "2027-01-01",
+      "assessed_at": "2027-01-02",
       "verdict": "uncertain",
-      "reason": "阈值指向2027年具体日期，当前值为2026年数据，尚未到期无法判断。"
+      "reason": "当前值为2026年数据，阈值要求到2027-10-09的状态，尚未到期。"
     }
   ]
 }
